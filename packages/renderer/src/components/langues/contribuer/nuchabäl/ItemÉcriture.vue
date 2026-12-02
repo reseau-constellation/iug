@@ -42,7 +42,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const nuchabäl = utiliserNuchabäl();
 
 const nom = suivre(
-  async ({runuk, f}: {runuk: string; f: types.schémaFonctionSuivi<string | undefined>}) => {
+  async ({runuk, f}: {runuk: string; f: Suivi<string | undefined>}) => {
     const fRetour = nuchabäl.tatzeqelbejRubiTzibanem({runuk, sm: f});
     return async () => fRetour();
   },
@@ -52,7 +52,7 @@ const nom = suivre(
 );
 
 const numération = suivre(
-  async ({runuk, f}: {runuk: string; f: types.schémaFonctionSuivi<string | undefined>}) => {
+  async ({runuk, f}: {runuk: string; f: Suivi<string | undefined>}) => {
     const fRetour = nuchabäl.tatzeqelbejRajilanïkTzibanem({runuk, sm: f});
     return async () => fRetour();
   },
@@ -62,7 +62,7 @@ const numération = suivre(
 );
 
 const direction = suivre(
-  async ({runuk, f}: {runuk: string; f: types.schémaFonctionSuivi<string | undefined>}) => {
+  async ({runuk, f}: {runuk: string; f: Suivi<string | undefined>}) => {
     const fRetour = nuchabäl.tatzeqelbejRucholanemTzibanem({runuk, sm: f});
     return async () => fRetour();
   },

@@ -355,7 +355,7 @@ const nomNuchabälLangueSelonTexteÉchantillon = suivre(
   }: {
     runuk: string;
     runukulem: string;
-    f: types.schémaFonctionSuivi<string | undefined>;
+    f: Suivi<string | undefined>;
   }) => {
     const fRetour = nuchabäl.tatzeqelbejRubiChabäl({runuk, runukulem, sm: f});
     return async () => fRetour();
@@ -364,7 +364,7 @@ const nomNuchabälLangueSelonTexteÉchantillon = suivre(
 );
 
 const codeNuchabälLangueSelonTexteÉchantillon = suivre(
-  async ({chabäl, f}: {chabäl: string; f: types.schémaFonctionSuivi<string | undefined>}) => {
+  async ({chabäl, f}: {chabäl: string; f: Suivi<string | undefined>}) => {
     const fRetour = nuchabäl.tatzeqelbejRunukChabäl({chabäl, sm: f});
     return async () => fRetour();
   },
@@ -427,7 +427,7 @@ watch(propositionÉchantillon, () => {
 });
 
 const nomÉcritureProposée = suivre(
-  async ({runuk, f}: {runuk: string; f: types.schémaFonctionSuivi<string | undefined>}) => {
+  async ({runuk, f}: {runuk: string; f: Suivi<string | undefined>}) => {
     const fRetour = nuchabäl.tatzeqelbejRubiTzibanem({runuk, sm: f});
     return async () => fRetour();
   },
@@ -435,7 +435,7 @@ const nomÉcritureProposée = suivre(
 );
 
 const nomÉcriture = suivre(
-  async ({runuk, f}: {runuk: string; f: types.schémaFonctionSuivi<string | undefined>}) => {
+  async ({runuk, f}: {runuk: string; f: Suivi<string | undefined>}) => {
     const fRetour = nuchabäl.tatzeqelbejRubiTzibanem({runuk, sm: f});
     return async () => fRetour();
   },

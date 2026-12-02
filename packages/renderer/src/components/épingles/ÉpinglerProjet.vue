@@ -98,8 +98,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import {type favoris} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -109,6 +107,7 @@ import SelectionDispositifs from './SélectionDispositifs.vue';
 import {optionsDispositifs} from './utils';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {ContenuÉpingleProjet} from '@constl/interface/projets';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 
@@ -125,7 +124,7 @@ const dialogue = ref(false);
 const optionsAvancées = ref(false);
 
 // Épingle actuelle
-const épingle = suivre(constl.projets.suivreÉpingleProjet, {
+const épingle = suivre(constl.projets.suivreÉpingle, {
   idProjet: computed(() => props.idProjet),
 });
 
@@ -137,7 +136,7 @@ const {
   valide: baseValide,
   modifié: baseModifié,
 } = optionsDispositifs(
-  computed(() => épingle.value?.base),
+  computed(() => épingle.value?.épingle.base),
   'TOUS',
 );
 const {
@@ -147,7 +146,7 @@ const {
   valide: bdsValide,
   modifié: bdsModifié,
 } = optionsDispositifs(
-  computed(() => épingle.value?.bds.base),
+  computed(() => épingle.value?.épingle.bds.base),
   'TOUS',
 );
 const {
@@ -157,7 +156,7 @@ const {
   valide: tableauxValide,
   modifié: tableauxModifié,
 } = optionsDispositifs(
-  computed(() => épingle.value?.bds.données.tableaux),
+  computed(() => épingle.value?.épingle.bds.données.tableaux),
   'INSTALLÉ',
 );
 const {
@@ -167,7 +166,7 @@ const {
   valide: fichiersTableauxValide,
   modifié: fichiersTableauxModifié,
 } = optionsDispositifs(
-  computed(() => épingle.value?.bds.données.fichiers),
+  computed(() => épingle.value?.épingle.bds.données.fichiers),
   'INSTALLÉ',
 );
 
@@ -187,11 +186,9 @@ const épingler = async () => {
   enProgrès.value = true;
 
   if (dispositifsBase.value !== 'AUCUN') {
-    const épingle: favoris.ÉpingleProjet = {
-      type: 'projet',
+    const épingle: ContenuÉpingleProjet = {
       base: dispositifsBase.value,
       bds: {
-        type: 'bd',
         base: dispositifsBds.value,
         données: {
           tableaux: dispositifsTableaux.value,
@@ -199,7 +196,7 @@ const épingler = async () => {
         },
       },
     };
-    await constl.projets.épinglerProjet({
+    await constl.projets.épingler({
       idProjet: props.idProjet,
       options: épingle,
     });

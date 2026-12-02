@@ -29,7 +29,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 // Nom de la Bd
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
-const noms = suivre(constl.bds.suivreNomsBd, {idBd: computed(() => props.id)});
+const noms = suivre(constl.bds.suivreNoms, {idBd: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Image

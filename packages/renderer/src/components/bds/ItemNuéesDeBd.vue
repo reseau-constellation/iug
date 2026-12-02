@@ -17,7 +17,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 
 const constl = utiliserConstellation();
 
-const nuéesDeBds = suivre(constl.bds.suivreNuéesBd, {
+const nuéesDeBds = suivre(constl.bds.suivreNuées, {
   idBd: computed(() => props.idBd),
 });
 const nNuéesDeBds = computed(() => nuéesDeBds.value?.length);

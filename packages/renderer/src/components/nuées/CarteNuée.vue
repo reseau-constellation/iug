@@ -57,14 +57,14 @@ const constl = utiliserConstellation();
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Nom de la nuée
-const noms = suivre(constl.nuées.suivreNomsNuée, {idNuée: computed(() => props.id)}, {});
+const noms = suivre(constl.nuées.suivreNoms, {idNuée: computed(() => props.id)}, {});
 
 const ajusterNoms = async (nms: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes: noms.value, nouvelles: nms});
   for (const langue of àEffacer) {
-    await constl.nuées.effacerNomNuée({idNuée: props.id, langue});
+    await constl.nuées.effacerNom({idNuée: props.id, langue});
   }
-  await constl.nuées.sauvegarderNomsNuée({
+  await constl.nuées.sauvegarderNoms({
     idNuée: props.id,
     noms: àAjouter,
   });
@@ -72,7 +72,7 @@ const ajusterNoms = async (nms: {[langue: string]: string}) => {
 
 // Descriptions nuée
 const descriptions = suivre(
-  constl.nuées.suivreDescriptionsNuée,
+  constl.nuées.suivreDescriptions,
   {idNuée: computed(() => props.id)},
   {},
 );
@@ -83,19 +83,19 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
     nouvelles: descrs,
   });
   for (const langue of àEffacer) {
-    await constl.nuées.effacerDescriptionNuée({idNuée: props.id, langue});
+    await constl.nuées.effacerDescription({idNuée: props.id, langue});
   }
-  await constl.nuées.sauvegarderDescriptionsNuée({
+  await constl.nuées.sauvegarderDescriptions({
     idNuée: props.id,
     descriptions: àAjouter,
   });
 };
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursBd, {idBd: computed(() => props.id)});
+const auteurs = suivre(constl.réseau.suivreAuteurs, {idBd: computed(() => props.id)});
 
 // Effacer
 const effacerNuée = async () => {
-  await constl.nuées.effacerNuée({idNuée: props.id});
+  await constl.nuées.effacer({idNuée: props.id});
 };
 </script>

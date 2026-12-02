@@ -17,7 +17,7 @@ import ItemRegle from './ItemRègle.vue';
 import SourceRegleColonne from './SourceRègleColonne.vue';
 
 const props = defineProps<{
-  regle: valid.règleColonne;
+  regle: RègleColonne;
   autorisationModifier: boolean;
 }>();
 const émettre = defineEmits<{
@@ -25,6 +25,6 @@ const émettre = defineEmits<{
 }>();
 
 const effaçable = computed(() => {
-  return props.regle.règle.règle.typeRègle !== 'catégorie' && props.regle.source.type === 'tableau';
+  return props.regle.règle.règle.type !== 'catégorie' && props.regle.source.type === 'tableau';
 });
 </script>

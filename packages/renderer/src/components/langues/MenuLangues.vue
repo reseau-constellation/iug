@@ -65,10 +65,7 @@
 import {மொழிகளைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {useRtl} from 'vuetify';
 
-import {
-  கிடைக்கும்_மொழிகளைப்_பயன்படுத்து,
-  மொழியாக்கத்தைப்_பயன்படுத்து,
-} from '@lassi-js/kilimukku-vue';
+import {கிடைக்கும்_மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
 import {utiliserConstellation} from '../utils';
 import ContribuerTraductions from './contribuer/ContribuerTraductions.vue';
@@ -77,7 +74,7 @@ import ItemLangue from '/@/components/langues/ItemLangueProgrès.vue';
 const constl = utiliserConstellation();
 
 const constellationPrète = ref(false);
-constl.obtIdCompte().then(() => (constellationPrète.value = true));
+constl.compte.obtIdCompte().then(() => (constellationPrète.value = true));
 
 const {மொழிகளும்_குறியீடுகளும்} = கிடைக்கும்_மொழிகளைப்_பயன்படுத்து();
 

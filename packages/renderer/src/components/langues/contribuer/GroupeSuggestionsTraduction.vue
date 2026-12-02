@@ -54,10 +54,7 @@
 <script setup lang="ts">
 import type {பிணையம்_மொழிபெயர்ப்பு_பரிந்துரை_வகை} from '@lassi-js/kilimukku';
 
-import {
-  கிடைக்கும்_மொழிகளைப்_பயன்படுத்து,
-  மொழியாக்கத்தைப்_பயன்படுத்து,
-} from '@lassi-js/kilimukku-vue';
+import {கிடைக்கும்_மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {கிளிமூக்கு} from '/@/components/utils';
 
 import JetonMembre from '/@/components/membres/JetonMembre.vue';

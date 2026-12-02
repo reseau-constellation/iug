@@ -28,7 +28,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 // Nom de la nuée
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
-const noms = suivre(constl.nuées.suivreNomsNuée, {idNuée: computed(() => props.id)});
+const noms = suivre(constl.nuées.suivreNoms, {idNuée: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Image

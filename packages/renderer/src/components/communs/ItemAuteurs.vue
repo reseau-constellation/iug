@@ -18,7 +18,7 @@ import ImageProfil from './ImageProfil.vue';
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
-const props = defineProps<{auteurs: types.infoAuteur[] | undefined}>();
+const props = defineProps<{auteurs: InfoAuteur[] | undefined}>();
 
 // Auteurs
 const auteursAcceptés = computed(() => {

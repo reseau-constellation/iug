@@ -24,7 +24,7 @@
         </nouvelle-colonne>
         <carte-code-tableau-nuee
           :id-nuee="idNuee"
-          :clef-tableau="clefTableau"
+          :clef-tableau="idTableau"
         >
           <template #activateur="{props: propsActivateurCarte}">
             <v-tooltip
@@ -118,11 +118,10 @@
   </v-data-table>
 </template>
 <script setup lang="ts">
-import type {tableaux, valid} from '@constl/ipa';
-
-import {rechercher, suivre} from '@constl/vue';
+import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 
+import type {RègleVariable} from '@constl/interface/règles';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import CelluleTableau from './cellules/CelluleTableau.vue';
 import EnteteColonneTableau from './EntêteColonneTableau.vue';
@@ -136,38 +135,36 @@ import {utiliserConstellation} from '/@/components/utils';
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 const constl = utiliserConstellation();
-const props = defineProps<{idNuee: string; idTableau: string; clefTableau: string}>();
+const props = defineProps<{idNuee: string; idTableau: string}>();
 
 // Autorisation
-const autorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.idTableau)});
+const autorisation = suivre(constl.nuées.suivrePermission, {idObjet: computed(() => props.idNuee)});
 
 // Variables
-const variables = suivre(constl.tableaux.suivreVariables, {
+const variables = suivre(constl.nuées.tableaux.suivreVariables, {
+  idStructure: computed(() => props.idNuee),
   idTableau: computed(() => props.idTableau),
-}); // à faire: .nuées.
+});
 
 // Règles
-const règles = suivre(constl.nuées.suivreRèglesTableauNuée, {
-  idNuée: computed(() => props.idNuee),
-  clefTableau: computed(() => props.clefTableau),
+const règles = suivre(constl.nuées.tableaux.suivreRègles, {
+  idStructure: computed(() => props.idNuee),
+  idTableau: computed(() => props.idTableau),
 });
 
 // Données
-const {résultats: données} = rechercher(
-  constl.nuées.suivreDonnéesTableauNuée<tableaux.élémentBdListeDonnées>,
-  {
-    idNuée: computed(() => props.idNuee),
-    clefTableau: computed(() => props.clefTableau),
-  },
-);
-const donnéesAvecCompte = computed(() => {
+const données = suivre(constl.nuées.tableaux.suivreDonnées, {
+  idStructure: computed(() => props.idNuee),
+  idTableau: computed(() => props.idTableau),
+});
+const donnéesAvecSource = computed(() => {
   return données.value?.map(d => {
-    return Object.assign({}, d.élément.données, {idCompte: d.idCompte});
+    return Object.assign({}, d.données.données, {auteurs: d.auteurs, idBd: d.idBd});
   });
 });
 
 const filesTableau = computed(() => {
-  const ordonnées = donnéesAvecCompte.value?.toSorted((a, b) => {
+  const ordonnées = donnéesAvecSource.value?.toSorted((a, b) => {
     if (!ordonnerPar.value) return 0;
     else {
       return (
@@ -197,14 +194,14 @@ const filesTableau = computed(() => {
 const ordonnerPar = ref<{key: string; order: 'asc' | 'desc'}[]>();
 
 // Colonnes
-const colonnes = suivre(constl.nuées.suivreColonnesTableauNuée, {
-  idNuée: computed(() => props.idNuee),
-  clefTableau: computed(() => props.clefTableau),
+const colonnes = suivre(constl.nuées.tableaux.suivreColonnes, {
+  idStructure: computed(() => props.idNuee),
+  idTableau: computed(() => props.idTableau),
 });
 
-const colonnesAvecCatégories = suivre(constl.nuées.suivreColonnesEtCatégoriesTableauNuée, {
-  idNuée: computed(() => props.idNuee),
-  clefTableau: computed(() => props.clefTableau),
+const colonnesAvecCatégories = suivre(constl.nuées.tableaux.suivreCatégoriesColonnes, {
+  idStructure: computed(() => props.idNuee),
+  idTableau: computed(() => props.idTableau),
 });
 
 const colonnesVariables = computed(() => {
@@ -242,21 +239,19 @@ const ajouterColonne = async ({
   idVariable: string;
   idColonne?: string | undefined;
   index: boolean;
-  règles: valid.règleVariable[];
+  règles: RègleVariable[];
 }) => {
-  idColonne = await constl.nuées.ajouterColonneTableauNuée({
+  idColonne = await constl.nuées.tableaux.ajouterColonne({
+    idStructure: props.idNuee,
     idTableau: props.idTableau,
     idVariable,
     idColonne,
+    index,
   });
-  if (index)
-    await constl.nuées.changerColIndexTableauNuée({
-      idTableau: props.idTableau,
-      idColonne,
-      val: true,
-    });
+
   for (const règle of règles) {
-    await constl.nuées.ajouterRègleTableauNuée({
+    await constl.nuées.tableaux.ajouterRègle({
+      idStructure: props.idNuee,
       idTableau: props.idTableau,
       idColonne,
       règle,
@@ -274,31 +269,35 @@ const modifierColonne = async ({
   index: boolean;
   // variable: string;
   règles: {
-    nouvelles: valid.règleVariable[];
+    nouvelles: RègleVariable[];
     àEffacer: string[];
   };
 }) => {
-  await constl.nuées.changerColIndexTableauNuée({
+  await constl.nuées.tableaux.modifierIndexColonne({
+    idStructure: props.idNuee,
     idTableau: props.idTableau,
     idColonne,
-    val: index,
+    index,
   });
   for (const r of règles.nouvelles)
-    await constl.nuées.ajouterRègleTableauNuée({
+    await constl.nuées.tableaux.ajouterRègle({
+      idStructure: props.idNuee,
       idTableau: props.idTableau,
       idColonne,
       règle: r,
     });
   // await constl.nuées.changerVariableColonne({idTableau: props.idTableau, idColonne, variable})
   for (const r of règles.àEffacer)
-    await constl.nuées.effacerRègleTableauNuée({
+    await constl.nuées.tableaux.effacerRègle({
+      idStructure: props.idNuee,
       idTableau: props.idTableau,
       idRègle: r,
     });
 };
 
 const effacerColonne = async ({idColonne}: {idColonne: string}) => {
-  await constl.nuées.effacerColonneTableauNuée({
+  await constl.nuées.tableaux.effacerColonne({
+    idStructure: props.idNuee,
     idTableau: props.idTableau,
     idColonne,
   });
@@ -306,6 +305,6 @@ const effacerColonne = async ({idColonne}: {idColonne: string}) => {
 
 // Effacer tableau
 const effacerTableau = async () => {
-  await constl.nuées.effacerTableauNuée({idNuée: props.idNuee, idTableau: props.idTableau});
+  await constl.nuées.effacerTableau({idNuée: props.idNuee, idTableau: props.idTableau});
 };
 </script>

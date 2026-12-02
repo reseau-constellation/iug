@@ -25,9 +25,9 @@
       <v-card-text v-if="monAutorisation">
         <p class="mt-2 font-weight-bold">{{ t('nuées.autorisations.philosophie') }}</p>
         <v-divider />
-        <v-radio-group v-model="autorisation">
+        <v-radio-group v-model="typeAutorisation">
           <v-radio
-            value="CJPI"
+            value="par invitation"
             class="my-2"
           >
             <template #label>
@@ -56,7 +56,7 @@
         <p class="mt-2 font-weight-bold">
           {{
             t(
-              `nuées.autorisations.${autorisation === 'CJPI' ? 'membresAutorisés' : 'membresBloqués'}`,
+              `nuées.autorisations.${typeAutorisation === 'par invitation' ? 'membresAutorisés' : 'membresBloqués'}`,
             )
           }}
         </p>
@@ -66,12 +66,12 @@
             <v-list-item
               v-bind="propsActivateur"
               :prepend-icon="
-                autorisation === 'CJPI' ? 'mdi-account-plus-outline' : 'mdi-account-cancel-outline'
+                typeAutorisation === 'par invitation' ? 'mdi-account-plus-outline' : 'mdi-account-cancel-outline'
               "
             >
               {{
                 t(
-                  `nuées.autorisations.${autorisation === 'CJPI' ? 'ajouterMembreAccepté' : 'ajouterMembreExclus'}`,
+                  `nuées.autorisations.${typeAutorisation === 'par invitation' ? 'ajouterMembreAccepté' : 'ajouterMembreExclus'}`,
                 )
               }}
             </v-list-item>
@@ -84,23 +84,23 @@
             <v-card-text>
               <selecteur-membre
                 multiples
-                :interdits="autorisation === 'CJPI' ? membresAcceptés : membresExclus"
+                :interdits="typeAutorisation === 'par invitation' ? membresAcceptés : membresExclus"
                 @selectionnee="membres => lorsqueMembresSélectionnés(membres)"
               />
             </v-card-text>
           </v-card>
         </v-dialog>
         <p
-          v-if="autorisation === 'CJPI' ? !membresAcceptés?.length : !membresExclus?.length"
+          v-if="typeAutorisation === 'par invitation' ? !membresAcceptés?.length : !membresExclus?.length"
           class="text-h6 text-disabled text-center"
         >
           {{
             t(
-              `nuées.autorisations.${autorisation === 'CJPI' ? 'aucunMembreAccepté' : 'aucunMembreExclus'}`,
+              `nuées.autorisations.${typeAutorisation === 'par invitation' ? 'aucunMembreAccepté' : 'aucunMembreExclus'}`,
             )
           }}
         </p>
-        <v-list v-if="autorisation === 'CJPI'">
+        <v-list v-if="typeAutorisation === 'par invitation'">
           <item-membre-accepte-nuee
             v-for="membre in membresAcceptés"
             :key="membre"
@@ -108,7 +108,7 @@
             @effacer="idMembre => révoquerAcceptationMembre(idMembre)"
           />
         </v-list>
-        <v-list v-else-if="autorisation === 'IJPC'">
+        <v-list v-else-if="typeAutorisation === 'ouverte'">
           <item-membre-exclus-nuee
             v-for="membre in membresExclus"
             :key="membre"
@@ -121,14 +121,14 @@
         <div class="text-center">
           <p class="text-h5">
             {{
-              autorisation === 'CJPI'
+              typeAutorisation === 'par invitation'
                 ? t('nuées.autorisations.parInvitation')
                 : t('nuées.autorisations.ouverteÀTous')
             }}
           </p>
           <p class="text-disabled text-h6">
             {{
-              autorisation === 'CJPI'
+              typeAutorisation === 'par invitation'
                 ? t('nuées.autorisations.indiceParInvitation')
                 : t('nuées.autorisations.indiceOuverteÀTous')
             }}
@@ -172,44 +172,43 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Accès à la Nuée
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.idNuee)});
+const monAutorisation = suivre(constl.nuées.suivrePermission, {idObjet: computed(() => props.idNuee)});
 
 // Autorisation
-const autorisationNuée = suivre(constl.nuées.suivrePhilosophieAutorisation, {
+const autorisationNuée = suivre(constl.nuées.suivreAutorisation, {
   idNuée: computed(() => props.idNuee),
 });
-const autorisation = ref(autorisationNuée.value);
+const typeAutorisationNuée = computed(()=>
+  autorisationNuée.value?.type
+)
+const typeAutorisation = ref(typeAutorisationNuée.value);
 watchEffect(() => {
-  autorisation.value = autorisationNuée.value;
+  typeAutorisation.value = autorisationNuée.value?.type;
 });
 
-// Membres
-const autorisationsMembres = suivre(constl.nuées.suivreAutorisationsMembresDeNuée, {
-  idNuée: computed(() => props.idNuee),
-});
 const membresAcceptés = computed(() =>
-  autorisationsMembres.value?.filter(a => a.statut === 'accepté').map(a => a.idCompte),
+  autorisationNuée.value?.type === "par invitation" ? autorisationNuée.value.invités : undefined
 );
 const membresExclus = computed(() =>
-  autorisationsMembres.value?.filter(a => a.statut === 'exclus').map(a => a.idCompte),
+  autorisationNuée.value?.type === "ouverte" ? autorisationNuée.value.bloqués : undefined
 );
 
 const lorsqueMembresSélectionnés = async (membres: string[]) => {
-  if (autorisation.value === 'CJPI') {
+  if (typeAutorisation.value === 'par invitation') {
     await Promise.all(
       membres.map(
         async m =>
-          await constl.nuées.accepterMembreNuée({
+          await constl.nuées.inviterCompte({
             idNuée: props.idNuee,
             idCompte: m,
           }),
       ),
     );
-  } else if (autorisation.value === 'IJPC') {
+  } else if (typeAutorisation.value === 'ouverte') {
     await Promise.all(
       membres.map(
         async m =>
-          await constl.nuées.exclureMembreDeNuée({
+          await constl.nuées.bloquerCompte({
             idNuée: props.idNuee,
             idCompte: m,
           }),
@@ -218,20 +217,26 @@ const lorsqueMembresSélectionnés = async (membres: string[]) => {
   }
 };
 
-const révoquerExclusionMembre = async (idMembre: string) => {
-  await constl.nuées.révoquerExclusionMembreNuée({
+const révoquerExclusionMembre = async (idCompte: string) => {
+  await constl.nuées.débloquerCompte({
     idNuée: props.idNuee,
-    idCompte: idMembre,
+    idCompte,
   });
 };
-const révoquerAcceptationMembre = async (idMembre: string) => {
-  await constl.nuées.révoquerAcceptationMembreNuée({
+const révoquerAcceptationMembre = async (idCompte: string) => {
+  await constl.nuées.désinviterCompte({
     idNuée: props.idNuee,
-    idCompte: idMembre,
+    idCompte,
   });
 };
 
 // Sauvegarde
-const modifié = computed(() => autorisation.value !== autorisationNuée.value);
-const sauvegarder = () => {};
+const modifié = computed(() => typeAutorisation.value !== typeAutorisationNuée.value);
+const sauvegarder = async () => {
+  if (typeAutorisation.value)
+    await constl.nuées.modifierTypeAutorisation({
+      idNuée: props.idNuee,
+      type: typeAutorisation.value,
+    })
+};
 </script>

@@ -99,25 +99,25 @@
               </nouveau-tableau>
               <ItemSpecificationTableau
                 v-for="tbl in tableaux"
-                :key="tbl.clef"
-                :clef="tbl.clef"
+                :key="tbl.id"
+                :clef="tbl.id"
                 :noms="tbl.noms"
                 :colonnes="tbl.cols"
                 modification-permise
-                @modifier-noms="noms => modifierNomsTableau({clefTableau: tbl.clef, noms})"
+                @modifier-noms="noms => modifierNomsTableau({clefTableau: tbl.id, noms})"
                 @nouvelle-colonne="
                   col =>
                     ajouterColonneTableau({
-                      clefTableau: tbl.clef,
+                      clefTableau: tbl.id,
                       idVariable: col.idVariable,
                       index: col.index,
                       règles: col.règles,
                     })
                 "
                 @effacer-colonne="
-                  idColonne => effacerColonneTableau({clefTableau: tbl.clef, idColonne})
+                  idColonne => effacerColonneTableau({clefTableau: tbl.id, idColonne})
                 "
-                @effacer-tableau="() => effacerTableau(tbl.clef)"
+                @effacer-tableau="() => effacerTableau(tbl.id)"
               />
             </v-list>
           </v-window-item>
@@ -159,8 +159,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import {type tableaux as tblx, type valid} from '@constl/ipa';
-
 import {v4 as uuidv4} from 'uuid';
 
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
@@ -173,6 +171,8 @@ import BtnRetour from '/@/components/communs/BtnRetour.vue';
 import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
 import ItemSpecificationTableau from '/@/components/tableaux/ItemSpécificationTableau.vue';
 import {utiliserConstellation} from '/@/components/utils';
+import { RègleVariable } from '@constl/interface/règles';
+import { InfoColonne } from '@constl/interface/tableaux';
 
 const {mdAndUp} = useDisplay();
 
@@ -282,16 +282,16 @@ const ajusterDescriptions = (desrc: {[lng: string]: string}) => {
 };
 
 // Autorisation
-const autorisation = ref<'CJPI' | 'IJPC'>('IJPC');
+const autorisation = ref<'ouverte'|'par invitation'>('ouverte');
 
 // Tableaux
 const tableaux = ref<
   {
-    clef: string;
+    id: string;
     noms: {[langue: string]: string};
     cols: {
-      info: tblx.InfoCol;
-      règles: valid.règleVariable[];
+      info: InfoColonne;
+      règles: RègleVariable[];
     }[];
   }[]
 >([]);
@@ -301,13 +301,13 @@ const ajouterTableau = ({
   cols,
 }: {
   noms: {[langue: string]: string};
-  cols: {info: tblx.InfoCol; règles: valid.règleVariable[]}[];
+  cols: {info: InfoColonne; règles: RègleVariable[]}[];
 }) => {
-  tableaux.value = [...tableaux.value, {clef: uuidv4(), noms, cols}];
+  tableaux.value = [...tableaux.value, {id: uuidv4(), noms, cols}];
 };
 
-const effacerTableau = (clef: string) => {
-  tableaux.value = tableaux.value.filter(t => t.clef !== clef);
+const effacerTableau = (id: string) => {
+  tableaux.value = tableaux.value.filter(t => t.id !== id);
 };
 
 const modifierNomsTableau = ({
@@ -318,7 +318,7 @@ const modifierNomsTableau = ({
   noms: {[langue: string]: string};
 }) => {
   tableaux.value = tableaux.value.map(t => {
-    return t.clef === clefTableau ? {...t, noms} : t;
+    return t.id === clefTableau ? {...t, noms} : t;
   });
 };
 
@@ -332,7 +332,7 @@ const ajouterColonneTableau = ({
   clefTableau: string;
   idVariable: string;
   index?: boolean;
-  règles: valid.règleVariable[];
+  règles: RègleVariable[];
 }) => {
   const nouvelleColonne = {
     id: uuidv4(),
@@ -340,8 +340,8 @@ const ajouterColonneTableau = ({
     index,
   };
   tableaux.value = tableaux.value.map(t => {
-    return t.clef === clefTableau
-      ? {clef: t.clef, noms: t.noms, cols: [...t.cols, {info: nouvelleColonne, règles}]}
+    return t.id === clefTableau
+      ? {id: t.id, noms: t.noms, cols: [...t.cols, {info: nouvelleColonne, règles}]}
       : t;
   });
 };
@@ -354,8 +354,8 @@ const effacerColonneTableau = ({
   idColonne: string;
 }) => {
   tableaux.value = tableaux.value.map(t => {
-    return t.clef === clefTableau
-      ? {clef: t.clef, noms: t.noms, cols: t.cols.filter(c => c.info.id !== idColonne)}
+    return t.id === clefTableau
+      ? {id: t.id, noms: t.noms, cols: t.cols.filter(c => c.info.id !== idColonne)}
       : t;
   });
 };
@@ -373,24 +373,25 @@ const créerNuée = async () => {
   });
   if (!idNuée) throw new Error('Nuée non créée.');
 
-  await constl.nuées.sauvegarderNomsNuée({
+  await constl.nuées.sauvegarderNoms({
     idNuée,
     noms: Object.fromEntries(Object.entries(noms.value)),
   });
-  await constl.nuées.sauvegarderDescriptionsNuée({
+  await constl.nuées.sauvegarderDescriptions({
     idNuée,
     descriptions: Object.fromEntries(Object.entries(descriptions.value)),
   });
 
   // Ajouter les tableaux
   for (const tbl of tableaux.value) {
-    const idTableau = await constl.nuées.ajouterTableauNuée({
+    const idTableau = await constl.nuées.ajouterTableau({
       idNuée,
-      clefTableau: tbl.clef,
+      idTableau: tbl.id,
     });
     if (!idTableau) return;
 
-    await constl.nuées.sauvegarderNomsTableauNuée({
+    await constl.nuées.tableaux.sauvegarderNoms({
+      idStructure: idNuée,
       idTableau,
       noms: tbl.noms,
     });
@@ -398,21 +399,24 @@ const créerNuée = async () => {
     // Ajouter les colonnes
     for (const col of tbl.cols) {
       const idColonne = col.info.id;
-      await constl.nuées.ajouterColonneTableauNuée({
+      await constl.nuées.tableaux.ajouterColonne({
+        idStructure: idNuée,
         idTableau,
         idVariable: col.info.variable,
         idColonne,
       });
       if (col.info.index)
-        await constl.nuées.changerColIndexTableauNuée({
+        await constl.nuées.tableaux.modifierIndexColonne({
+          idStructure: idNuée,
           idTableau,
           idColonne,
-          val: col.info.index,
+          index: col.info.index,
         });
 
       // Ajotuer les règles colonne
       for (const règle of col.règles) {
-        await constl.nuées.ajouterRègleTableauNuée({
+        await constl.nuées.tableaux.ajouterRègle({
+            idStructure: idNuée,
           idTableau,
           idColonne,
           règle,
@@ -433,7 +437,7 @@ const créerNuée = async () => {
 const fermer = () => {
   noms.value = {};
   descriptions.value = {};
-  autorisation.value = 'IJPC';
+  autorisation.value = 'ouverte';
   tableaux.value = [];
 
   étape.value = 0;

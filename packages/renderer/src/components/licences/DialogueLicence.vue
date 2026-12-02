@@ -112,11 +112,16 @@ import JetonLicence from './JetonLicence.vue';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 
-const props = defineProps({
-  licence: {type: String, required: false, default: undefined},
-  licenceContenu: {type: String, required: false, default: undefined},
-  permissionModifier: {default: false, type: Boolean},
-});
+interface Props {
+  licence?: string | null;
+  licenceContenu?: string | null;
+  permissionModifier?: boolean;
+}
+const {
+  licence = undefined,
+  licenceContenu = undefined,
+  permissionModifier = false,
+} = defineProps<Props>();
 const émettre = defineEmits<{
   (é: 'changerLicence', args: {licence: string; licenceContenu?: string}): void;
 }>();
@@ -128,16 +133,16 @@ const dialogue = ref(false);
 const dialogueLicenceContenu = ref(false);
 
 // Changement licence
-const licenceChoisie = ref(props.licence);
+const licenceChoisie = ref(licence || undefined);
 watchEffect(() => {
-  licenceChoisie.value = props.licence;
+  licenceChoisie.value = licence || undefined;
 });
-const licenceChangée = computed(() => licenceChoisie.value !== props.licence);
+const licenceChangée = computed(() => licenceChoisie.value !== licence);
 
 // Contenu
 const mêmePourContenu = ref(false);
-const licenceContenuChoisie = ref(props.licenceContenu);
-const licenceContenuChangée = computed(() => licenceContenuChoisie.value !== props.licenceContenu);
+const licenceContenuChoisie = ref(licenceContenu || undefined);
+const licenceContenuChangée = computed(() => licenceContenuChoisie.value !== licenceContenu);
 watchEffect(() => {
   if (mêmePourContenu.value) {
     licenceContenuChoisie.value = licenceChoisie.value;
@@ -152,12 +157,12 @@ const sauvegarderLicence = () => {
   if (licenceChoisie.value)
     émettre('changerLicence', {
       licence: licenceChoisie.value,
-      licenceContenu: licenceContenuChoisie.value,
+      licenceContenu: licenceContenuChoisie.value || undefined,
     });
   dialogue.value = false;
 };
 const fermer = () => {
   dialogue.value = false;
-  licenceChoisie.value = props.licence;
+  licenceChoisie.value = licence || undefined;
 };
 </script>

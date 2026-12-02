@@ -26,8 +26,8 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import {ref} from 'vue';
 import type {types} from '@constl/ipa';
+import {ref} from 'vue';
 
 const props = defineProps<{id: string; clef: string; val: types.élémentsBd; modifiable: boolean}>();
 const émettre = defineEmits<{

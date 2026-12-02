@@ -73,7 +73,7 @@ onMounted(() => {
 });
 
 const constellationPrète = ref(false);
-constl.obtIdCompte().then(() => (constellationPrète.value = true));
+constl.compte.obtIdCompte().then(() => (constellationPrète.value = true));
 
 const compteInitialisé = suivre(constl.profil.suivreInitialisé);
 

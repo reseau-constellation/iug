@@ -80,7 +80,7 @@
             </v-btn-toggle>
             <div v-if="modeRejoindreCompte === 'manuel'">
               <v-fade-transition>
-                <div v-show="connexionsSFIP?.length">
+                <div v-show="connexionsLibp2p?.length">
                   <v-select
                     v-model="compteÀRejoindre"
                     :items="comptesEnLigneSansMoi.map(x => x.idCompte)"
@@ -112,7 +112,7 @@
                 </div>
               </v-fade-transition>
               <v-fade-transition>
-                <div v-show="!connexionsSFIP?.length">
+                <div v-show="!connexionsLibp2p?.length">
                   {{ t('accueil.initialiserCompte.texteEnConnexion') }}
                 </div>
               </v-fade-transition>
@@ -280,6 +280,7 @@ import ItemMembre from '/@/components/membres/ItemMembre.vue';
 
 import {schémaCodeR2AjoutDispositif} from '/@/codesR2';
 import {utiliserÉtatConditions} from '/@/état/conditions';
+import { InvitationRejoindreCompte } from '@constl/interface/réseau';
 
 const props = defineProps<{cheminement?: 'nouveau' | 'connecter'}>();
 
@@ -360,7 +361,7 @@ const suivantActif = computed<{actif: boolean; visible: boolean}>(() => {
     case 'noms':
       return {actif: Object.keys(noms.value).length > 0, visible: true};
     case 'rejoindreCompte':
-      return {actif: !!(compteÀRejoindre.value && codeSecretCompte.value), visible: true};
+      return {actif: !!(invitationRejoindreCompte.value), visible: true};
     case 'cestParti':
       return {actif: false, visible: false};
     default:
@@ -451,38 +452,35 @@ const imageChangée = (img?: {contenu: ArrayBuffer; fichier: string}) => {
 // Rejoindre compte
 const modeRejoindreCompte = ref<'automatique' | 'manuel'>('automatique');
 
-const codeSecretCompte = ref<string>();
+const invitationRejoindreCompte = ref<InvitationRejoindreCompte>();
 const compteÀRejoindre = ref<string>();
-const {résultats: comptesEnLigne} = rechercher(constl.réseau.suivreComptesRéseauEtEnLigne);
+const comptesEnLigne = suivre(constl.réseau.suivreConnexionsComptes);
 const comptesEnLigneSansMoi = computed(() =>
   (comptesEnLigne.value || []).filter(c => c.idCompte !== monIdCompte.value),
 );
 
-const monIdCompte = suivre(constl.suivreIdCompte);
+const monIdCompte = suivre(constl.compte.suivreIdCompte);
 
-const connexionsSFIP = suivre(constl.réseau.suivreConnexionsPostesSFIP, {});
+const connexionsLibp2p = suivre(constl.réseau.suivreConnexionsLibp2p, {});
 
 const compteÀRejoindreDétecté = async ({
-  idCompte,
-  codeSecret,
+  invitation,
   adresses,
 }: {
-  idCompte: string;
-  codeSecret: string;
+  invitation: InvitationRejoindreCompte;
   adresses?: string[];
 }) => {
   if (adresses) {
     for (const adresse of adresses) {
       try {
-        await constl.réseau.connecterÀAdresse({adresse});
+        await constl.services.libp2p.signaler({adresse});
         break;
       } catch {
         // Tant pis
       }
     }
   }
-  compteÀRejoindre.value = idCompte;
-  codeSecretCompte.value = codeSecret;
+  invitationRejoindreCompte.value = invitation;
 };
 
 // Persister les données
@@ -520,10 +518,9 @@ const créerCompte = async () => {
     }
     await constl.profil.initialiser();
   } else {
-    if (!compteÀRejoindre.value || !codeSecretCompte.value) return;
-    await constl.demanderEtPuisRejoindreCompte({
-      idCompte: compteÀRejoindre.value,
-      codeSecret: codeSecretCompte.value,
+    if (!invitationRejoindreCompte.value) return;
+    await constl.réseau.rejoindreCompteParInvitation({
+      invitation: invitationRejoindreCompte.value,
     });
   }
 
@@ -531,5 +528,5 @@ const créerCompte = async () => {
 };
 
 const idCompte = ref();
-constl.suivreIdCompte({f: id => (idCompte.value = id)});
+constl.compte.suivreIdCompte({f: id => {(idCompte.value = id)}});
 </script>

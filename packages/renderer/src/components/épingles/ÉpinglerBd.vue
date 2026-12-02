@@ -89,8 +89,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import {type favoris} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -102,6 +100,7 @@ import {utiliserConstellation} from '/@/components/utils';
 
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
+import { ContenuÉpingleBd } from '@constl/interface/bds';
 
 const props = defineProps<{idBd: string}>();
 
@@ -116,7 +115,7 @@ const dialogue = ref(false);
 const optionsAvancées = ref(false);
 
 // Épingle actuelle
-const épingle = suivre(constl.bds.suivreÉpingleBd, {idBd: computed(() => props.idBd)});
+const épingle = suivre(constl.bds.suivreÉpingle, {idBd: computed(() => props.idBd)});
 
 // Options
 const {
@@ -126,7 +125,7 @@ const {
   valide: baseValide,
   modifié: baseModifié,
 } = optionsDispositifs(
-  computed(() => épingle.value?.base),
+  computed(() => épingle.value?.épingle.base),
   'TOUS',
 );
 const {
@@ -136,7 +135,7 @@ const {
   valide: tableauxValide,
   modifié: tableauxModifié,
 } = optionsDispositifs(
-  computed(() => épingle.value?.données.tableaux),
+  computed(() => épingle.value?.épingle.données.tableaux),
   'TOUS',
 );
 const {
@@ -146,7 +145,7 @@ const {
   valide: fichiersTableauxValide,
   modifié: fichiersTableauxModifié,
 } = optionsDispositifs(
-  computed(() => épingle.value?.données.fichiers),
+  computed(() => épingle.value?.épingle.données.fichiers),
   'INSTALLÉ',
 );
 
@@ -164,7 +163,7 @@ const épingler = async () => {
   enProgrès.value = true;
 
   if (dispositifsBase.value !== 'AUCUN') {
-    const épingle: favoris.ÉpingleBd = {
+    const épingle: ContenuÉpingleBd = {
       type: 'bd',
       base: dispositifsBase.value,
       données: {
@@ -172,7 +171,7 @@ const épingler = async () => {
         fichiers: dispositifsFichiersTableaux.value,
       },
     };
-    await constl.bds.épinglerBd({
+    await constl.bds.épingler({
       idBd: props.idBd,
       options: épingle,
     });

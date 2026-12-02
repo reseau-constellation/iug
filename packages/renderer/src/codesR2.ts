@@ -1,6 +1,7 @@
+import { InvitationRejoindreCompte } from '@constl/interface/réseau';
+import {isLoopback} from '@libp2p/utils';
 import {multiaddr} from '@multiformats/multiaddr';
 import type {JSONSchemaType} from 'ajv';
-import {isLoopbackAddr} from 'is-loopback-addr';
 
 export type CodeR2 = CodeR2Connexion | CodeR2AjoutDispositif;
 
@@ -28,8 +29,7 @@ export const schémaCodeR2Connexion: JSONSchemaType<CodeR2Connexion> = {
 
 export type CodeR2AjoutDispositif = {
   type: 'ajout dispositif';
-  idCompte: string;
-  codeSecret: string;
+  invitation: InvitationRejoindreCompte;
   adresses?: string[];
 };
 
@@ -40,11 +40,20 @@ export const schémaCodeR2AjoutDispositif: JSONSchemaType<CodeR2AjoutDispositif>
       type: 'string',
       const: 'ajout dispositif',
     },
-    idCompte: {
-      type: 'string',
-    },
-    codeSecret: {
-      type: 'string',
+    invitation: {
+      type: "object",
+      properties: {
+        idCompte: {
+          type: 'string',
+        },
+        idPair: {
+          type: 'string',
+        },
+        codeSecret: {
+          type: 'string',
+        },
+      },
+      required: ["codeSecret", "idCompte", "idPair"]
     },
     adresses: {
       type: 'array',
@@ -54,7 +63,7 @@ export const schémaCodeR2AjoutDispositif: JSONSchemaType<CodeR2AjoutDispositif>
       nullable: true,
     },
   },
-  required: ['type', 'idCompte', 'codeSecret'],
+  required: ['type', 'invitation'],
 };
 
 export const comprimerAdresses = ({
@@ -65,7 +74,7 @@ export const comprimerAdresses = ({
   exclureLocales: boolean;
 }): string[] => {
   if (exclureLocales) {
-    adresses = adresses.filter(a => !isLoopbackAddr(multiaddr(a).nodeAddress().address));
+    adresses = adresses.filter(a => !isLoopback(multiaddr(a)));
   }
   return adresses;
 };

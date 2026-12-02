@@ -36,8 +36,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {type ComputedRef, computed} from 'vue';
 
@@ -53,7 +51,7 @@ import {utiliserConstellation} from '/@/components/utils';
 import {icôneCatégorieVariable} from '/@/components/variables/utils';
 
 const props = defineProps<{
-  résultat: types.résultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>;
+  résultat: RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>;
 }>();
 
 const constl = utiliserConstellation();
@@ -62,7 +60,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Sources résultat directes (nom, description, id de la variable)
-const sourceDirecte = (de: string): ComputedRef<types.infoRésultatTexte | undefined> => {
+const sourceDirecte = (de: string): ComputedRef<InfoRésultatTexte | undefined> => {
   return computed(() => {
     const {de: sourceRésultat, info} = props.résultat.résultatObjectif;
     if (info.type === 'texte' && sourceRésultat === de) {
@@ -81,24 +79,24 @@ const infoSourceId = sourceDirecte('id');
 const icône = computed(() =>
   catégorie.value ? icôneCatégorieVariable(catégorie.value) : 'mdi-variable',
 );
-const catégorie = suivre(constl.variables.suivreCatégorieVariable, {
+const catégorie = suivre(constl.variables.suivreCatégorie, {
   idVariable: computed(() => props.résultat.id),
 });
 
 // Nom
-const noms = suivre(constl.variables.suivreNomsVariable, {
+const noms = suivre(constl.variables.suivreNoms, {
   idVariable: computed(() => props.résultat.id),
 });
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Descriptions
-const descriptions = suivre(constl.variables.suivreDescriptionsVariable, {
+const descriptions = suivre(constl.variables.suivreDescriptions, {
   idVariable: computed(() => props.résultat.id),
 });
 const descriptionTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursVariable, {
+const auteurs = suivre(constl.réseau.suivreAuteurs, {
   idVariable: computed(() => props.résultat.id),
 });
 </script>

@@ -35,8 +35,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {type ComputedRef, computed} from 'vue';
 
@@ -50,7 +48,7 @@ import TexteSurligneRecherche from './TexteSurlignéRecherche.vue';
 import ImageProfil from '/@/components/communs/ImageProfil.vue';
 
 const props = defineProps<{
-  résultat: types.résultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>;
+  résultat: RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>;
 }>();
 
 const constl = utiliserConstellation();
@@ -59,7 +57,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Source résultat
-const sourceDirecte = (de: string): ComputedRef<types.infoRésultatTexte | undefined> => {
+const sourceDirecte = (de: string): ComputedRef<InfoRésultatTexte | undefined> => {
   return computed(() => {
     const {de: sourceRésultat, info} = props.résultat.résultatObjectif;
     if (info.type === 'texte' && sourceRésultat === de) {

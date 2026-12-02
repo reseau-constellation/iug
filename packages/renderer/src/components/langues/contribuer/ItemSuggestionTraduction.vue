@@ -69,7 +69,7 @@ const effacer = () => {
 };
 
 // Autorisations
-const monCompte = suivre(constl.suivreIdCompte);
+const monCompte = suivre(constl.compte.suivreIdCompte);
 const autorisé = computed(() => {
   return props.suggestion.பங்கேற்பாளர் === monCompte.value;
 });

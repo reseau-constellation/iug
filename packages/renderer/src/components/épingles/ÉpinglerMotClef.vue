@@ -47,8 +47,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import {type favoris} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -60,6 +58,7 @@ import {utiliserConstellation} from '/@/components/utils';
 
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
+import { ContenuÉpingleMotClef } from '@constl/interface/mots-clefs';
 
 const props = defineProps<{idMotClef: string}>();
 
@@ -73,7 +72,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const dialogue = ref(false);
 
 // Épingle actuelle
-const épingle = suivre(constl.motsClefs.suivreÉpingleMotClef, {
+const épingle = suivre(constl.motsClefs.suivreÉpingle, {
   idMotClef: computed(() => props.idMotClef),
 });
 
@@ -85,7 +84,7 @@ const {
   valide: baseValide,
   modifié: baseModifiée,
 } = optionsDispositifs(
-  computed(() => épingle.value?.base),
+  computed(() => épingle.value?.épingle.base),
   'TOUS',
 );
 
@@ -95,11 +94,11 @@ const épingler = async () => {
   enProgrès.value = true;
 
   if (dispositifsBase.value && dispositifsBase.value !== 'AUCUN') {
-    const épingle: favoris.ÉpingleMotClef = {
+    const épingle: ContenuÉpingleMotClef = {
       type: 'motClef',
       base: dispositifsBase.value,
     };
-    await constl.motsClefs.épinglerMotClef({
+    await constl.motsClefs.épingler({
       idMotClef: props.idMotClef,
       options: épingle,
     });

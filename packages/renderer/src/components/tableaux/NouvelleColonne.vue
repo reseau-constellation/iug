@@ -114,8 +114,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -131,6 +129,7 @@ import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
 import ItemRegle from '/@/components/règles/ItemRègle.vue';
 import ItemRegleColonne from '/@/components/règles/ItemRègleColonne.vue';
 import NouvelleRegle from '/@/components/règles/NouvelleRègle.vue';
+import { RègleColonne, RègleVariable, RègleVariableAvecId } from '@constl/interface/règles';
 
 const props = defineProps<{
   idTableau?: string;
@@ -146,7 +145,7 @@ const émettre = defineEmits<{
       idVariable: string;
       idColonne?: string;
       index: boolean;
-      règles: valid.règleVariable[];
+      règles: RègleVariable[];
     },
   ): void;
 }>();
@@ -240,7 +239,7 @@ const idVariableChoisie = ref(props.idVariable);
 const choisirVariable = (idVar: string) => (idVariableChoisie.value = idVar);
 
 // Catégorie variable
-const catégorieVariableChoisie = suivre(constl.variables.suivreCatégorieVariable, {
+const catégorieVariableChoisie = suivre(constl.variables.suivreCatégorie, {
   idVariable: idVariableChoisie,
 });
 const catégorieBaseVariableChoisie = computed(() => catégorieVariableChoisie.value?.catégorie);
@@ -249,10 +248,10 @@ const catégorieBaseVariableChoisie = computed(() => catégorieVariableChoisie.v
 const index = ref(false);
 
 // Règles variable associée
-const règlesVariable = suivre(constl.variables.suivreRèglesVariable, {
+const règlesVariable = suivre(constl.variables.suivreRègles, {
   idVariable: idVariableChoisie,
 });
-const règlesExistantes = computed<valid.règleColonne[] | undefined>(() => {
+const règlesExistantes = computed<RègleColonne[] | undefined>(() => {
   const idVariable = idVariableChoisie.value;
   if (!idVariable) return undefined;
   return règlesVariable.value?.map(r => ({
@@ -263,9 +262,9 @@ const règlesExistantes = computed<valid.règleColonne[] | undefined>(() => {
 });
 
 // Règles colonne
-const règlesColonne = ref<valid.règleVariableAvecId[]>([]);
+const règlesColonne = ref<RègleVariableAvecId[]>([]);
 
-const ajouterRègle = (règle: valid.règleVariable) => {
+const ajouterRègle = (règle: RègleVariable) => {
   const idRègle = uuidv4();
   règlesColonne.value = [...règlesColonne.value, {règle: règle, id: idRègle}];
 };

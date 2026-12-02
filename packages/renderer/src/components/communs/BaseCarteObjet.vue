@@ -135,10 +135,10 @@
         />
         <auteurs-objet :auteurs="auteurs" />
         <gerer-auteurs
-          v-if="monAutorisation === 'MODÉRATEUR'"
+          v-if="monAutorisation === 'MODÉRATRICE'"
           :id="id"
           :auteurs="auteurs"
-          :permission-moderateur="monAutorisation === 'MODÉRATEUR'"
+          :permission-moderateur="monAutorisation === 'MODÉRATRICE'"
         >
           <template #activateur="{props: propsActivateurAuteurs}">
             <v-chip
@@ -173,8 +173,6 @@
 </template>
 
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 
@@ -193,6 +191,7 @@ import LienObjet from './LienObjet.vue';
 import DialogueNoms from './listeNoms/DialogueNoms.vue';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
+import { InfoAuteur } from '@constl/interface/objets';
 
 const props = defineProps<{
   id: string;
@@ -201,7 +200,7 @@ const props = defineProps<{
   image?: string | null;
   icone?: string;
   fichiersEpinglables: boolean;
-  auteurs?: types.infoAuteur[];
+  auteurs?: InfoAuteur[];
   sauvegardePossible?: boolean;
 }>();
 const émettre = defineEmits<{
@@ -223,7 +222,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const dialogue = ref(false);
 
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.id)});
+const monAutorisation = suivre(constl.compte.suivrePermission, {idObjet: computed(() => àIdOrbite(props.id))});
 
 // Nom
 const nom = அகராதியிலிருந்து_மொழிபெயர்ப்பு(computed(() => props.noms));
@@ -232,7 +231,7 @@ const nom = அகராதியிலிருந்து_மொழிபெ�
 const description = அகராதியிலிருந்து_மொழிபெயர்ப்பு(computed(() => props.descriptions));
 
 // Épingles
-const statutFavoris = suivre(constl.favoris.suivreÉtatFavori, {idObjet: computed(() => props.id)});
+const statutFavoris = suivre(constl.favoris.suivreFavoris, {idObjet: computed(() => props.id)});
 const épinglé = computed(() => !!statutFavoris.value);
 
 // Effacer objet

@@ -218,7 +218,7 @@ const clefTableauNuée = ref<string>();
 const schémaSpécificationBdsNuée = ref<bds.schémaSpécificationBd>();
 
 watchEffect(async () => {
-  schémaSpécificationBdsNuée.value = await constl.nuées.générerSchémaBdNuée({
+  schémaSpécificationBdsNuée.value = await constl.nuées.générerSchéma({
     idNuée: props.idNuee,
     licence: licenceDéfaut.value,
   });

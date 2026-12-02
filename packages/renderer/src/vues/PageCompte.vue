@@ -150,7 +150,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const {smAndUp, mdAndUp} = useDisplay();
 
 // Mon ID compte
-const idCompte = suivre(constl.suivreIdCompte);
+const idCompte = suivre(constl.compte.suivreIdCompte);
 
 // Image profil
 const imageProfil = suivre(constl.profil.suivreImage);

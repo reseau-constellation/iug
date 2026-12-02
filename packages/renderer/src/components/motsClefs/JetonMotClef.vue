@@ -26,6 +26,6 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
 // Nom du mot-clef
-const noms = suivre(constl.motsClefs.suivreNomsMotClef, {idMotClef: computed(() => props.id)});
+const noms = suivre(constl.motsClefs.suivreNoms, {idMotClef: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 </script>

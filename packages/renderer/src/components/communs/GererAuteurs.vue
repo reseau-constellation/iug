@@ -102,7 +102,7 @@ import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 
 const props = defineProps<{
   id: string;
-  auteurs: types.infoAuteur[] | undefined;
+  auteurs: InfoAuteur[] | undefined;
   permissionModerateur: boolean;
 }>();
 const émettre = defineEmits<{
@@ -146,7 +146,7 @@ const membresDisponibles = computed(() => {
     if (sélectionnés.value.includes(m.id)) return false;
 
     if (ajouterCommeModérateur.value) {
-      return !(props.auteurs?.find(x => x.idCompte === m.id)?.rôle === 'MODÉRATEUR');
+      return !(props.auteurs?.find(x => x.idCompte === m.id)?.rôle === 'MODÉRATRICE');
     } else {
       return !props.auteurs?.map(a => a.idCompte).includes(m.id);
     }

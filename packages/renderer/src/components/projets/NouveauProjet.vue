@@ -231,17 +231,17 @@ const créerProjet = async () => {
   const idProjet = await constl.projets.créerProjet();
   if (!idProjet) throw new Error('Projet non créé.');
 
-  await constl.projets.sauvegarderNomsProjet({
+  await constl.projets.sauvegarderNoms({
     idProjet,
     noms: Object.fromEntries(Object.entries(noms.value)),
   });
-  await constl.projets.sauvegarderDescriptionsProjet({
+  await constl.projets.sauvegarderDescriptions({
     idProjet,
     descriptions: Object.fromEntries(Object.entries(descriptions.value)),
   });
-  await constl.projets.ajouterMotsClefsProjet({idProjet, idsMotsClefs: motsClefs.value});
+  await constl.projets.ajouterMotsClefs({idProjet, idsMotsClefs: motsClefs.value});
   await Promise.all(
-    bds.value.map(async idBd => await constl.projets.ajouterBdProjet({idProjet, idBd})),
+    bds.value.map(async idBd => await constl.projets.ajouterBd({idProjet, idBd})),
   );
 
   émettre('nouveau', idProjet);

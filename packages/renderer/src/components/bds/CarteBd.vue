@@ -162,8 +162,8 @@
     />
     <ItemTableau
       v-for="tableau in tableaux"
-      :id="tableau.id"
-      :key="tableau.clef"
+      :id="tableau"
+      :key="tableau"
     />
     <v-skeleton-loader
       v-if="!tableaux"
@@ -222,24 +222,24 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const {obtImageDéco} = utiliserImagesDéco();
 
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.id)});
+const monAutorisation = suivre(constl.bds.suivrePermission, {idObjet: computed(() => props.id)});
 
 // Nom bd
-const noms = suivre(constl.bds.suivreNomsBd, {idBd: computed(() => props.id)}, {});
+const noms = suivre(constl.bds.suivreNoms, {idBd: computed(() => props.id)}, {});
 
 const ajusterNoms = async (nms: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes: noms.value, nouvelles: nms});
   for (const langue of àEffacer) {
-    await constl.bds.effacerNomBd({idBd: props.id, langue});
+    await constl.bds.effacerNom({idBd: props.id, langue});
   }
-  await constl.bds.sauvegarderNomsBd({
+  await constl.bds.sauvegarderNoms({
     idBd: props.id,
     noms: àAjouter,
   });
 };
 
 // Descriptions bd
-const descriptions = suivre(constl.bds.suivreDescriptionsBd, {idBd: computed(() => props.id)}, {});
+const descriptions = suivre(constl.bds.suivreDescriptions, {idBd: computed(() => props.id)}, {});
 
 const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({
@@ -247,9 +247,9 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
     nouvelles: descrs,
   });
   for (const langue of àEffacer) {
-    await constl.bds.effacerDescriptionBd({idBd: props.id, langue});
+    await constl.bds.effacerDescription({idBd: props.id, langue});
   }
-  await constl.bds.sauvegarderDescriptionsBd({
+  await constl.bds.sauvegarderDescriptions({
     idBd: props.id,
     descriptions: àAjouter,
   });
@@ -260,11 +260,11 @@ const image = sourceImage(suivre(constl.bds.suivreImage, {idBd: computed(() => p
 const imageDéfaut = obtImageDéco('logoBD');
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursBd, {idBd: computed(() => props.id)});
+const auteurs = suivre(constl.bds.suivreAuteurs, {idBd: computed(() => props.id)});
 
 // Licence
-const licence = suivre(constl.bds.suivreLicenceBd, {idBd: computed(() => props.id)});
-const licenceContenu = suivre(constl.bds.suivreLicenceContenuBd, {idBd: computed(() => props.id)});
+const licence = suivre(constl.bds.suivreLicence, {idBd: computed(() => props.id)});
+const licenceContenu = suivre(constl.bds.suivreLicenceContenu, {idBd: computed(() => props.id)});
 const changerLicence = async ({
   licence: nouvelleLicence,
   licenceContenu: nouvelleLicenceContenu,
@@ -273,28 +273,28 @@ const changerLicence = async ({
   licenceContenu?: string;
 }) => {
   await Promise.all([
-    constl.bds.changerLicenceBd({idBd: props.id, licence: nouvelleLicence}),
-    constl.bds.changerLicenceContenuBd({idBd: props.id, licenceContenu: nouvelleLicenceContenu}),
+    constl.bds.changerLicence({idBd: props.id, licence: nouvelleLicence}),
+    constl.bds.changerLicenceContenu({idBd: props.id, licenceContenu: nouvelleLicenceContenu}),
   ]);
 };
 
 // Variables
-const variables = suivre(constl.bds.suivreVariablesBd, {idBd: computed(() => props.id)});
+const variables = suivre(constl.bds.suivreVariables, {idBd: computed(() => props.id)});
 
 // Mots-clefs
-const motsClefs = suivre(constl.bds.suivreMotsClefsBd, {idBd: computed(() => props.id)});
+const motsClefs = suivre(constl.bds.suivreMotsClefs, {idBd: computed(() => props.id)});
 const sauvegarderMotsClefs = async (àJour: string[]) => {
   const nouveaux = àJour.filter(m => !motsClefs.value?.includes(m));
   const àEnlever = motsClefs.value?.filter(m => !àJour.includes(m)) || [];
-  await constl.bds.ajouterMotsClefsBd({
+  await constl.bds.ajouterMotsClefs({
     idBd: props.id,
     idsMotsClefs: nouveaux,
   });
-  await Promise.all(àEnlever.map(m => constl.bds.effacerMotClefBd({idBd: props.id, idMotClef: m})));
+  await Promise.all(àEnlever.map(m => constl.bds.effacerMotClef({idBd: props.id, idMotClef: m})));
 };
 
 // Tableaux
-const tableaux = suivre(constl.bds.suivreTableauxBd, {idBd: computed(() => props.id)});
+const tableaux = suivre(constl.bds.suivreTableaux, {idBd: computed(() => props.id)});
 
 // Effacer
 const effacerBd = async () => {

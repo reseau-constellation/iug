@@ -1,20 +1,20 @@
-import type {valid} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 import {computed, type ComputedRef, isRef, type MaybeRef, ref} from 'vue';
 
 import {utiliserConstellation} from '/@/components/utils';
+import { ErreurRègleBornesColonneInexistante, ErreurRègleBornesVariableNonPrésente, ErreurRègleCatégoriqueColonneInexistante } from '@constl/interface/règles';
 
 export const utiliserMonAutorisationRègleSourceErreur = ({
   erreur,
   idTableau,
 }: {
   erreur: MaybeRef<
-    | valid.erreurRègleBornesColonneInexistante
-    | valid.erreurRègleBornesVariableNonPrésente
-    | valid.erreurRègleCatégoriqueColonneInexistante
+    | ErreurRègleBornesColonneInexistante
+    | ErreurRègleBornesVariableNonPrésente
+    | ErreurRègleCatégoriqueColonneInexistante
   >;
   idTableau: MaybeRef<string>;
-}): ComputedRef<'MODÉRATEUR' | 'MEMBRE' | undefined> => {
+}): ComputedRef<'MODÉRATRICE' | 'MEMBRE' | undefined> => {
   const réfErreur = isRef(erreur) ? erreur : ref(erreur);
   const réfIdTableau = isRef(idTableau) ? idTableau : ref(idTableau);
 

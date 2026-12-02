@@ -62,7 +62,7 @@
 </template>
 
 <script setup lang="ts">
-import type {tableaux, valid} from '@constl/ipa';
+import type {tableaux} from '@constl/ipa';
 
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
@@ -77,14 +77,14 @@ const props = defineProps<{
   clef: string;
   noms: {[langue: string]: string};
   idTableau?: string;
-  colonnes: {info: tableaux.InfoCol; règles: valid.règleVariable[]}[];
+  colonnes: {info: tableaux.InfoCol; règles: RègleVariable[]}[];
   modificationPermise: boolean;
 }>();
 const émettre = defineEmits<{
   (é: 'modifier-noms', noms: {[langue: string]: string}): void;
   (
     é: 'nouvelle-colonne',
-    info: {idVariable: string; index?: boolean; règles: valid.règleVariable[]},
+    info: {idVariable: string; index?: boolean; règles: RègleVariable[]},
   ): void;
   (é: 'modifier-colonne', info: {idColonne: string; idVariable?: string; index?: boolean}): void;
   (é: 'effacer-colonne', idColonne: string): void;
@@ -108,11 +108,7 @@ const modifierColonne = (idColonne: string, info: {idVariable?: string; index?: 
 const effacerColonne = (idColonne: string) => {
   émettre('effacer-colonne', idColonne);
 };
-const ajouterColonne = (info: {
-  idVariable: string;
-  index?: boolean;
-  règles: valid.règleVariable[];
-}) => {
+const ajouterColonne = (info: {idVariable: string; index?: boolean; règles: RègleVariable[]}) => {
   émettre('nouvelle-colonne', info);
 };
 </script>

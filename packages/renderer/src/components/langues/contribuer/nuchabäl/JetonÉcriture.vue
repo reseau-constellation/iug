@@ -18,7 +18,7 @@ const props = defineProps<{code: string}>();
 const nuchabäl = utiliserNuchabäl();
 
 const nom = suivre(
-  async ({runuk, f}: {runuk: string; f: types.schémaFonctionSuivi<string | undefined>}) => {
+  async ({runuk, f}: {runuk: string; f: Suivi<string | undefined>}) => {
     const fRetour = nuchabäl.tatzeqelbejRubiTzibanem({runuk, sm: f});
     return async () => fRetour();
   },

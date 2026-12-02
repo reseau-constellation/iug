@@ -242,16 +242,16 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 const contacts = suivre(constl.profil.suivreContacts, {idCompte: computed(() => props.id)});
 
 // Dispositifs
-const dispositifsMembre = suivre(constl.suivreDispositifs, {idCompte: computed(() => props.id)});
+const dispositifsMembre = suivre(constl.compte.suivreDispositifsAutorisés, {idCompte: computed(() => props.id)});
 
 // Bds
-const bdsMembre = suivre(constl.réseau.suivreBdsMembre, {idCompte: computed(() => props.id)});
+const bdsMembre = suivre(constl.bds.suivreBds, {idCompte: computed(() => props.id)});
 
 // Projets
-const projetsMembre = suivre(constl.réseau.suivreProjetsMembre, {
+const projetsMembre = suivre(constl.projets.suivreProjets, {
   idCompte: computed(() => props.id),
 });
 
 // Nuées
-const nuéesMembre = suivre(constl.réseau.suivreNuéesMembre, {idCompte: computed(() => props.id)});
+const nuéesMembre = suivre(constl.nuées.suivreNuées, {idCompte: computed(() => props.id)});
 </script>

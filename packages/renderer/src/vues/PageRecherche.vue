@@ -116,8 +116,6 @@
   </v-container>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {type Ref, watchEffect} from 'vue';
 
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
@@ -125,6 +123,12 @@ import {ref} from 'vue';
 import {MultiChercheur, utiliserConstellation} from '/@/components/utils';
 import {utiliserImagesDéco} from '/@/composables/images';
 
+import type {
+  InfoRésultatRecherche,
+  InfoRésultatTexte,
+  InfoRésultatVide,
+  RésultatRecherche,
+} from '@constl/interface/recherche';
 import TitrePage from '../components/communs/TitrePage.vue';
 import CarteBd from '/@/components/bds/CarteBd.vue';
 import CarteMotClef from '/@/components/motsClefs/CarteMotClef.vue';
@@ -181,28 +185,18 @@ const itemsTypesDonnées: {
 ];
 
 const résultatsRechercheBd =
-  ref<
-    types.résultatRecherche<
-      types.infoRésultatTexte | types.infoRésultatRecherche<types.infoRésultatTexte>
-    >[]
-  >();
-const résultatsRechercheMotsClefs = ref<types.résultatRecherche<types.infoRésultatTexte>[]>();
-const résultatsRechercheVariables = ref<types.résultatRecherche<types.infoRésultatTexte>[]>();
+  ref<RésultatRecherche<InfoRésultatTexte | InfoRésultatRecherche<InfoRésultatTexte>>[]>();
+const résultatsRechercheMotsClefs = ref<RésultatRecherche<InfoRésultatTexte>[]>();
+const résultatsRechercheVariables = ref<RésultatRecherche<InfoRésultatTexte>[]>();
 const résultatsRechercheProjets =
   ref<
-    types.résultatRecherche<
-      | types.infoRésultatTexte
-      | types.infoRésultatRecherche<
-          types.infoRésultatTexte | types.infoRésultatRecherche<types.infoRésultatTexte>
-        >
+    RésultatRecherche<
+      | InfoRésultatTexte
+      | InfoRésultatRecherche<InfoRésultatTexte | InfoRésultatRecherche<InfoRésultatTexte>>
     >[]
   >();
 const résultatsRechercheNuée =
-  ref<
-    types.résultatRecherche<
-      types.infoRésultatTexte | types.infoRésultatRecherche<types.infoRésultatTexte>
-    >[]
-  >();
+  ref<RésultatRecherche<InfoRésultatTexte | InfoRésultatRecherche<InfoRésultatTexte>>[]>();
 
 const chercheur = new MultiChercheur();
 const {nOuProfondeur} = chercheur;
@@ -226,14 +220,14 @@ watchEffect(async () => {
         }: {
           requête: string;
           nOuProfondeur: number;
-          réfRésultat: Ref<
-            types.résultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>[]
-          >;
+          réfRésultat: Ref<RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>[]>;
         }) => {
-          return await constl.recherche.rechercherMotsClefsSelonTexte({
+          return await constl.motsClefs.recherche.selonTexte({
             texte: requête,
-            f: x => (réfRésultat.value = x),
-            nRésultatsDésirés: nOuProfondeur,
+            f: x => {
+              réfRésultat.value = x;
+            },
+            n: nOuProfondeur,
           });
         },
       });
@@ -250,14 +244,14 @@ watchEffect(async () => {
         }: {
           requête: string;
           nOuProfondeur: number;
-          réfRésultat: Ref<
-            types.résultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>[]
-          >;
+          réfRésultat: Ref<RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>[]>;
         }) => {
-          return await constl.recherche.rechercherVariablesSelonTexte({
+          return await constl.variables.recherche.selonTexte({
             texte: requête,
-            f: x => (réfRésultat.value = x),
-            nRésultatsDésirés: nOuProfondeur,
+            f: x => {
+              réfRésultat.value = x;
+            },
+            n: nOuProfondeur,
           });
         },
       });
@@ -275,17 +269,19 @@ watchEffect(async () => {
           requête: string;
           nOuProfondeur: number;
           réfRésultat: Ref<
-            types.résultatRecherche<
-              | types.infoRésultatTexte
-              | types.infoRésultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>
-              | types.infoRésultatVide
+            RésultatRecherche<
+              | InfoRésultatTexte
+              | InfoRésultatRecherche<InfoRésultatTexte | InfoRésultatVide>
+              | InfoRésultatVide
             >[]
           >;
         }) => {
-          return await constl.recherche.rechercherBdsSelonTexte({
+          return await constl.bds.recherche.selonTexte({
             texte: requête,
-            f: x => (réfRésultat.value = x),
-            nRésultatsDésirés: nOuProfondeur,
+            f: x => {
+              réfRésultat.value = x;
+            },
+            n: nOuProfondeur,
           });
         },
       });
@@ -303,21 +299,23 @@ watchEffect(async () => {
           requête: string;
           nOuProfondeur: number;
           réfRésultat: Ref<
-            types.résultatRecherche<
-              | types.infoRésultatTexte
-              | types.infoRésultatRecherche<
-                  | types.infoRésultatTexte
-                  | types.infoRésultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>
-                  | types.infoRésultatVide
+            RésultatRecherche<
+              | InfoRésultatTexte
+              | InfoRésultatRecherche<
+                  | InfoRésultatTexte
+                  | InfoRésultatRecherche<InfoRésultatTexte | InfoRésultatVide>
+                  | InfoRésultatVide
                 >
-              | types.infoRésultatVide
+              | InfoRésultatVide
             >[]
           >;
         }) => {
-          return await constl.recherche.rechercherProjetsSelonTexte({
+          return await constl.projets.recherche.selonTexte({
             texte: requête,
-            f: x => (réfRésultat.value = x),
-            nRésultatsDésirés: nOuProfondeur,
+            f: x => {
+              réfRésultat.value = x;
+            },
+            n: nOuProfondeur,
           });
         },
       });
@@ -335,17 +333,19 @@ watchEffect(async () => {
           requête: string;
           nOuProfondeur: number;
           réfRésultat: Ref<
-            types.résultatRecherche<
-              | types.infoRésultatTexte
-              | types.infoRésultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>
-              | types.infoRésultatVide
+            RésultatRecherche<
+              | InfoRésultatTexte
+              | InfoRésultatRecherche<InfoRésultatTexte | InfoRésultatVide>
+              | InfoRésultatVide
             >[]
           >;
         }) => {
-          return await constl.recherche.rechercherNuéesSelonTexte({
+          return await constl.nuées.recherche.selonTexte({
             texte: requête,
-            f: x => (réfRésultat.value = x),
-            nRésultatsDésirés: nOuProfondeur,
+            f: x => {
+              réfRésultat.value = x;
+            },
+            n: nOuProfondeur,
           });
         },
       });

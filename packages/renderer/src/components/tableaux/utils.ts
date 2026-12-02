@@ -1,4 +1,4 @@
-import type {variables as typesVariables, valid} from '@constl/ipa';
+import type {variables as typesVariables} from '@constl/ipa';
 
 import {utiliserConstellation} from '../utils';
 
@@ -13,7 +13,7 @@ export const créerColonneTableau = async ({
   idVariable: string;
   idColonne?: string;
   index?: boolean;
-  règles: valid.règleVariable[];
+  règles: RègleVariable[];
 }) => {
   const constl = utiliserConstellation();
   const idColonneFinale = await constl.tableaux.ajouterColonneTableau({

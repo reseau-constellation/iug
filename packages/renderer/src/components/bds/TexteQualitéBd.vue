@@ -29,7 +29,7 @@ const constl = utiliserConstellation();
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Qualité BD
-const qualité = suivre(constl.bds.suivreQualitéBd, {idBd: computed(() => props.id)});
+const qualité = suivre(constl.bds.suivreScoreQualité, {idBd: computed(() => props.id)});
 const score = computed(() => {
   return qualité.value?.total;
 });

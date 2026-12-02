@@ -44,19 +44,19 @@
   </carte-colonne-tableau>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
 import {மொழிகளைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, onMounted, ref} from 'vue';
 import {utiliserConstellation} from '../utils';
 import CarteColonneTableau from './CarteColonneTableau.vue';
+import { RègleColonne, RègleVariable } from '@constl/interface/règles';
 
 const props = defineProps<{
   index: boolean;
   permissionModifier: boolean;
   idColonne: string;
-  regles: valid.règleColonne[] | undefined;
+  regles: RègleColonne[] | undefined;
   idVariable?: string;
   idTableau: string;
   ordonnable: boolean;
@@ -71,7 +71,7 @@ const émettre = defineEmits<{
       index: boolean;
       variable?: string;
       règles: {
-        nouvelles: valid.règleVariable[];
+        nouvelles: RègleVariable[];
         àEffacer: string[];
       };
     },
@@ -84,7 +84,7 @@ const constl = utiliserConstellation();
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
 // Noms
-const noms = suivre(constl.variables.suivreNomsVariable, {
+const noms = suivre(constl.variables.suivreNoms, {
   idVariable: computed(() => props.idVariable),
 });
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);

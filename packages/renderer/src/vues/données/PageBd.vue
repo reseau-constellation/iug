@@ -285,7 +285,7 @@
           <gerer-auteurs
             :id="id"
             :auteurs="auteurs"
-            :permission-moderateur="monAutorisation === 'MODÉRATEUR'"
+            :permission-moderateur="monAutorisation === 'MODÉRATRICE'"
           >
             <template #activateur="{props: propsActivateur}">
               <item-auteurs
@@ -303,13 +303,13 @@
           <dialogue-licence
             :licence="licence"
             :licence-contenu="licenceContenu"
-            :permission-modifier="monAutorisation === 'MODÉRATEUR'"
+            :permission-modifier="monAutorisation === 'MODÉRATRICE'"
             @changer-licence="changerLicence"
           >
             <template #activateur="{props: propsActivateur}">
               <item-licence
                 v-bind="propsActivateur"
-                :licence="licence"
+                :licence="licence || undefined"
                 @changer-licence="changerLicence"
               />
             </template>
@@ -400,14 +400,14 @@
           >
             <template #item="{element: ong}">
               <v-tab
-                :value="ong.clef"
+                :value="ong.id"
                 color="primary"
                 size="small"
                 density="compact"
               >
                 <entete-tableau
                   :id="ong.id"
-                  :clef="ong.clef"
+                  :clef="ong.id"
                   @effacer="() => effacerTableau(ong.id)"
                 />
               </v-tab>
@@ -450,8 +450,8 @@
           <v-slide-group-item
             v-for="ong in tableaux"
             v-slot="{isSelected, toggle}"
-            :key="ong.clef"
-            :value="ong.clef"
+            :key="ong"
+            :value="ong"
           >
             <v-chip
               class="mx-1"
@@ -462,8 +462,8 @@
               @click="toggle"
             >
               <entete-tableau
-                :id="ong.id"
-                :clef="ong.clef"
+                :id="ong"
+                :clef="ong"
               />
             </v-chip>
           </v-slide-group-item>
@@ -533,11 +533,11 @@
       <v-window v-model="tableauActif">
         <v-window-item
           v-for="tableau in tableaux"
-          :key="tableau.clef"
-          :value="tableau.clef"
+          :key="tableau"
+          :value="tableau"
         >
           <tableau-bd
-            :id-tableau="tableau.id"
+            :id-tableau="tableau"
             :id-bd="id"
           />
         </v-window-item>
@@ -546,8 +546,6 @@
   </v-container>
 </template>
 <script setup lang="ts">
-import type {tableaux as typesTableaux} from '@constl/ipa';
-
 import {useDisplay, useRtl} from 'vuetify';
 
 import {suivre} from '@constl/vue';
@@ -594,7 +592,8 @@ import EpinglerBd from '/@/components/épingles/ÉpinglerBd.vue';
 import {utiliserImagesDéco} from '/@/composables/images';
 import {utiliserHistoriqueDocuments} from '/@/état/historiqueDocuments';
 
-import type {valid} from '@constl/ipa';
+import type {RègleVariable} from '@constl/interface/règles';
+import type {InfoColonne} from '@constl/interface/tableaux';
 import {ajusterTexteTraductible, sourceImage} from '/@/utils';
 
 const props = defineProps<{id: string}>();
@@ -617,25 +616,25 @@ onMounted(() => {
 const imageVide = obtImageDéco('vide');
 
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.id)});
+const monAutorisation = suivre(constl.bds.suivrePermission, {idObjet: computed(() => props.id)});
 
 // Nom de la Bd
-const noms = suivre(constl.bds.suivreNomsBd, {idBd: computed(() => props.id)});
+const noms = suivre(constl.bds.suivreNoms, {idBd: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 const ajusterNoms = async (nms: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes: noms.value, nouvelles: nms});
   for (const langue of àEffacer) {
-    await constl.bds.effacerNomBd({idBd: props.id, langue});
+    await constl.bds.effacerNom({idBd: props.id, langue});
   }
-  await constl.bds.sauvegarderNomsBd({
+  await constl.bds.sauvegarderNoms({
     idBd: props.id,
     noms: àAjouter,
   });
 };
 
 // Description de la Bd
-const descriptions = suivre(constl.bds.suivreDescriptionsBd, {
+const descriptions = suivre(constl.bds.suivreDescriptions, {
   idBd: computed(() => props.id),
 });
 const descrTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
@@ -646,9 +645,9 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
     nouvelles: descrs,
   });
   for (const langue of àEffacer) {
-    await constl.bds.effacerDescriptionBd({idBd: props.id, langue});
+    await constl.bds.effacerDescription({idBd: props.id, langue});
   }
-  await constl.bds.sauvegarderDescriptionsBd({
+  await constl.bds.sauvegarderDescriptions({
     idBd: props.id,
     descriptions: àAjouter,
   });
@@ -671,27 +670,27 @@ const modifierImage = async (image?: {contenu: ArrayBuffer; fichier: string}) =>
 };
 
 // Statut
-const statut = suivre(constl.bds.suivreStatutBd, {idBd: computed(() => props.id)});
+const statut = suivre(constl.bds.suivreStatut, {idBd: computed(() => props.id)});
 
 // Variables
-const variables = suivre(constl.bds.suivreVariablesBd, {idBd: computed(() => props.id)});
+const variables = suivre(constl.bds.suivreVariables, {idBd: computed(() => props.id)});
 
 // Mots-clefs
-const motsClefs = suivre(constl.bds.suivreMotsClefsBd, {idBd: computed(() => props.id)});
+const motsClefs = suivre(constl.bds.suivreMotsClefs, {idBd: computed(() => props.id)});
 const sauvegarderMotsClefs = async (àJour: string[]) => {
   const nouveaux = àJour.filter(m => !motsClefs.value?.includes(m));
   const àEnlever = motsClefs.value?.filter(m => !àJour.includes(m)) || [];
-  await constl.bds.ajouterMotsClefsBd({
+  await constl.bds.ajouterMotsClefs({
     idBd: props.id,
     idsMotsClefs: nouveaux,
   });
-  await Promise.all(àEnlever.map(m => constl.bds.effacerMotClefBd({idBd: props.id, idMotClef: m})));
+  await Promise.all(àEnlever.map(m => constl.bds.effacerMotClef({idBd: props.id, idMotClef: m})));
 };
 
 // Géographie
 /* À faire
 cosnt géog = suivre(
-  constl.bds.suivreGéographieBd, 
+  constl.bds.suivreGéographie, 
   {
     idBd: props.id
   },
@@ -699,13 +698,13 @@ cosnt géog = suivre(
 */
 
 // Tableaux
-const tableaux = suivre(constl.bds.suivreTableauxBd, {idBd: computed(() => props.id)});
+const tableaux = suivre(constl.bds.suivreTableaux, {idBd: computed(() => props.id)});
 const tableauActif = ref<string>();
 watchEffect(() => {
   if (!tableauActif.value && tableaux.value?.length) {
-    tableauActif.value = tableaux.value[0].clef;
+    tableauActif.value = tableaux.value[0];
   }
-  if (tableauActif.value && !tableaux.value?.map(t => t.clef).includes(tableauActif.value)) {
+  if (tableauActif.value && !tableaux.value?.includes(tableauActif.value)) {
     tableauActif.value = undefined;
   }
 });
@@ -715,7 +714,7 @@ watchEffect(() => {
 });
 watchEffect(async () => {
   if (tableauxOrdonnables.value) {
-    /* await constl.bds.réordonnerTableauxBd({
+    /* await constl.bds.réordonnerTableaux({
       idBd: props.id,
       ordreIdsTableaux: tableauxOrdonnables.value.map(t=>t.id),
     }); */
@@ -731,36 +730,40 @@ const ajouterTableau = async ({
     [langue: string]: string;
   };
   cols: {
-    info: typesTableaux.InfoCol;
-    règles: valid.règleVariable[];
+    info: InfoColonne;
+    règles: RègleVariable[];
   }[];
 }) => {
   ajoutTableauEnCours.value = true;
   try {
-    const idTableau = await constl.bds.ajouterTableauBd({idBd: props.id});
-    await constl.tableaux.sauvegarderNomsTableau({
+    const idTableau = await constl.bds.ajouterTableau({idBd: props.id});
+    await constl.bds.tableaux.sauvegarderNoms({
+      idStructure: props.id,
       idTableau,
       noms: toRaw(noms),
     });
 
     await Promise.all(
       cols.map(async col => {
-        await constl.tableaux.ajouterColonneTableau({
+        await constl.bds.tableaux.ajouterColonne({
+          idStructure: props.id,
           idTableau,
           idColonne: col.info.id,
           idVariable: col.info.variable,
         });
         if (col.info.index) {
-          await constl.tableaux.changerColIndex({
+          await constl.bds.tableaux.modifierIndexColonne({
+            idStructure: props.id,
             idTableau,
             idColonne: col.info.id,
-            val: true,
+            index: true,
           });
         }
         await Promise.all(
           col.règles.map(
             async r =>
-              await constl.tableaux.ajouterRègleTableau({
+              await constl.bds.tableaux.ajouterRègle({
+                idStructure: props.id,
                 idTableau,
                 idColonne: col.info.id,
                 règle: r,
@@ -775,15 +778,15 @@ const ajouterTableau = async ({
 };
 
 const effacerTableau = async (idTableau: string) => {
-  await constl.bds.effacerTableauBd({idBd: props.id, idTableau});
+  await constl.bds.effacerTableau({idBd: props.id, idTableau});
 };
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursBd, {idBd: computed(() => props.id)});
+const auteurs = suivre(constl.bds.suivreAuteurs, {idBd: computed(() => props.id)});
 
 // Licence
-const licence = suivre(constl.bds.suivreLicenceBd, {idBd: computed(() => props.id)});
-const licenceContenu = suivre(constl.bds.suivreLicenceContenuBd, {idBd: computed(() => props.id)});
+const licence = suivre(constl.bds.suivreLicence, {idBd: computed(() => props.id)});
+const licenceContenu = suivre(constl.bds.suivreLicenceContenu, {idBd: computed(() => props.id)});
 const changerLicence = async ({
   licence: nouvelleLicence,
   licenceContenu: nouvelleLicenceContenu,
@@ -791,9 +794,9 @@ const changerLicence = async ({
   licence: string;
   licenceContenu?: string | undefined;
 }) => {
-  await constl.bds.changerLicenceBd({idBd: props.id, licence: nouvelleLicence});
+  await constl.bds.changerLicence({idBd: props.id, licence: nouvelleLicence});
   if (nouvelleLicenceContenu) {
-    await constl.bds.changerLicenceContenuBd({
+    await constl.bds.changerLicenceContenu({
       idBd: props.id,
       licenceContenu: nouvelleLicenceContenu,
     });

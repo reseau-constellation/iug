@@ -16,7 +16,7 @@ const constl = utiliserConstellation();
 // Nom
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
-const noms = suivre(constl.projets.suivreNomsProjet, {idProjet: computed(() => props.idProjet)});
+const noms = suivre(constl.projets.suivreNoms, {idProjet: computed(() => props.idProjet)});
 
 const nom = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 </script>

@@ -282,7 +282,7 @@ const mesNuées = suivre(constl.nuées.suivreNuées);
 // Recherche
 const requête = ref('');
 const {résultats: résultatsRechercheBds, onTravaille} = rechercher(
-  constl.recherche.rechercherBdsSelonTexte,
+  constl.bds.recherche.selonTexte,
   {
     texte: requête,
     toutLeRéseau: false,

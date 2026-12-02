@@ -15,8 +15,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref, watchEffect} from 'vue';
 
@@ -29,7 +27,7 @@ const props = defineProps<{
   idVariable?: string;
   index?: boolean;
   modificationPermise: boolean;
-  règles: valid.règleVariable[];
+  règles: RègleVariable[];
 }>();
 
 const émettre = defineEmits<{
@@ -45,7 +43,7 @@ watchEffect(() => {
 });
 
 // Nom variable
-const nomsVariable = suivre(constl.variables.suivreNomsVariable, {
+const nomsVariable = suivre(constl.variables.suivreNoms, {
   idVariable: computed(() => props.idVariable),
 });
 const nomVariableTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(nomsVariable);

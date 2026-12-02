@@ -139,37 +139,37 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 const onglet = ref<'confiance' | 'bloqué'>();
 
-const idMonCompte = suivre(constl.suivreIdCompte, {});
+const idMonCompte = suivre(constl.compte.suivreIdCompte, {});
 const confiance = suivre(constl.réseau.suivreRelationsImmédiates, {});
-const bloqués = suivre(constl.réseau.suivreBloqués, {});
+const bloqués = suivre(constl.réseau.suivreComptesBloqués, {});
 
 const nouvellesDeConfiance = ref<string[]>([]);
 const nouvellesBloquées = ref<string[]>([]);
 const bloquerNouveauxPrivé = ref(false);
 
 const débloquer = async (idCompte: string) => {
-  constl.réseau.débloquerMembre({idCompte});
+  constl.réseau.débloquerCompte({idCompte});
 };
 
 const bloquerPrivé = async (idCompte: string) => {
-  constl.réseau.bloquerMembre({idCompte, privé: true});
+  constl.réseau.bloquerCompte({idCompte, privé: true});
 };
 
 const bloquerPublique = async (idCompte: string) => {
-  constl.réseau.bloquerMembre({idCompte, privé: false});
+  constl.réseau.bloquerCompte({idCompte, privé: false});
 };
 
 const nePlusFaireConfiance = async (idCompte: string) => {
-  constl.réseau.nePlusFaireConfianceAuMembre({idCompte});
+  constl.réseau.nePlusFaireConfianceAuCompte({idCompte});
 };
 
 const sauvegarder = async () => {
   await Promise.all(
-    nouvellesDeConfiance.value.map(c => constl.réseau.faireConfianceAuMembre({idCompte: c})),
+    nouvellesDeConfiance.value.map(c => constl.réseau.faireConfianceAuCompte({idCompte: c})),
   );
   await Promise.all(
     nouvellesBloquées.value.map(b =>
-      constl.réseau.bloquerMembre({idCompte: b, privé: bloquerNouveauxPrivé.value}),
+      constl.réseau.bloquerCompte({idCompte: b, privé: bloquerNouveauxPrivé.value}),
     ),
   );
 };

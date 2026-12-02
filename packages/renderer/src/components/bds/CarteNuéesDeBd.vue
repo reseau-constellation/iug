@@ -84,7 +84,7 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Nuées
-const nuéesDeBd = suivre(constl.bds.suivreNuéesBd, {
+const nuéesDeBd = suivre(constl.bds.suivreNuées, {
   idBd: computed(() => props.idBd),
 });
 </script>

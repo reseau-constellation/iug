@@ -24,7 +24,7 @@ const constl = utiliserConstellation();
 
 const props = defineProps<{info: tableaux.InfoCol}>();
 
-const nomsVariable = suivre(constl.variables.suivreNomsVariable, {
+const nomsVariable = suivre(constl.variables.suivreNoms, {
   idVariable: computed(() => props.info.variable),
 });
 const nomVariable = அகராதியிலிருந்து_மொழிபெயர்ப்பு(nomsVariable);

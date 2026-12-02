@@ -82,8 +82,8 @@ const monAutorisation = utiliserMonAutorisationRègleSourceErreur({
 const changerColonne = async (idCol: string) => {
   const {source} = props.erreur.règle;
   const {op} = props.erreur.règle.règle.règle.détails;
-  const nouvelleRègle: valid.règleBornes<valid.détailsRègleBornesDynamiqueColonne> = {
-    typeRègle: 'bornes',
+  const nouvelleRègle: RègleBornes<valid.détailsRègleBornesDynamiqueColonne> = {
+    type: 'bornes',
     détails: {
       type: 'dynamiqueColonne',
       val: idCol,
@@ -99,7 +99,7 @@ const changerColonne = async (idCol: string) => {
     });
   } else {
     const idVariableSource = props.erreur.règle.source.id;
-    await constl.variables.ajouterRègleVariable({
+    await constl.variables.ajouterRègle({
       idVariable: idVariableSource,
       règle: nouvelleRègle,
     });
@@ -117,7 +117,7 @@ const effacerRègle = async () => {
     });
   } else {
     const idVariableSource = props.erreur.règle.source.id;
-    await constl.variables.effacerRègleVariable({
+    await constl.variables.effacerRègle({
       idVariable: idVariableSource,
       idRègle: props.erreur.règle.règle.id,
     });

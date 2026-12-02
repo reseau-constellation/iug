@@ -45,7 +45,7 @@ const émettre = defineEmits<{
 const nuchabäl = utiliserNuchabäl();
 
 // Écritures disponibles
-const écritures = suivre(async ({f}: {f: types.schémaFonctionSuivi<string[] | undefined>}) => {
+const écritures = suivre(async ({f}: {f: Suivi<string[] | undefined>}) => {
   const fRetour = nuchabäl.tatzeqelbejKonojelTzibanem({sm: f});
   return async () => fRetour();
 });

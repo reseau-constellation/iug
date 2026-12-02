@@ -200,11 +200,11 @@ const créerMotClef = async () => {
   const idMotClef = await constl.motsClefs.créerMotClef();
   if (!idMotClef) throw new Error('Mot clef non créé.');
 
-  await constl.motsClefs.sauvegarderNomsMotClef({
+  await constl.motsClefs.sauvegarderNoms({
     idMotClef: idMotClef,
     noms: Object.fromEntries(Object.entries(noms.value)),
   });
-  await constl.motsClefs.sauvegarderDescriptionsMotClef({
+  await constl.motsClefs.sauvegarderDescriptions({
     idMotClef: idMotClef,
     descriptions: Object.fromEntries(Object.entries(descriptions.value)),
   });

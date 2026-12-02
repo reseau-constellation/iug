@@ -35,8 +35,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {type ComputedRef, computed} from 'vue';
 
@@ -47,9 +45,10 @@ import {மொழிகளைப்_பயன்படுத்து, மொழ
 import LienObjet from '../communs/LienObjet.vue';
 import TexteSurligneRecherche from './TexteSurlignéRecherche.vue';
 import {utiliserConstellation} from '/@/components/utils';
+import { RésultatRecherche, InfoRésultatTexte, InfoRésultatVide } from '@constl/interface/recherche';
 
 const props = defineProps<{
-  résultat: types.résultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>;
+  résultat: RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>;
 }>();
 
 const constl = utiliserConstellation();
@@ -58,7 +57,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Sources résultat directes (nom, description, id du mot-clef)
-const sourceDirecte = (de: string): ComputedRef<types.infoRésultatTexte | undefined> => {
+const sourceDirecte = (de: string): ComputedRef<InfoRésultatTexte | undefined> => {
   return computed(() => {
     const {de: sourceRésultat, info} = props.résultat.résultatObjectif;
     if (info.type === 'texte' && sourceRésultat === de) {
@@ -74,19 +73,19 @@ const infoSourceDescr = sourceDirecte('descr');
 const infoSourceId = sourceDirecte('id');
 
 // Nom
-const noms = suivre(constl.motsClefs.suivreNomsMotClef, {
+const noms = suivre(constl.motsClefs.suivreNoms, {
   idMotClef: computed(() => props.résultat.id),
 });
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Descriptions
-const descriptions = suivre(constl.motsClefs.suivreDescriptionsMotClef, {
+const descriptions = suivre(constl.motsClefs.suivreDescriptions, {
   idMotClef: computed(() => props.résultat.id),
 });
 const descriptionTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursMotClef, {
+const auteurs = suivre(constl.motsClefs.suivreAuteurs, {
   idMotClef: computed(() => props.résultat.id),
 });
 </script>

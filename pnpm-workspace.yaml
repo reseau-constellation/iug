@@ -1,0 +1,29 @@
+allowBuilds:
+  bufferutil: true
+  classic-level: true
+  core-js: true
+  electron-winstaller: true
+  esbuild: true
+  iso-constants@https://codeload.github.com/inverted-capital/iso-constants/tar.gz/2af6fdfb2cacaa03ebd58543703918783e62649f: true
+  simple-git-hooks: true
+
+blockExoticSubdeps: false
+
+minimumReleaseAgeExclude:
+  - '@lassi-js/kilimukku-vue@3.0.0'
+  - ennikkai@3.0.0
+  - '@constl/ipa@2.0.6'
+  - '@constl/mandataire-electron-principal@4.0.0'
+  - '@constl/mandataire-electron-rendu@4.0.0'
+  - '@constl/mandataire@3.3.3'
+  - '@constl/serveur@3.0.0'
+
+overrides:
+  magic-string: "0.30.15"
+
+nodeLinker: 
+  type: hoisted
+
+permissions:
+  qrcode.vue:
+    skills: false

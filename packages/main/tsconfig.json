@@ -1,15 +1,16 @@
 {
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
-    "module": "esnext",
+    "rewriteRelativeImportExtensions": true,
+    "module": "nodenext",
     "target": "esnext",
     "sourceMap": false,
-    "moduleResolution": "Node",
+    "moduleResolution": "nodenext",
     "skipLibCheck": true,
     "strict": true,
     "isolatedModules": true,
     "types": ["node"],
-    "baseUrl": ".",
+    "rootDir": "..",
     "paths": {
       "/@/*": ["./src/*"]
     }

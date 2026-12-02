@@ -77,7 +77,7 @@ const constl = utiliserConstellation();
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Mon compte
-const monCompte = suivre(constl.suivreIdCompte);
+const monCompte = suivre(constl.compte.suivreIdCompte);
 
 // Confiance
 const {résultats: confiance} = rechercher(constl.réseau.suivreConfianceMonRéseauPourMembre, {

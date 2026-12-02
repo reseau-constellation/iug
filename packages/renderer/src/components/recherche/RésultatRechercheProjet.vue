@@ -60,8 +60,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import type {ComputedRef} from 'vue';
 import {computed} from 'vue';
@@ -77,16 +75,17 @@ import JetonBd from '../bds/JetonBd.vue';
 import {utiliserConstellation} from '/@/components/utils';
 import {utiliserImagesDéco} from '/@/composables/images';
 import {sourceImage} from '/@/utils';
+import { RésultatRecherche, InfoRésultatTexte, InfoRésultatRecherche, InfoRésultatVide } from '@constl/interface/recherche';
 
 const props = defineProps<{
-  résultat: types.résultatRecherche<
-    | types.infoRésultatTexte
-    | types.infoRésultatRecherche<
-        | types.infoRésultatTexte
-        | types.infoRésultatVide
-        | types.infoRésultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>
+  résultat: RésultatRecherche<
+    | InfoRésultatTexte
+    | InfoRésultatRecherche<
+        | InfoRésultatTexte
+        | InfoRésultatVide
+        | InfoRésultatRecherche<InfoRésultatTexte | InfoRésultatVide>
       >
-    | types.infoRésultatVide
+    | InfoRésultatVide
   >;
 }>();
 
@@ -97,7 +96,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Sources résultat directes (nom, description, id de la nuée)
-const sourceDirecte = (de: string): ComputedRef<types.infoRésultatTexte | undefined> => {
+const sourceDirecte = (de: string): ComputedRef<InfoRésultatTexte | undefined> => {
   return computed(() => {
     const {de: sourceRésultat, info} = props.résultat.résultatObjectif;
     if (info.type === 'texte' && sourceRésultat === de) {
@@ -117,7 +116,7 @@ const infoSourceBdIndirecte = computed(
   ():
     | {
         id: string;
-        info: types.infoRésultatRecherche<types.infoRésultatTexte>;
+        info: InfoRésultatRecherche<InfoRésultatTexte>;
       }
     | undefined => {
     const {de, clef, info} = props.résultat.résultatObjectif;
@@ -144,7 +143,7 @@ const sourceObjetConnexe = (
 ): ComputedRef<
   | {
       id: string;
-      info: types.infoRésultatRecherche<types.infoRésultatTexte>;
+      info: InfoRésultatRecherche<InfoRésultatTexte>;
     }
   | undefined
 > => {
@@ -153,7 +152,7 @@ const sourceObjetConnexe = (
     if (info.type === 'résultat' && sourceRésultat === de && clef && info.info.type === 'texte') {
       return {
         id: clef,
-        info: info as types.infoRésultatRecherche<types.infoRésultatTexte>,
+        info: info as InfoRésultatRecherche<InfoRésultatTexte>,
       };
     } else {
       return undefined;
@@ -165,17 +164,17 @@ const infoSourceMotClef = sourceObjetConnexe('motClef');
 const infoSourceBdDirecte = sourceObjetConnexe('bd');
 
 // Nom
-const noms = suivre(constl.projets.suivreNomsProjet, {idProjet: computed(() => props.résultat.id)});
+const noms = suivre(constl.projets.suivreNoms, {idProjet: computed(() => props.résultat.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Descriptions
-const descriptions = suivre(constl.projets.suivreDescriptionsProjet, {
+const descriptions = suivre(constl.projets.suivreDescriptions, {
   idProjet: computed(() => props.résultat.id),
 });
 const descriptionTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursProjet, {
+const auteurs = suivre(constl.projets.suivreAuteurs, {
   idProjet: computed(() => props.résultat.id),
 });
 

@@ -1,8 +1,8 @@
 import {app} from 'electron';
 import {electronAppUniversalProtocolClient} from 'electron-app-universal-protocol-client';
-import './security-restrictions';
-import {gestionnaireFenêtres} from '/@/constellation';
-import {restoreOrCreateWindow} from '/@/mainWindow';
+import {gestionnaireFenêtres} from './constellation.ts';
+import {restoreOrCreateWindow} from './mainWindow.ts';
+import './security-restrictions.ts';
 
 /**
  * Prevent electron from running multiple instances.

@@ -61,11 +61,11 @@ const constl = utiliserConstellation();
 // Nom du projet
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
-const noms = suivre(constl.projets.suivreNomsProjet, {idProjet: computed(() => props.id)});
+const noms = suivre(constl.projets.suivreNoms, {idProjet: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Description du projet
-const descriptions = suivre(constl.projets.suivreDescriptionsProjet, {
+const descriptions = suivre(constl.projets.suivreDescriptions, {
   idProjet: computed(() => props.id),
 });
 const descrTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
@@ -78,5 +78,5 @@ const {obtImageDéco} = utiliserImagesDéco();
 const imgDéfaut = obtImageDéco('logoBD');
 
 // Bds
-const bds = suivre(constl.projets.suivreBdsProjet, {idProjet: computed(() => props.id)});
+const bds = suivre(constl.projets.suivreBds, {idProjet: computed(() => props.id)});
 </script>

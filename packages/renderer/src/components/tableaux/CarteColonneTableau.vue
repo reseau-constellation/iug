@@ -150,8 +150,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {v4 as uuidv4} from 'uuid';
 import {computed, ref, watchEffect} from 'vue';
@@ -169,13 +167,14 @@ import JetonVariable from '/@/components/variables/JetonVariable.vue';
 import SelecteurVariable from '/@/components/variables/SélecteurVariable.vue';
 
 import {utiliserConstellation} from '../utils';
+import { RègleColonne, RègleVariable, RègleVariableAvecId } from '@constl/interface/règles';
 
 const props = defineProps<{
   permissionModifier: boolean;
   idVariable?: string;
   idColonne: string;
   idTableau: string;
-  regles?: valid.règleColonne[];
+  regles?: RègleColonne[];
   index: boolean;
 }>();
 const émettre = defineEmits<{
@@ -185,7 +184,7 @@ const émettre = defineEmits<{
       index: boolean;
       variable?: string;
       règles: {
-        nouvelles: valid.règleVariable[];
+        nouvelles: RègleVariable[];
         àEffacer: string[];
       };
     },
@@ -230,7 +229,7 @@ const choixVariable = ref(props.idVariable);
 watchEffect(() => (choixVariable.value = props.idVariable));
 
 const variableModifiée = computed(() => choixVariable.value !== props.idVariable);
-const catégorieVariable = suivre(constl.variables.suivreCatégorieVariable, {
+const catégorieVariable = suivre(constl.variables.suivreCatégorie, {
   idVariable: choixVariable,
 });
 const catégorieBaseVariable = computed(() => {
@@ -241,11 +240,11 @@ const choisirVariable = ({idVar}: {idVar: string}) => {
 };
 
 // Règles
-const nouvellesRègles = ref<valid.règleVariableAvecId[]>([]);
+const nouvellesRègles = ref<RègleVariableAvecId[]>([]);
 const règlesÀEffacer = ref<string[]>([]);
 
-const règlesÀAfficher = computed<valid.règleColonne[]>(() => {
-  const nouvelles: valid.règleColonne[] = nouvellesRègles.value.map(r => ({
+const règlesÀAfficher = computed<RègleColonne[]>(() => {
+  const nouvelles: RègleColonne[] = nouvellesRègles.value.map(r => ({
     règle: r,
     source: {
       type: 'tableau',
@@ -266,7 +265,7 @@ const effacerRègle = (id: string) => {
     règlesÀEffacer.value = [id, ...règlesÀEffacer.value];
   }
 };
-const ajouterRègle = (r: valid.règleVariable) => {
+const ajouterRègle = (r: RègleVariable) => {
   nouvellesRègles.value = [{règle: r, id: uuidv4()}, ...(nouvellesRègles.value || [])];
 };
 

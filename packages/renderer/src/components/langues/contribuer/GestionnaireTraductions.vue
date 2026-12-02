@@ -73,14 +73,13 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import type {
   அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்பு_வகை,
   பிணையம்_மொழிபெயர்ப்பு_பரிந்துரை_வகை,
   மொழிபெயர்ப்பு_அகராதி_வகை,
 } from '@lassi-js/kilimukku';
 
-import {rechercher, suivre} from '@constl/vue';
+import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
@@ -94,6 +93,7 @@ import {கிளிமூக்கு} from '/@/components/utils';
 import GroupeSuggestionsTraduction from './GroupeSuggestionsTraduction.vue';
 
 import {saveAs} from 'file-saver';
+import { Suivi } from '@constl/interface';
 
 const {mdAndUp} = useDisplay();
 
@@ -115,8 +115,8 @@ const choixClef = ref<string[]>([]);
 const choixLangue = ref<string[]>([]);
 
 // Traductions
-const {résultats: suggérées} = rechercher(
-  async ({f}: {f: types.schémaFonctionSuivi<பிணையம்_மொழிபெயர்ப்பு_பரிந்துரை_வகை[]>}) =>
+const suggérées = suivre(
+  async ({f}: {f: Suivi<பிணையம்_மொழிபெயர்ப்பு_பரிந்துரை_வகை[]>}) =>
     await கிளி.மொழிபெயர்ப்பு_பரிந்துரைகளை_கேள்ளு({செ: f}),
 );
 const nouvellesSuggestions = computed(() => {
@@ -158,13 +158,13 @@ const nouvellesSuggestionsParClefEtLangue = computed(() => {
 });
 
 const autorisées = suivre(
-  async ({f}: {f: types.schémaFonctionSuivi<அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்பு_வகை[]>}) =>
-    await கிளி.கிளி!.அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு({
+  async ({f}: {f: Suivi<அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்பு_வகை[]>}) =>
+    await கிளி.கிளி!.அங்கீகரிக்கப்பட்ட_உறுப்படிகளைக்_கேள்ளு({
       செ: entrées => f(entrées.map(e => மொழிபெயர்ப்பு_உறுப்படியிலிருந்து_மொழிபெயர்ப்பு_முடிவு(e))),
     }),
 );
 /*const dicAutorisées = suivre(
-  async ({f}: {f: types.schémaFonctionSuivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
+  async ({f}: {f: Suivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
   await கிளி.அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்புகளை_கேள்ளு({செ: f}),
 );
 const nouvellementAutorisées = computed(()=>{
@@ -183,7 +183,7 @@ const nouvellementAutorisées = computed(()=>{
 
 // Exportation
 const toutesTraductions = suivre(
-  async ({f}: {f: types.schémaFonctionSuivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
+  async ({f}: {f: Suivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
     await கிளி.மொழிபெயர்ப்புகளை_கேள்ளு({செ: f}),
 );
 const exporter = async () => {

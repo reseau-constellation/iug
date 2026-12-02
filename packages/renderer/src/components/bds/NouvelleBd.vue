@@ -181,8 +181,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {bds, types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref, watchEffect} from 'vue';
 import {useRouter} from 'vue-router';
@@ -198,6 +196,7 @@ import ListeNoms from '/@/components/communs/listeNoms/ListeNoms.vue';
 import ChoixLicence from '/@/components/licences/ChoixLicence.vue';
 import SelecteurMotClef from '/@/components/motsClefs/SélecteurMotClef.vue';
 import SelecteurNuee from '/@/components/nuées/SélecteurNuée.vue';
+import { SchémaBd } from '@constl/interface/bds';
 
 const props = defineProps<{init?: {type: 'nuée' | 'bd'; id: string}}>();
 const émettre = defineEmits<{(é: 'nouvelle', id: string): void}>();
@@ -377,14 +376,14 @@ const retourActif = computed<{actif: boolean; visible: boolean}>(() => {
 });
 
 // Gabarits
-const gabaritNuée = ref<bds.schémaSpécificationBd>();
+const gabaritNuée = ref<SchémaBd>();
 const idBdÀCopier = ref<string>();
 
 const choisirGabaritBd = async (idBd: string) => {
   idBdÀCopier.value = idBd;
 };
 const choisirGabaritNuée = async (idNuée: string) => {
-  const schéma = await constl.nuées.générerSchémaBdNuée({
+  const schéma = await constl.nuées.créerSchémaDeNuée({
     idNuée,
     licence: 'ODbl-1_0', // À faire : incorporer dans la spécification de la nuée
   });
@@ -425,7 +424,7 @@ const licence = ref<string>();
 const licenceContenuPareil = ref(true);
 const licenceContenu = ref<string>();
 
-const licenceBdÀCopier = suivre(constl.bds.suivreLicenceBd, {idBd: idBdÀCopier});
+const licenceBdÀCopier = suivre(constl.bds.suivreLicence, {idBd: idBdÀCopier});
 const partageÉgale = computed(() => {
   return (
     licenceBdÀCopier.value &&
@@ -436,7 +435,7 @@ watchEffect(() => {
   if (partageÉgale.value) licence.value = licenceBdÀCopier.value;
 });
 
-const licenceContenuBdÀCopier = suivre(constl.bds.suivreLicenceContenuBd, {idBd: idBdÀCopier});
+const licenceContenuBdÀCopier = suivre(constl.bds.suivreLicenceContenu, {idBd: idBdÀCopier});
 const partageÉgaleContenu = computed(() => {
   return (
     licenceContenuBdÀCopier.value &&
@@ -474,15 +473,15 @@ const créerBd = async () => {
     });
     if (!idBd) throw new Error('Bd non créée.');
 
-    await constl.bds.sauvegarderNomsBd({
+    await constl.bds.sauvegarderNoms({
       idBd,
       noms: Object.fromEntries(Object.entries(noms.value)),
     });
-    await constl.bds.sauvegarderDescriptionsBd({
+    await constl.bds.sauvegarderDescriptions({
       idBd,
       descriptions: Object.fromEntries(Object.entries(descriptions.value)),
     });
-    await constl.bds.ajouterMotsClefsBd({idBd, idsMotsClefs: motsClefs.value});
+    await constl.bds.ajouterMotsClefs({idBd, idsMotsClefs: motsClefs.value});
   } else if (cheminement.value === 'nuée') {
     if (!gabaritNuée.value) return;
     idBd = await constl.bds.créerBdDeSchéma({schéma: gabaritNuée.value});
@@ -494,7 +493,7 @@ const créerBd = async () => {
     });
   }
 
-  await constl.bds.changerStatutBd({
+  await constl.bds.sauvegarderStatut({
     idBd,
     statut: statut.value,
   });

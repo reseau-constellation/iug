@@ -1,8 +1,8 @@
 import {join} from 'node:path';
-import {node} from '../../.electron-vendors.cache.json';
+import {node} from '../../.electron-vendors.cache.json' with {type: 'json'};
 import {injectAppVersion} from '../../version/inject-app-version-plugin.mjs';
 
-const PACKAGE_ROOT = __dirname;
+const PACKAGE_ROOT = import.meta.dirname;
 const PROJECT_ROOT = join(PACKAGE_ROOT, '../..');
 
 /**
@@ -33,7 +33,7 @@ const config = {
       output: {
         entryFileNames: '[name].cjs',
       },
-      external: ['@ipshipyard/node-datachannel'],
+      external: ['node-datachannel'],
     },
     emptyOutDir: true,
     reportCompressedSize: false,

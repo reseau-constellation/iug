@@ -137,14 +137,14 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Qualité
-const qualité = suivre(constl.bds.suivreQualitéBd, {idBd: computed(() => props.idBd)});
+const qualité = suivre(constl.bds.suivreScoreQualité, {idBd: computed(() => props.idBd)});
 
 // Licence
-const licenceBd = suivre(constl.bds.suivreLicenceBd, {idBd: computed(() => props.idBd)});
-const licenceContenuBd = suivre(constl.bds.suivreLicenceContenuBd, {
+const licenceBd = suivre(constl.bds.suivreLicence, {idBd: computed(() => props.idBd)});
+const licenceContenuBd = suivre(constl.bds.suivreLicenceContenu, {
   idBd: computed(() => props.idBd),
 });
 
 // Permissions
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.idBd)});
+const monAutorisation = suivre(constl.bds.suivrePermission, {idObjet: computed(() => props.idBd)});
 </script>

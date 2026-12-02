@@ -52,7 +52,7 @@ const noms = suivre(constl.profil.suivreNoms, {idCompte: computed(() => props.co
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Mon compte
-const monCompte = suivre(constl.suivreIdCompte);
+const monCompte = suivre(constl.compte.suivreIdCompte);
 
 // Confiance
 const {résultats: confiance} = rechercher(constl.réseau.suivreConfianceMonRéseauPourMembre, {

@@ -47,8 +47,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import {type favoris} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -58,6 +56,7 @@ import SelectionDispositifs from './SélectionDispositifs.vue';
 import {optionsDispositifs} from './utils';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {ContenuÉpingleVariable} from '@constl/interface/variables';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 
@@ -73,7 +72,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const dialogue = ref(false);
 
 // Épingle actuelle
-const épingle = suivre(constl.variables.suivreÉpingleVariable, {
+const épingle = suivre(constl.variables.suivreÉpingle, {
   idVariable: computed(() => props.idVariable),
 });
 
@@ -84,7 +83,7 @@ const {
   spécifiques: spécifiquesBase,
   valide: baseValide,
   modifié: baseModifiée,
-} = optionsDispositifs(computed(() => épingle.value?.base));
+} = optionsDispositifs(computed(() => épingle.value?.épingle.base));
 
 // Sauvegarder
 const enProgrès = ref(false);
@@ -92,11 +91,10 @@ const épingler = async () => {
   enProgrès.value = true;
 
   if (dispositifsBase.value && dispositifsBase.value !== 'AUCUN') {
-    const épingle: favoris.ÉpingleVariable = {
-      type: 'variable',
+    const épingle: ContenuÉpingleVariable = {
       base: dispositifsBase.value,
     };
-    await constl.variables.épinglerVariable({
+    await constl.variables.épingler({
       idVariable: props.idVariable,
       options: épingle,
     });

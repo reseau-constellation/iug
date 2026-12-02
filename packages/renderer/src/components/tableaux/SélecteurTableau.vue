@@ -54,7 +54,7 @@ const bdChoisie = ref<string>();
 const bdFinale = computed(() => bdChoisie.value || props.idBd);
 
 // Tableaux
-const tableaux = suivre(constl.bds.suivreTableauxBd, {
+const tableaux = suivre(constl.bds.suivreTableaux, {
   idBd: bdFinale,
 });
 

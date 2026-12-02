@@ -1,12 +1,12 @@
 import {BrowserWindow, app} from 'electron';
 import {join} from 'path';
 import {URL, fileURLToPath} from 'url';
-import {gestionnaireFenêtres} from './constellation';
-import {connecterHttp} from './http';
-import {connecterDemanderAccèsMédia} from './permissions';
-import {connecterRedémarrer} from './redémarrer';
-import {connecterSystèmeFichiers} from './systèmeFichiers';
-import {enDéveloppement} from './utils';
+import {gestionnaireFenêtres} from './constellation.ts';
+import {connecterHttp} from './http.ts';
+import {connecterDemanderAccèsMédia} from './permissions.ts';
+import {connecterRedémarrer} from './redémarrer.ts';
+import {connecterSystèmeFichiers} from './systèmeFichiers.ts';
+import {enDéveloppement} from './utils.ts';
 
 const TAILLE_DÉFAUT_FENÊTRE = {largeur: 1000, hauteur: 725};
 async function createWindow() {

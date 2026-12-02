@@ -72,7 +72,7 @@
     <div class="text-center">
       <SerieJetons
         :n-max="5"
-        :items="motsClefs"
+        :items="motsClefs?.map(m => m.val)"
       >
         <template #jeton="{id: idMotClef}">
           <carte-mot-clef :id="idMotClef">
@@ -104,7 +104,7 @@
       </span>
       <EditeurMotsClefs
         v-if="monAutorisation && motsClefs"
-        :originaux="motsClefs"
+        :originaux="motsClefs.map(m => m.val)"
         @sauvegarder="ids => sauvegarderMotsClefs(ids)"
       />
     </div>
@@ -215,7 +215,7 @@
         v-if="métadonnnées"
         :metadonnees="métadonnnées"
         :modifiable="!!monAutorisation"
-        @sauvegarde="x=>sauvegarderMétadonnée(x)"
+        @sauvegarde="x => sauvegarderMétadonnée(x)"
       >
         <template #activateur="{props: propsActivateurCarte}">
           <v-tooltip
@@ -315,7 +315,7 @@
           <gerer-auteurs
             :id="id"
             :auteurs="auteurs"
-            :permission-moderateur="monAutorisation === 'MODÉRATEUR'"
+            :permission-moderateur="monAutorisation === 'MODÉRATRICE'"
           >
             <template #activateur="{props: propsActivateur}">
               <item-auteurs
@@ -441,14 +441,14 @@
         >
           <v-tab
             v-for="ong in tableaux"
-            :key="ong.clef"
-            :value="ong.clef"
+            :key="ong.id"
+            :value="ong.id"
             color="primary"
             size="small"
           >
             <entete-tableau
               :id="ong.id"
-              :clef="ong.clef"
+              :clef="ong.id"
               @effacer="() => effacerTableau(ong.id)"
             />
           </v-tab>
@@ -487,8 +487,8 @@
           <v-slide-group-item
             v-for="ong in tableaux"
             v-slot="{isSelected, toggle}"
-            :key="ong.clef"
-            :value="ong.clef"
+            :key="ong.id"
+            :value="ong.id"
           >
             <v-chip
               class="mx-1"
@@ -498,7 +498,7 @@
               :color="isSelected ? 'primary' : ''"
               @click="toggle"
             >
-              {{ ong.clef.slice(0, 10) }}
+              {{ ong.id.slice(0, 10) }}
 
               <v-icon
                 class="ms-2"
@@ -574,12 +574,11 @@
       <v-window v-model="tableauActif">
         <v-window-item
           v-for="tableau in tableaux"
-          :key="tableau.clef"
-          :value="tableau.clef"
+          :key="tableau.id"
+          :value="tableau.id"
         >
           <tableau-nuee
             :id-tableau="tableau.id"
-            :clef-tableau="tableau.clef"
             :id-nuee="id"
           />
         </v-window-item>
@@ -589,8 +588,6 @@
 </template>
 
 <script setup lang="ts">
-import type {tableaux as typesTableaux, valid} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, onMounted, ref, watchEffect} from 'vue';
@@ -626,6 +623,10 @@ import EnteteTableau from '/@/components/tableaux/EntêteTableau.vue';
 import CarteExportationObjet from '/@/components/automatisations/CarteExportationObjet.vue';
 import CarteReplicationsObjet from '/@/components/épingles/CarteRéplicationsObjet.vue';
 
+import type {RègleVariable} from '@constl/interface/règles';
+import type {InfoColonne} from '@constl/interface/tableaux';
+import {useDisplay, useRtl} from 'vuetify';
+import CarteMetadonnees from '/@/components/communs/métadonnées/CarteMétadonnées.vue';
 import ItemAutorisationsNuee from '/@/components/nuées/ItemAutorisationsNuée.vue';
 import ItemBdsDeNuee from '/@/components/nuées/ItemBdsDeNuée.vue';
 import NouveauTableau from '/@/components/tableaux/NouveauTableau.vue';
@@ -636,9 +637,6 @@ import JetonVariable from '/@/components/variables/JetonVariable.vue';
 import IconeEpingle from '/@/components/épingles/IcôneÉpingle.vue';
 import ItemReplicationsObjet from '/@/components/épingles/ItemRéplicationsObjet.vue';
 import EpinglerNuee from '/@/components/épingles/ÉpinglerNuée.vue';
-import CarteMetadonnees from '/@/components/communs/métadonnées/CarteMétadonnées.vue';
-
-import {useDisplay, useRtl} from 'vuetify';
 import {MAX_TAILLE_IMAGE} from '/@/consts';
 import {utiliserHistoriqueDocuments} from '/@/état/historiqueDocuments';
 
@@ -666,22 +664,22 @@ const petitPousset = computed<{title: string; href?: string; disabled?: boolean}
 // Nom de la nuée
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
-const noms = suivre(constl.nuées.suivreNomsNuée, {idNuée: computed(() => props.id)});
+const noms = suivre(constl.nuées.suivreNoms, {idNuée: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 const ajusterNoms = async (nms: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes: noms.value, nouvelles: nms});
   for (const langue of àEffacer) {
-    await constl.nuées.effacerNomNuée({idNuée: props.id, langue});
+    await constl.nuées.effacerNom({idNuée: props.id, langue});
   }
-  await constl.nuées.sauvegarderNomsNuée({
+  await constl.nuées.sauvegarderNoms({
     idNuée: props.id,
     noms: àAjouter,
   });
 };
 
 // Description de la nuée
-const descriptions = suivre(constl.nuées.suivreDescriptionsNuée, {
+const descriptions = suivre(constl.nuées.suivreDescriptions, {
   idNuée: computed(() => props.id),
 });
 const descrTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
@@ -692,9 +690,9 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
     nouvelles: descrs,
   });
   for (const langue of àEffacer) {
-    await constl.nuées.effacerDescriptionNuée({idNuée: props.id, langue});
+    await constl.nuées.effacerDescription({idNuée: props.id, langue});
   }
-  await constl.nuées.sauvegarderDescriptionsNuée({
+  await constl.nuées.sauvegarderDescriptions({
     idNuée: props.id,
     descriptions: àAjouter,
   });
@@ -720,38 +718,38 @@ const modifierImage = async (image?: {contenu: ArrayBuffer; fichier: string}) =>
 const imageVide = obtImageDéco('vide');
 
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.id)});
+const monAutorisation = suivre(constl.nuées.suivrePermission, {idObjet: computed(() => props.id)});
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursNuée, {idNuée: computed(() => props.id)});
+const auteurs = suivre(constl.nuées.suivreAuteurs, {idNuée: computed(() => props.id)});
 
 // Variables
-const variables = suivre(constl.nuées.suivreVariablesNuée, {idNuée: computed(() => props.id)});
+const variables = suivre(constl.nuées.suivreVariables, {idNuée: computed(() => props.id)});
 
 // Mots-clefs
-const motsClefs = suivre(constl.nuées.suivreMotsClefsNuée, {idNuée: computed(() => props.id)});
+const motsClefs = suivre(constl.nuées.suivreMotsClefs, {idNuée: computed(() => props.id)});
 const sauvegarderMotsClefs = async (àJour: string[]) => {
-  const nouveaux = àJour.filter(m => !motsClefs.value?.includes(m));
-  const àEnlever = motsClefs.value?.filter(m => !àJour.includes(m)) || [];
-  await constl.nuées.ajouterMotsClefsNuée({
+  const nouveaux = àJour.filter(m => !motsClefs.value?.map(({val}) => val).includes(m));
+  const àEnlever = motsClefs.value?.filter(m => !àJour.includes(m.val)) || [];
+  await constl.nuées.ajouterMotsClefs({
     idNuée: props.id,
     idsMotsClefs: nouveaux,
   });
   await Promise.all(
-    àEnlever.map(m => constl.nuées.effacerMotClefNuée({idNuée: props.id, idMotClef: m})),
+    àEnlever.map(m => constl.nuées.effacerMotClef({idNuée: props.id, idMotClef: m.val})),
   );
 };
 
 // Statut
-const statut = suivre(constl.nuées.suivreStatutNuée, {idNuée: computed(() => props.id)});
+const statut = suivre(constl.nuées.suivreStatut, {idNuée: computed(() => props.id)});
 
 // Métadonnées
-const métadonnnées = suivre(constl.nuées.suivreMétadonnéesNuée, {idNuée: computed(() => props.id)});
-const sauvegarderMétadonnée = async ({clef, val}: {clef: string, val: string}) => {
-  await constl.nuées.sauvegarderMétadonnéeNuée({
+const métadonnnées = suivre(constl.nuées.suivreMétadonnées, {idNuée: computed(() => props.id)});
+const sauvegarderMétadonnée = async ({clef, val}: {clef: string; val: string}) => {
+  await constl.nuées.sauvegarderMétadonnée({
     idNuée: props.id,
     clef,
-    métadonnée: val,
+    valeur: val,
   });
 };
 /*
@@ -762,7 +760,7 @@ const activerApprouvable = async () => {
 */
 
 // Tableaux
-const tableaux = suivre(constl.nuées.suivreTableauxNuée, {idNuée: computed(() => props.id)});
+const tableaux = suivre(constl.nuées.suivreTableaux, {idNuée: computed(() => props.id)});
 const tableauxOrdonnés = computed(() => {
   if (!tableaux.value) return;
   return [...tableaux.value].sort((a, b) => (a.id > b.id ? -1 : 1));
@@ -770,12 +768,9 @@ const tableauxOrdonnés = computed(() => {
 const tableauActif = ref<string>();
 watchEffect(() => {
   if (!tableauActif.value && tableauxOrdonnés.value?.length) {
-    tableauActif.value = tableauxOrdonnés.value[0].clef;
+    tableauActif.value = tableauxOrdonnés.value[0].id;
   }
-  if (
-    tableauActif.value &&
-    !tableauxOrdonnés.value?.map(t => t.clef).includes(tableauActif.value)
-  ) {
+  if (tableauActif.value && !tableauxOrdonnés.value?.map(t => t.id).includes(tableauActif.value)) {
     tableauActif.value = undefined;
   }
 });
@@ -789,35 +784,39 @@ const ajouterTableau = async ({
     [langue: string]: string;
   };
   cols: {
-    info: typesTableaux.InfoCol;
-    règles: valid.règleVariable[];
+    info: InfoColonne;
+    règles: RègleVariable[];
   }[];
 }) => {
   ajoutTableauEnCours.value = true;
   try {
-    const idTableau = await constl.bds.ajouterTableauBd({idBd: props.id});
-    await constl.nuées.sauvegarderNomsTableauNuée({
+    const idTableau = await constl.bds.ajouterTableau({idBd: props.id});
+    await constl.nuées.tableaux.sauvegarderNoms({
+      idStructure: props.id,
       idTableau,
       noms,
     });
     await Promise.all(
       cols.map(async col => {
-        await constl.nuées.ajouterColonneTableauNuée({
+        await constl.nuées.tableaux.ajouterColonne({
+          idStructure: props.id,
           idTableau,
           idColonne: col.info.id,
           idVariable: col.info.variable,
         });
         if (col.info.index) {
-          await constl.nuées.changerColIndexTableauNuée({
+          await constl.nuées.tableaux.modifierIndexColonne({
+            idStructure: props.id,
             idTableau,
             idColonne: col.info.id,
-            val: true,
+            index: true,
           });
         }
         await Promise.all(
           col.règles.map(
             async r =>
-              await constl.nuées.ajouterRègleTableauNuée({
+              await constl.nuées.tableaux.ajouterRègle({
+                idStructure: props.id,
                 idTableau,
                 idColonne: col.info.id,
                 règle: r,
@@ -832,7 +831,7 @@ const ajouterTableau = async ({
 };
 
 const effacerTableau = async (idTableau: string) => {
-  await constl.nuées.effacerTableauNuée({idNuée: props.id, idTableau});
+  await constl.nuées.effacerTableau({idNuée: props.id, idTableau});
 };
 
 // const autorisation = suivre(constl.nuées.suivrePhilosophieAutorisation, {idNuée: props.id});

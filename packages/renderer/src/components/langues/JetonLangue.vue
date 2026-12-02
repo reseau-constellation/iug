@@ -27,10 +27,7 @@
   </v-chip>
 </template>
 <script setup lang="ts">
-import {
-  கிடைக்கும்_மொழிகளைப்_பயன்படுத்து,
-  மொழி_முன்னேற்றத்தைப்_பயன்படுத்து,
-} from '@lassi-js/kilimukku-vue';
+import {கிடைக்கும்_மொழிகளைப்_பயன்படுத்து, மொழி_முன்னேற்றத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 
 const props = defineProps<{code: string}>();
@@ -42,9 +39,7 @@ const {மொழி_முன்னேற்றம்} = மொழி_முன�
   வகை: 'வார்த்தை',
 });
 const progrèsPourcentage = computed(() => {
-  return (
-    (மொழி_முன்னேற்றம்.value?.அங்கீகரிக்கப்பட்டவை || 0) / (மொழி_முன்னேற்றம்.value?.மொத்தம் || 0)
-  );
+  return (மொழி_முன்னேற்றம்.value?.அங்கீகரிக்கப்பட்டவை || 0) / (மொழி_முன்னேற்றம்.value?.மொத்தம் || 0);
 });
 const nom = மொழியின்_பெயர்(props.code);
 </script>

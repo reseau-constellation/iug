@@ -372,7 +372,7 @@ const fichierImportation = ref<string>();
 const urlImportation = ref<string>();
 const origineImportation = ref<'url' | 'fichier'>();
 
-const colonnesTableauConstellation = suivre(constl.bds.suivreTableauxBd, {idBd: idObjet});
+const colonnesTableauConstellation = suivre(constl.bds.suivreTableaux, {idBd: idObjet});
 const idsColonnesTableauConstellation = computed(() => {
   return colonnesTableauConstellation.value?.map(c => c.id);
 });

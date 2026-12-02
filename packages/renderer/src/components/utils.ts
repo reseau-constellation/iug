@@ -1,4 +1,5 @@
-import type {Constellation, types} from '@constl/ipa';
+import { Oublier, RetourRecherche, RetourRechercheProfondeur } from '@constl/interface';
+import type {Constellation} from '@constl/ipa';
 import type {GestionnaireServeur} from '@constl/mandataire-electron-rendu';
 import type {கிளிமூக்கு as கிளிமூக்கு_வகை} from '@lassi-js/kilimukku';
 import type {Nuchabäl} from 'nuchabal';
@@ -32,7 +33,7 @@ export const utiliserNuchabäl = (): Nuchabäl => {
 
 export class MultiChercheur {
   nOuProfondeur: Ref<number>;
-  fOublierRecherche?: types.schémaFonctionOublier;
+  fOublierRecherche?: Oublier;
 
   constructor() {
     this.nOuProfondeur = ref(10);
@@ -57,8 +58,8 @@ export class MultiChercheur {
       nOuProfondeur: number;
       réfRésultat: Ref;
     }) => Promise<
-      | types.schémaRetourFonctionRechercheParN
-      | types.schémaRetourFonctionRechercheParProfondeur
+      | RetourRecherche
+      | RetourRechercheProfondeur
       | undefined
     >;
     fRechercheDéfaut?: ({
@@ -68,8 +69,8 @@ export class MultiChercheur {
       nOuProfondeur: number;
       réfRésultat: Ref;
     }) => Promise<
-      | types.schémaRetourFonctionRechercheParN
-      | types.schémaRetourFonctionRechercheParProfondeur
+      | RetourRecherche
+      | RetourRechercheProfondeur
       | undefined
     >;
   }): Promise<void> {
@@ -78,14 +79,13 @@ export class MultiChercheur {
       this.fOublierRecherche = undefined;
     }
 
-    let fOublierRecherche: types.schémaFonctionOublier | undefined = undefined;
+    let fOublierRecherche: Oublier | undefined = undefined;
     let fChangerNOuProfondeur: (n: number) => Promise<void>;
 
     const vérifierSiParProfondeur = (
-      x: types.schémaRetourFonctionRechercheParN | types.schémaRetourFonctionRechercheParProfondeur,
-    ): x is types.schémaRetourFonctionRechercheParProfondeur => {
-      // @ts-expect-error Je ne sais pas comment faire ça
-      return !!x['fChangerProfondeur'];
+      x: RetourRecherche | RetourRechercheProfondeur,
+    ): x is RetourRechercheProfondeur => {
+      return !!x.profondeur;
     };
 
     const lancerRecherche = async () => {
@@ -98,10 +98,10 @@ export class MultiChercheur {
         });
 
         if (retour) {
-          fOublierRecherche = retour.fOublier;
+          fOublierRecherche = retour.oublier;
           fChangerNOuProfondeur = vérifierSiParProfondeur(retour)
-            ? retour.fChangerProfondeur
-            : retour.fChangerN;
+            ? retour.profondeur
+            : retour.n;
         }
       } else {
         if (fRechercheDéfaut) {
@@ -111,10 +111,10 @@ export class MultiChercheur {
           });
 
           if (retour) {
-            fOublierRecherche = retour.fOublier;
+            fOublierRecherche = retour.oublier;
             fChangerNOuProfondeur = vérifierSiParProfondeur(retour)
-              ? retour.fChangerProfondeur
-              : retour.fChangerN;
+              ? retour.profondeur
+              : retour.n;
           }
         } else {
           réfRésultat.value = [];
@@ -148,6 +148,20 @@ export const icôneObjet = (typeObjet?: string): string | undefined => {
       return 'mdi-account-group-outline';
   }
 };
+
+const préfixeÀTypeObjet : {[préfixe: string]: string}= {
+  variables: "variable",
+  motsClefs: "motClef",
+  bds: "bd",
+  projets: "projet",
+  nuées: "nuée",
+}
+
+export const typeObjetDId = (id: string): string | undefined => {
+  const préfixe = id.startsWith('/constl/') ? id.split('/')[2] : undefined;
+  if (préfixe) return préfixeÀTypeObjet[préfixe]
+  return undefined;
+}
 
 export const détecterLangue = async ({texte}: {texte: string}) => {
   const {francAll: francAllMin} = await import('franc-min');

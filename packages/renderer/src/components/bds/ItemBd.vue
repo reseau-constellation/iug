@@ -83,11 +83,11 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 // Nom de la Bd
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
-const noms = suivre(constl.bds.suivreNomsBd, {idBd: computed(() => props.id)});
+const noms = suivre(constl.bds.suivreNoms, {idBd: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Description de la Bd
-const descriptions = suivre(constl.bds.suivreDescriptionsBd, {idBd: computed(() => props.id)});
+const descriptions = suivre(constl.bds.suivreDescriptions, {idBd: computed(() => props.id)});
 const descrTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
 
 // Image
@@ -98,5 +98,5 @@ const {obtImageDéco} = utiliserImagesDéco();
 const imgDéfaut = obtImageDéco('logoBD');
 
 // Variables
-const variables = suivre(constl.bds.suivreVariablesBd, {idBd: computed(() => props.id)});
+const variables = suivre(constl.bds.suivreVariables, {idBd: computed(() => props.id)});
 </script>

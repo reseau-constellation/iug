@@ -97,7 +97,7 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {tableaux as tblx, valid} from '@constl/ipa';
+import type {tableaux as tblx} from '@constl/ipa';
 
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -116,7 +116,7 @@ const émettre = defineEmits<{
     é: 'sauvegarder',
     args: {
       noms: {[langue: string]: string};
-      cols: {info: tblx.InfoCol; règles: valid.règleVariable[]}[];
+      cols: {info: tblx.InfoCol; règles: RègleVariable[]}[];
     },
   ): void;
 }>();
@@ -206,7 +206,7 @@ const ajusterNoms = (nms: {[lng: string]: string}) => {
 };
 
 // Colonnes
-const colonnes = ref<{info: tblx.InfoCol; règles: valid.règleVariable[]}[]>([]);
+const colonnes = ref<{info: tblx.InfoCol; règles: RègleVariable[]}[]>([]);
 const ajouterColonne = ({
   idVariable,
   idColonne,
@@ -216,7 +216,7 @@ const ajouterColonne = ({
   idVariable: string;
   idColonne?: string | undefined;
   index: boolean;
-  règles: valid.règleVariable[];
+  règles: RègleVariable[];
 }) => {
   colonnes.value = [
     ...colonnes.value,

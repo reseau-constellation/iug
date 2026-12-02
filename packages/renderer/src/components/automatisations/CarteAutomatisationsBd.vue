@@ -89,7 +89,7 @@ const constl = utiliserConstellation();
 const automatisations = suivre(constl.automatisations.suivreAutomatisations);
 
 // Cas spécial pour les bases de données - on inclut aussi les tableaux !
-const tableauxBd = suivre(constl.bds.suivreTableauxBd, {
+const tableauxBd = suivre(constl.bds.suivreTableaux, {
   idBd: computed(() => props.idBd),
 });
 

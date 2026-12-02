@@ -105,7 +105,7 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import {rechercher} from '@constl/vue';
+import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
@@ -128,13 +128,13 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Réplications
-const {résultats: réplications} = rechercher(constl.réseau.suivreRéplications, {
+const réplications = suivre(constl.favoris.suivreRéplications, {
   idObjet: computed(() => props.id),
   profondeur: 10,
 });
 
 const dispositifs = computed(() => {
-  return réplications.value?.dispositifs;
+  return réplications.value?.map(rép=>rép.idDispositif);
 });
 const nDispositifs = computed(() => dispositifs.value?.length || 0);
 const nDispositifsFormatté = எண்ணை_வடிவூட்டு(nDispositifs);

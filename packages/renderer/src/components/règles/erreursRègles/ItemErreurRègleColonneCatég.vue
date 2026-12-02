@@ -32,17 +32,17 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import {utiliserMonAutorisationRègleSourceErreur} from './utils';
 import {utiliserConstellation} from '/@/components/utils';
+import { DétailsRègleValeurCatégoriqueDynamique, ErreurRègleCatégoriqueColonneInexistante, RègleValeurCatégorique } from '@constl/interface/règles';
 
 const props = defineProps<{
   idTableau: string;
-  erreur: valid.erreurRègleCatégoriqueColonneInexistante;
+  erreur: ErreurRègleCatégoriqueColonneInexistante;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
@@ -74,11 +74,12 @@ const changerColonne = async ({
   idColNouvelle: string;
 }) => {
   const {source} = props.erreur.règle;
-  const nouvelleRègle: valid.règleValeurCatégorique<valid.détailsRègleValeurCatégoriqueDynamique> =
+  const nouvelleRègle: RègleValeurCatégorique<DétailsRègleValeurCatégoriqueDynamique> =
     {
-      typeRègle: 'valeurCatégorique',
+      type: 'valeurCatégorique',
       détails: {
         type: 'dynamique',
+        structure,
         tableau: idTableauNouveau,
         colonne: idColNouvelle,
       },
@@ -92,7 +93,7 @@ const changerColonne = async ({
     });
   } else {
     const idVariableSource = props.erreur.règle.source.id;
-    await constl.variables.ajouterRègleVariable({
+    await constl.variables.ajouterRègle({
       idVariable: idVariableSource,
       règle: nouvelleRègle,
     });
@@ -110,7 +111,7 @@ const effacerRègle = async () => {
     });
   } else {
     const idVariableSource = props.erreur.règle.source.id;
-    await constl.variables.effacerRègleVariable({
+    await constl.variables.effacerRègle({
       idVariable: idVariableSource,
       idRègle: props.erreur.règle.règle.id,
     });

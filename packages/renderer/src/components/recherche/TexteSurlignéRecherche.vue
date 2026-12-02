@@ -9,11 +9,10 @@
 </template>
 
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 
-const props = defineProps<{info: types.infoRésultatTexte; maxTaille?: number}>();
+const props = defineProps<{info: InfoRésultatTexte; maxTaille?: number}>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 

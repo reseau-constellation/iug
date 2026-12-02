@@ -43,13 +43,13 @@ const props = defineProps<{id: string}>();
 const constl = utiliserConstellation();
 
 // Nom projet
-const noms = suivre(constl.projets.suivreNomsProjet, {idProjet: computed(() => props.id)}, {});
+const noms = suivre(constl.projets.suivreNoms, {idProjet: computed(() => props.id)}, {});
 const ajusterNoms = async (nms: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes: noms.value, nouvelles: nms});
   for (const langue of àEffacer) {
-    await constl.projets.effacerNomProjet({idProjet: props.id, langue});
+    await constl.projets.effacerNom({idProjet: props.id, langue});
   }
-  await constl.projets.sauvegarderNomsProjet({
+  await constl.projets.sauvegarderNoms({
     idProjet: props.id,
     noms: àAjouter,
   });
@@ -57,7 +57,7 @@ const ajusterNoms = async (nms: {[langue: string]: string}) => {
 
 // Descriptions projet
 const descriptions = suivre(
-  constl.projets.suivreDescriptionsProjet,
+  constl.projets.suivreDescriptions,
   {idProjet: computed(() => props.id)},
   {},
 );
@@ -68,16 +68,16 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
     nouvelles: descrs,
   });
   for (const langue of àEffacer) {
-    await constl.projets.effacerDescriptionProjet({idProjet: props.id, langue});
+    await constl.projets.effacerDescription({idProjet: props.id, langue});
   }
-  await constl.projets.sauvegarderDescriptionsProjet({
+  await constl.projets.sauvegarderDescriptions({
     idProjet: props.id,
     descriptions: àAjouter,
   });
 };
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursProjet, {idProjet: computed(() => props.id)});
+const auteurs = suivre(constl.projets.suivreAuteurs, {idProjet: computed(() => props.id)});
 
 // Effacer
 const effacerProjet = async () => {

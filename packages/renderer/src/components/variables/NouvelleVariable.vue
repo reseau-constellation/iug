@@ -146,7 +146,7 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {valid, variables} from '@constl/ipa';
+import type {variables} from '@constl/ipa';
 
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
@@ -302,8 +302,8 @@ const unitésPossible = computed(() => {
 });
 
 // Règles
-const règles = ref<valid.règleVariableAvecId[]>([]);
-const ajouterRègle = (règle: valid.règleVariable) => {
+const règles = ref<RègleVariableAvecId[]>([]);
+const ajouterRègle = (règle: RègleVariable) => {
   règles.value = [
     ...règles.value,
     {
@@ -326,16 +326,16 @@ const créerVariable = async () => {
   const idVariable = await constl.variables.créerVariable({catégorie: catégorie.value});
 
   const promesses: Promise<unknown>[] = [
-    constl.variables.sauvegarderNomsVariable({
+    constl.variables.sauvegarderNoms({
       idVariable,
       noms: Object.fromEntries(Object.entries(noms.value)),
     }),
-    constl.variables.sauvegarderDescriptionsVariable({
+    constl.variables.sauvegarderDescriptions({
       idVariable,
       descriptions: Object.fromEntries(Object.entries(descriptions.value)),
     }),
     ...règles.value.map(r =>
-      constl.variables.ajouterRègleVariable({
+      constl.variables.ajouterRègle({
         idVariable,
         règle: r.règle,
       }),
@@ -343,7 +343,7 @@ const créerVariable = async () => {
   ];
 
   if (unités.value) {
-    promesses.push(constl.variables.sauvegarderUnitésVariable({idVariable, idUnité: unités.value}));
+    promesses.push(constl.variables.sauvegarderUnités({idVariable, idUnité: unités.value}));
   }
 
   émettre('nouvelle', idVariable);

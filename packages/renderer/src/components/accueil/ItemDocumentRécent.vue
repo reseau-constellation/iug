@@ -52,7 +52,7 @@ const {obtImageDéco} = utiliserImagesDéco();
 const constl = utiliserConstellation();
 
 // Solution temporaire pour Constellation qui ne sait pas de quel type est l'objet
-const noms = suivre(constl.motsClefs.suivreNomsMotClef, {idMotClef: computed(() => props.id)});
+const noms = suivre(constl.motsClefs.suivreNoms, {idMotClef: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 const historiqueDocuments = utiliserHistoriqueDocuments();

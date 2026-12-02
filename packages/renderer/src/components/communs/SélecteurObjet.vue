@@ -82,7 +82,7 @@
     </v-scroll-x-transition>
   </v-list>
 </template>
-<script setup lang="ts" generic="T extends types.résultatRecherche<types.infoRésultat>">
+<script setup lang="ts" generic="T extends RésultatRecherche<types.infoRésultat>">
 import type {types} from '@constl/ipa';
 import {computed, ref, watchEffect} from 'vue';
 

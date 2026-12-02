@@ -42,8 +42,7 @@
 import {suivre} from '@constl/vue';
 import {computed, ref, toRaw} from 'vue';
 import {useDisplay} from 'vuetify';
-
-import type {types} from '@constl/ipa';
+import deepEqual from "fast-deep-equal";
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {watchEffect} from 'vue';
 import {utiliserConstellation} from '../utils';
@@ -63,25 +62,25 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Statut
-const statut = suivre(constl.bds.suivreStatutBd, {idBd: computed(() => props.idBd)});
-const statutChoisi = ref<types.schémaStatut>();
+const statut = suivre(constl.bds.suivreStatut, {idBd: computed(() => props.idBd)});
+const statutChoisi = ref(statut.value);
 watchEffect(() => {
   statutChoisi.value = statut.value;
 });
 const modifié = computed(() => {
-  return (
-    statut.value?.statut !== statutChoisi.value?.statut ||
-    statut.value?.idNouvelle !== statutChoisi.value?.idNouvelle
+  return !deepEqual(
+    statut.value, statutChoisi.value
   );
 });
 const enModification = ref(false);
 const sauvegarder = async () => {
   enModification.value = true;
-  if (statutChoisi.value)
-    await constl.bds.changerStatutBd({
+  const choix = toRaw(statutChoisi.value)
+  if (choix && choix.statut){
+    await constl.bds.sauvegarderStatut({
       idBd: props.idBd,
-      statut: toRaw(statutChoisi.value),
-    });
+      statut: choix,
+    })};
   enModification.value = false;
   dialogue.value = false;
 };

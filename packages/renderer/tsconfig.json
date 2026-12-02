@@ -3,7 +3,9 @@
     "module": "esnext",
     "target": "esnext",
     "sourceMap": false,
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "skipLibCheck": true,
     "strict": true,
     "isolatedModules": true,
@@ -11,9 +13,9 @@
     "allowSyntheticDefaultImports": true,
     "jsx": "preserve",
     "types": ["node"],
-    "baseUrl": ".",
+    "rootDir": "./src",
     "paths": {
-      "#preload": ["../preload/src/index"],
+      "#preload": ["../preload/src/index.ts"],
       "/@/*": ["./src/*"]
     },
     "lib": ["ESNext", "dom", "dom.iterable"]

@@ -72,7 +72,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const constl = utiliserConstellation();
 
 // Noms objet
-const noms = suivre(constl.motsClefs.suivreNomsMotClef, {
+const noms = suivre(constl.motsClefs.suivreNoms, {
   idMotClef: computed(() => props.epingle.idObjet),
 });
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);

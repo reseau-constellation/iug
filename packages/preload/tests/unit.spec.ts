@@ -9,13 +9,12 @@ import type {
   messageDeServeur,
   messageInitServeur,
 } from '@constl/mandataire-electron-principal';
-import type {IpcRendererEvent} from 'electron';
+import type {IpcRenderer, IpcRendererEvent} from 'electron';
 
-import {attente} from '@constl/utils-tests';
-import EventEmitter from 'events';
-import type TypedEmitter from 'typed-emitter';
+import {obtenir} from '@constl/utils-tests';
 import {v4 as uuidv4} from 'uuid';
 
+import type {Oublier} from '@constl/interface';
 import type {MessageActionPourIpa, MessageDIpa} from '@constl/mandataire';
 import {
   envoyerMessageÀConstellation,
@@ -28,19 +27,24 @@ import {
   écouterMessagesDeServeurConstellation,
 } from '../src/';
 
-vi.mock('electron', () => {
+const oublifier = (oublier: () => void): Promise<Oublier> => {
+  return Promise.resolve<Oublier>(async () => oublier());
+};
+
+vi.mock('electron', async () => {
   type ÉvénementsCoquille = {
     [CODE_MESSAGE_D_IPA]: (x: [IpcRendererEvent, MessageDIpa[]]) => void;
     [CODE_MESSAGE_DE_SERVEUR]: (x: [IpcRendererEvent, messageDeServeur[]]) => void;
     [CODE_CLIENT_PRÊT]: (e: IpcRendererEvent, args: unknown[]) => void;
   };
-  const événements = new EventEmitter() as TypedEmitter<ÉvénementsCoquille>;
+  const {TypedEmitter} = await import('tiny-typed-emitter');
+  const événements = new TypedEmitter<ÉvénementsCoquille>();
 
-  const ipcRenderer: Pick<Electron.IpcRenderer, 'on' | 'once' | 'send'> = {
+  const ipcRenderer: Pick<Electron.IpcRenderer, 'on' | 'once' | 'send' | 'off'> = {
     on(
-      channel: typeof CODE_MESSAGE_D_IPA | typeof CODE_MESSAGE_DE_SERVEUR | typeof CODE_CLIENT_PRÊT,
+      channel: keyof ÉvénementsCoquille,
       listener: (event: IpcRendererEvent, ...args: unknown[]) => void,
-    ) {
+    ): IpcRenderer {
       if (channel === 'dIPA') {
         événements.on(channel, (x: [IpcRendererEvent, MessageDIpa[]]) => listener(...x));
       } else if (channel === 'deServeur') {
@@ -48,10 +52,17 @@ vi.mock('electron', () => {
       }
       return this;
     },
+    off(
+      channel: keyof ÉvénementsCoquille,
+      listener: (event: IpcRendererEvent, ...args: any[]) => void,
+    ): IpcRenderer {
+      événements.off(channel, listener);
+      return this;
+    },
     once(
       channel: typeof CODE_MESSAGE_D_IPA | typeof CODE_MESSAGE_DE_SERVEUR | typeof CODE_CLIENT_PRÊT,
       listener: (event: IpcRendererEvent, ...args: unknown[]) => void,
-    ) {
+    ): IpcRenderer {
       if (channel === 'clientPrêt') {
         listener({} as IpcRendererEvent);
       }
@@ -67,7 +78,6 @@ vi.mock('electron', () => {
       } else if (channel === 'pourServeur') {
         événements.emit('deServeur', [{} as IpcRendererEvent, args[0] as messageDeServeur[]]);
       }
-      return this;
     },
   };
 
@@ -109,9 +119,9 @@ test('plateforme', async () => {
 });
 
 test('messages ipa constellation', async () => {
-  const résultat = new attente.AttendreRésultat<MessageDIpa>();
-
-  écouterMessagesDeConstellation(message => résultat.mettreÀJour(message));
+  const pObtenu = obtenir<MessageDIpa>(({siDéfini}) =>
+    oublifier(écouterMessagesDeConstellation(siDéfini())),
+  );
 
   const message: MessageActionPourIpa = {
     type: 'action',
@@ -121,14 +131,13 @@ test('messages ipa constellation', async () => {
   };
   await envoyerMessageÀConstellation(message);
 
-  const val = await résultat.attendreExiste();
-  expect(val).to.deep.equal(message);
+  expect(await pObtenu).to.deep.equal(message);
 });
 
 test('messages serveur constellation', async () => {
-  const résultat = new attente.AttendreRésultat<messageDeServeur>();
-
-  écouterMessagesDeServeurConstellation(message => résultat.mettreÀJour(message));
+  const pObtenu = obtenir<messageDeServeur>(({siDéfini}) =>
+    oublifier(écouterMessagesDeServeurConstellation(siDéfini())),
+  );
 
   const message: messageInitServeur = {
     type: 'init',
@@ -136,6 +145,5 @@ test('messages serveur constellation', async () => {
   };
   envoyerMessageÀServeurConstellation(message);
 
-  const val = await résultat.attendreExiste();
-  expect(val).to.deep.equal(message);
+  expect(await pObtenu).to.deep.equal(message);
 });

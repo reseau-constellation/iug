@@ -56,15 +56,15 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
+import type {Métadonnées} from '@constl/interface/objets';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {ref} from 'vue';
 import {useDisplay} from 'vuetify';
 import ItemMetadonnees from './ItemMétadonnées.vue';
-import type {types} from '@constl/ipa';
 
 defineProps<{
-  modifiable: boolean
-  metadonnees: {[clef: string]: types.élémentsBd};
+  modifiable: boolean;
+  metadonnees: Métadonnées;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();

@@ -207,8 +207,7 @@
                   :traduction-langue-source="traductionsApprouvées[item.value]?.[langueSource]"
                   :suggestions="
                     suggestions.filter(
-                      s =>
-                        s.பரிந்துரை.சாபி === item.value && s.பரிந்துரை.இலக்கு_மொழி === langueCible,
+                      s => s.பரிந்துரை.சாபி === item.value && s.பரிந்துரை.இலக்கு_மொழி === langueCible,
                     )
                   "
                 />
@@ -415,7 +414,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import type {மொழிபெயர்ப்பு_அகராதி_வகை} from '@lassi-js/kilimukku';
 
 import {suivre} from '@constl/vue';
@@ -448,6 +446,7 @@ import JetonLangue from '/@/components/langues/JetonLangue.vue';
 import NouvelleLangue from './nuchabäl/NouvelleLangue.vue';
 
 import {utiliserConstellation, கிளிமூக்கு} from '/@/components/utils';
+import { Suivi } from '@constl/interface';
 
 const constl = utiliserConstellation();
 const கிளி = கிளிமூக்கு();
@@ -466,7 +465,7 @@ const dialogue = ref(false);
 // Général
 const monCompte = ref<string>();
 onMounted(async () => {
-  monCompte.value = await constl.obtIdCompte();
+  monCompte.value = await constl.compte.obtIdCompte();
 });
 
 // Contrôles langues
@@ -492,10 +491,10 @@ watch(langueCible, (nouvelle, avant) => {
 const filtrerLangues = (valeur: string, requète: string) => {
   return Boolean(
     valeur.toLowerCase().includes(requète.toLowerCase()) ||
-      மொழிகளும்_குறியீடுகளும்.value
-        .find(lng => lng.குறியீடு === valeur)
-        ?.மொழி?.toLowerCase()
-        .includes(requète.toLowerCase()),
+    மொழிகளும்_குறியீடுகளும்.value
+      .find(lng => lng.குறியீடு === valeur)
+      ?.மொழி?.toLowerCase()
+      .includes(requète.toLowerCase()),
   );
 };
 
@@ -513,13 +512,11 @@ const {மொழி_முன்னேற்றம்: progrèsLangue} = மொ�
   வகை: 'வார்த்தை',
 });
 const progrèsApprouvé = computed(() => {
-  if (progrèsLangue.value)
-    return progrèsLangue.value.அங்கீகரிக்கப்பட்டவை / progrèsLangue.value.மொத்தம்;
+  if (progrèsLangue.value) return progrèsLangue.value.அங்கீகரிக்கப்பட்டவை / progrèsLangue.value.மொத்தம்;
   else return 0;
 });
 const progrèsSuggéré = computed(() => {
-  if (progrèsLangue.value)
-    return progrèsLangue.value.பரிந்துரைக்கப்பட்டவை / progrèsLangue.value.மொத்தம்;
+  if (progrèsLangue.value) return progrèsLangue.value.பரிந்துரைக்கப்பட்டவை / progrèsLangue.value.மொத்தம்;
   else return 0;
 });
 
@@ -553,9 +550,7 @@ watch(clefSélectionnée, () => {
   suggestion.value = '';
 });
 
-const {அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்புகள்: traductionsApprouvées} = மொழிபெயர்ப்புகளைப்_பயன்படுத்து(
-  {},
-);
+const {அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்புகள்: traductionsApprouvées} = மொழிபெயர்ப்புகளைப்_பயன்படுத்து({});
 const traductionsApprouvéesLangueCible = computed(() => {
   const {value: lngCible} = langueCible;
   return (
@@ -629,7 +624,7 @@ const nSuggestionsClefLangue = computed(() => suggestionsLangueCibleClef.value.l
 const nSuggestionsClefLangueFormattée = எண்ணை_வடிவூட்டு(nSuggestionsClefLangue);
 
 const toutesTraductions = suivre(
-  async ({f}: {f: types.schémaFonctionSuivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
+  async ({f}: {f: Suivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
     await கிளி.மொழிபெயர்ப்புகளை_கேள்ளு({செ: f}),
 );
 const traductionsClefToutesLangues = computed(() => {

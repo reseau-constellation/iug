@@ -38,7 +38,7 @@ export const utiliserNomEtTypeDispositif = ({
 
   const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
-  const monCompte = suivre(constl.suivreIdCompte);
+  const monCompte = suivre(constl.compte.suivreIdCompte);
 
   const nomEtType = suivre(
     // @ts-expect-error Je ne sais pas comment régler ça...

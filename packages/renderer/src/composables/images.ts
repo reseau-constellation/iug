@@ -6,8 +6,9 @@ import {utiliserÉtatThème} from '/@/état/thème';
 
 const imagesThème: {
   [key: string]: {
-    [key: string]: // eslint-disable-next-line @typescript-eslint/consistent-type-imports
-    | Promise<typeof import('*.svg')>
+    [key: string]:
+      // eslint-disable-next-line @typescript-eslint/consistent-type-imports
+      | Promise<typeof import('*.svg')>
       // eslint-disable-next-line @typescript-eslint/consistent-type-imports
       | {[key: string]: Promise<typeof import('*.svg')>};
   };

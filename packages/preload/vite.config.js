@@ -1,9 +1,9 @@
 import {join} from 'node:path';
 import {preload} from 'unplugin-auto-expose';
-import {chrome} from '../../.electron-vendors.cache.json';
+import infoÉlectron from '../../.electron-vendors.cache.json' with {type: 'json'};
 import {injectAppVersion} from '../../version/inject-app-version-plugin.mjs';
 
-const PACKAGE_ROOT = __dirname;
+const PACKAGE_ROOT = import.meta.dirname;
 const PROJECT_ROOT = join(PACKAGE_ROOT, '../..');
 
 /**
@@ -17,7 +17,7 @@ const config = {
   build: {
     ssr: true,
     sourcemap: 'inline',
-    target: `chrome${chrome}`,
+    target: `chrome${infoÉlectron.chrome}`,
     outDir: 'dist',
     assetsDir: '.',
     minify: process.env.MODE !== 'development',

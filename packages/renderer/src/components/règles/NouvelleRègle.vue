@@ -214,16 +214,17 @@ import SelecteurVariable from '/@/components/variables/SélecteurVariable.vue';
 import {suivre} from '@constl/vue';
 import {utiliserConstellation} from '../utils';
 import {texteInfoRègle} from './utils';
+import { RègleVariable, RègleExiste, RègleBornes, RègleValeurCatégorique } from '@constl/interface/règles';
 
 const props = defineProps<{
   source:
     | {type: 'variable'; idVariable?: string}
     | {type: 'tableau'; idTableau?: string; idColonne?: string; idVariable?: string};
   categorieVariable?: variables.catégorieBaseVariables;
-  existantes?: valid.règleVariable[];
+  existantes?: RègleVariable[];
 }>();
 const émettre = defineEmits<{
-  (é: 'sauvegarder', règle: valid.règleVariable): void;
+  (é: 'sauvegarder', règle: RègleVariable): void;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
@@ -390,7 +391,7 @@ const idTableauPourRègle = computed(() => {
 });
 
 // Règle non-manquante
-const règleExistePermise = computed(() => !props.existantes?.find(r => r.typeRègle === 'existe'));
+const règleExistePermise = computed(() => !props.existantes?.find(r => r.type === 'existe'));
 
 // Règle bornes
 const règleBornePossible = computed(
@@ -436,8 +437,8 @@ const règleFinale = computed(() => {
   if (!cheminement.value) return;
 
   if (cheminement.value === 'existe') {
-    const règle: valid.règleExiste = {
-      typeRègle: 'existe',
+    const règle: RègleExiste = {
+      type: 'existe',
       détails: {},
     };
     return règle;
@@ -478,8 +479,8 @@ const règleFinale = computed(() => {
       default:
         return;
     }
-    const règle: valid.règleBornes = {
-      typeRègle: 'bornes',
+    const règle: RègleBornes = {
+      type: 'bornes',
       détails,
     };
     return règle;
@@ -507,8 +508,8 @@ const règleFinale = computed(() => {
       default:
         return;
     }
-    const règle: valid.règleValeurCatégorique = {
-      typeRègle: 'valeurCatégorique',
+    const règle: RègleValeurCatégorique = {
+      type: 'valeurCatégorique',
       détails,
     };
     return règle;
@@ -518,7 +519,7 @@ const résuméRègle = computed(() => {
   if (règleFinale.value) return texteInfoRègle({règle: règleFinale.value, t});
   return undefined;
 });
-const ajouterRègle = async (règle: valid.règleVariable) => {
+const ajouterRègle = async (règle: RègleVariable) => {
   émettre('sauvegarder', règle);
 };
 const confirmer = async () => {

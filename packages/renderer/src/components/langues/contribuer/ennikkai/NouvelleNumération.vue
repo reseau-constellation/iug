@@ -115,9 +115,7 @@
             </v-timeline-item>
           </v-expand-transition>
           <v-expand-transition>
-            <v-timeline-item
-              v-if="typeSystème === 'இடஞ்சார்' ? symboles : Object.keys(bases).length"
-            >
+            <v-timeline-item v-if="typeSystème === 'இடஞ்சார்' ? symboles : Object.keys(bases).length">
               <p>{{ t('ennikkai.nouvelle.instructionUnicode') }}</p>
               <v-btn
                 class="my-2"

@@ -39,7 +39,7 @@ const nRéplicationsEnLigne = computed(() => {
   return réplications.value?.dispositifs.filter(d => !d.dispositif.vuÀ).length || 0;
 });
 
-const monCompte = suivre(constl.suivreIdCompte);
+const monCompte = suivre(constl.compte.suivreIdCompte);
 const répliquéParMoi = computed(
   () => !!réplications.value?.membres.find(m => m.infoMembre.idCompte === monCompte.value),
 );

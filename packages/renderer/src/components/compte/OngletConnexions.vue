@@ -26,24 +26,24 @@
       </v-radio-group>
       <division-carte
         :titre="t(titreDivision)"
-        :en-attente="!connexionsSFIP"
+        :en-attente="!connexionsLibp2p"
       />
       <div v-if="typeConnexions === 'Constellation'">
         <v-list
-          v-if="connexionsConstellation"
+          v-if="connexionsComptes"
           max-height="500"
           style="overflow-y: scroll"
         >
           <carte-membre
-            v-for="membre in connexionsMembres"
-            :id="membre.idCompte"
-            :key="membre.idCompte"
+            v-for="compte in connexionsComptes"
+            :id="compte.idCompte"
+            :key="compte.idCompte"
           >
             <template #activateur="{props}">
               <item-connexion-constellation
                 v-bind="props"
-                :compte="membre.idCompte"
-                :dispositifs="membre.dispositifs"
+                :compte="compte.idCompte"
+                :dispositifs="compte.dispositifs"
               />
             </template>
           </carte-membre>
@@ -51,16 +51,16 @@
       </div>
       <div v-else>
         <v-skeleton-loader
-          v-if="!connexionsSFIP"
+          v-if="!connexionsLibp2p"
           type="list-item-avatar-two-line@3"
         />
         <v-list
-          v-else-if="connexionsSFIP.length"
+          v-else-if="connexionsLibp2p.length"
           max-height="500"
           style="overflow-y: scroll"
         >
           <item-connexion-sfip
-            v-for="c in connexionsSFIP"
+            v-for="c in connexionsLibp2p"
             :key="c.pair"
             :pair="c.pair"
             :adresses="c.adresses"
@@ -77,8 +77,6 @@
   </v-card>
 </template>
 <script setup lang="ts">
-import type {réseau} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 
@@ -106,21 +104,10 @@ const titreDivision = computed(() => {
   }
 });
 
-// Connexions SFIP
-const connexionsSFIP = suivre(constl.réseau.suivreConnexionsPostesSFIP);
+// Connexions Libp2p
+const connexionsLibp2p = suivre(constl.réseau.suivreConnexionsLibp2p);
 
 // Connexions Constellation
-const connexionsConstellation = suivre(constl.réseau.suivreConnexionsDispositifs);
-const connexionsMembres = computed<{idCompte: string; dispositifs: réseau.statutDispositif[]}[]>(
-  () => {
-    const membres = [
-      ...new Set(connexionsConstellation.value?.map(c => c.infoDispositif.idCompte) || []),
-    ];
-    return membres.map(m => ({
-      idCompte: m,
-      dispositifs:
-        connexionsConstellation.value?.filter(c => c.infoDispositif.idCompte === m) || [],
-    }));
-  },
-);
+const connexionsComptes = suivre(constl.réseau.suivreConnexionsComptes);
+
 </script>

@@ -45,7 +45,7 @@ const props = defineProps<{id: string}>();
 const constl = utiliserConstellation();
 
 // Nom mot-clef
-const noms = suivre(constl.motsClefs.suivreNomsMotClef, {idMotClef: computed(() => props.id)}, {});
+const noms = suivre(constl.motsClefs.suivreNoms, {idMotClef: computed(() => props.id)}, {});
 
 const ajusterNoms = async (nouveauxNoms: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({
@@ -53,12 +53,12 @@ const ajusterNoms = async (nouveauxNoms: {[langue: string]: string}) => {
     nouvelles: nouveauxNoms,
   });
   for (const langue of àEffacer) {
-    await constl.motsClefs.effacerNomMotClef({
+    await constl.motsClefs.effacerNom({
       idMotClef: props.id,
       langue,
     });
   }
-  return await constl.motsClefs.sauvegarderNomsMotClef({
+  return await constl.motsClefs.sauvegarderNoms({
     idMotClef: props.id,
     noms: àAjouter,
   });
@@ -77,24 +77,24 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
     nouvelles: descrs,
   });
   for (const langue of àEffacer) {
-    await constl.motsClefs.effacerDescriptionMotClef({
+    await constl.motsClefs.effacerDescription({
       idMotClef: props.id,
       langue,
     });
   }
-  return await constl.motsClefs.sauvegarderDescriptionsMotClef({
+  return await constl.motsClefs.sauvegarderDescriptions({
     idMotClef: props.id,
     descriptions: àAjouter,
   });
 };
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursMotClef, {
+const auteurs = suivre(constl.réseau.suivreAuteurs, {
   idMotClef: computed(() => props.id),
 });
 
 // Effacer
 const effacerMotClef = async () => {
-  await constl.motsClefs.effacerMotClef({idMotClef: props.id});
+  await constl.motsClefs.effacer({idMotClef: props.id});
 };
 </script>

@@ -28,8 +28,6 @@
   </SerieJetons>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import type {PropType} from 'vue';
 import {computed} from 'vue';
 
@@ -37,10 +35,11 @@ import CarteMembre from '../membres/CarteMembre.vue';
 import SerieJetons from './SérieJetons.vue';
 import ItemMembre from '/@/components/membres/ItemMembre.vue';
 import JetonMembre from '/@/components/membres/JetonMembre.vue';
+import { InfoAuteur } from '@constl/interface/objets';
 
 const props = defineProps({
   auteurs: {
-    type: Array as PropType<types.infoAuteur[]>,
+    type: Array as PropType<InfoAuteur[]>,
     default: () => [],
   },
   nMax: {

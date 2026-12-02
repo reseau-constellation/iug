@@ -64,7 +64,7 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Statut
-const statut = suivre(constl.nuées.suivreStatutNuée, {idNuée: computed(() => props.idNuee)});
+const statut = suivre(constl.nuées.suivreStatut, {idNuée: computed(() => props.idNuee)});
 const statutChoisi = ref<types.schémaStatut>();
 watchEffect(() => {
   statutChoisi.value = statut.value;
@@ -79,7 +79,7 @@ const enModification = ref(false);
 const sauvegarder = async () => {
   enModification.value = true;
   if (statutChoisi.value)
-    await constl.nuées.changerStatutNuée({
+    await constl.nuées.changerStatut({
       idNuée: props.idNuee,
       statut: statutChoisi.value,
     });

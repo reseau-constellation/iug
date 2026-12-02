@@ -103,7 +103,7 @@
         v-for="r in règles"
         :key="r.id"
         :regle="r"
-        :effacable="!!(monAutorisation && r.règle.typeRègle !== 'catégorie')"
+        :effacable="!!(monAutorisation && r.règle.type !== 'catégorie')"
         :autorisation-modifier="!!monAutorisation"
         @effacer="() => effacerRègle(r.id)"
       ></item-regle>
@@ -111,8 +111,6 @@
   </base-carte-objet>
 </template>
 <script setup lang="ts">
-import type {valid, variables} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref, watchEffect} from 'vue';
 
@@ -126,6 +124,8 @@ import {icôneCatégorieVariable} from '/@/components/variables/utils';
 import EpinglerVariable from '/@/components/épingles/ÉpinglerVariable.vue';
 import {ajusterTexteTraductible} from '/@/utils';
 
+import type {RègleVariable} from '@constl/interface/règles';
+import type {CatégorieBaseVariables, CatégorieVariable} from '@constl/interface/variables';
 import {catégoriesBase} from './utils';
 
 const props = defineProps<{id: string}>();
@@ -135,10 +135,12 @@ const constl = utiliserConstellation();
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.id)});
+const monAutorisation = suivre(constl.variables.suivrePermission, {
+  idObjet: computed(() => props.id),
+});
 
 // Nom variable
-const noms = suivre(constl.variables.suivreNomsVariable, {idVariable: computed(() => props.id)});
+const noms = suivre(constl.variables.suivreNoms, {idVariable: computed(() => props.id)});
 
 const ajusterNoms = async (nouveauxNoms: {[langue: string]: string}) => {
   const {àEffacer, àAjouter} = ajusterTexteTraductible({
@@ -146,19 +148,19 @@ const ajusterNoms = async (nouveauxNoms: {[langue: string]: string}) => {
     nouvelles: nouveauxNoms,
   });
   for (const langue of àEffacer) {
-    await constl.variables.effacerNomVariable({
+    await constl.variables.effacerNom({
       idVariable: props.id,
       langue,
     });
   }
-  return await constl.variables.sauvegarderNomsVariable({
+  return await constl.variables.sauvegarderNoms({
     idVariable: props.id,
     noms: àAjouter,
   });
 };
 
 // Descriptions variable
-const descriptions = suivre(constl.variables.suivreDescriptionsVariable, {
+const descriptions = suivre(constl.variables.suivreDescriptions, {
   idVariable: computed(() => props.id),
 });
 
@@ -168,12 +170,12 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
     nouvelles: descrs,
   });
   for (const langue of àEffacer) {
-    await constl.variables.effacerDescriptionVariable({
+    await constl.variables.effacerDescription({
       idVariable: props.id,
       langue,
     });
   }
-  return await constl.variables.sauvegarderDescriptionsVariable({
+  return await constl.variables.sauvegarderDescriptions({
     idVariable: props.id,
     descriptions: àAjouter,
   });
@@ -183,13 +185,13 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
 const icône = computed(() =>
   catégorie.value ? icôneCatégorieVariable(catégorie.value) : 'mdi-variable',
 );
-const catégorie = suivre(constl.variables.suivreCatégorieVariable, {
+const catégorie = suivre(constl.variables.suivreCatégorie, {
   idVariable: computed(() => props.id),
 });
 
 const choixCatégorieListe = ref(false);
-const choixCatégorieBase = ref<variables.catégorieBaseVariables>();
-const choixCatégorie = computed<variables.catégorieVariables | undefined>(() => {
+const choixCatégorieBase = ref<CatégorieBaseVariables>();
+const choixCatégorie = computed<CatégorieVariable | undefined>(() => {
   if (!choixCatégorieBase.value) return;
   return {
     type: choixCatégorieListe.value ? 'liste' : 'simple',
@@ -205,7 +207,7 @@ const catégorieChangée = computed<boolean>(() => {
   if (choixCatégorie.value) {
     const {type: nouveauType, catégorie: nouvelleCatégorieBase} = choixCatégorie.value;
     return (
-      nouveauType !== catégorie.value?.type || nouvelleCatégorieBase !== catégorie.value.catégorie
+      nouveauType !== catégorie.value?.type || nouvelleCatégorieBase !== catégorie.value?.catégorie
     );
   } else {
     return false;
@@ -214,7 +216,7 @@ const catégorieChangée = computed<boolean>(() => {
 
 const sauvegarderCatégorie = async () => {
   if (choixCatégorie.value && catégorieChangée.value) {
-    await constl.variables.sauvegarderCatégorieVariable({
+    await constl.variables.sauvegarderCatégorie({
       idVariable: props.id,
       catégorie: choixCatégorie.value,
     });
@@ -222,20 +224,20 @@ const sauvegarderCatégorie = async () => {
 };
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursVariable, {idVariable: computed(() => props.id)});
+const auteurs = suivre(constl.variables.suivreAuteurs, {idVariable: computed(() => props.id)});
 
 // Règles
-const règles = suivre(constl.variables.suivreRèglesVariable, {
+const règles = suivre(constl.variables.suivreRègles, {
   idVariable: computed(() => props.id),
 });
-const ajouterRègle = async (r: valid.règleVariable) => {
-  await constl.variables.ajouterRègleVariable({
+const ajouterRègle = async (r: RègleVariable) => {
+  await constl.variables.ajouterRègle({
     idVariable: props.id,
     règle: r,
   });
 };
 const effacerRègle = async (idRègle: string) => {
-  await constl.variables.effacerRègleVariable({
+  await constl.variables.effacerRègle({
     idVariable: props.id,
     idRègle,
   });

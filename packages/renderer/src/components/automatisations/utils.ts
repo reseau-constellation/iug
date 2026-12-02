@@ -2,14 +2,7 @@ import {useNow} from '@vueuse/core';
 import {computed, type ComputedRef, type MaybeRef, unref} from 'vue';
 
 export type UnitésTemps =
-  | 'années'
-  | 'mois'
-  | 'semaines'
-  | 'jours'
-  | 'heures'
-  | 'minutes'
-  | 'secondes'
-  | 'millisecondes';
+  'années' | 'mois' | 'semaines' | 'jours' | 'heures' | 'minutes' | 'secondes' | 'millisecondes';
 export const utiliserDifTemps = (): ((
   x: MaybeRef<number | undefined>,
 ) => ComputedRef<{n: number; unité: UnitésTemps} | undefined>) => {

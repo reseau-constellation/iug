@@ -51,8 +51,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import type {ComputedRef} from 'vue';
 import {computed} from 'vue';
@@ -69,10 +67,10 @@ import {utiliserImagesDéco} from '/@/composables/images';
 import {sourceImage} from '/@/utils';
 
 const props = defineProps<{
-  résultat: types.résultatRecherche<
-    | types.infoRésultatTexte
-    | types.infoRésultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>
-    | types.infoRésultatVide
+  résultat: RésultatRecherche<
+    | InfoRésultatTexte
+    | InfoRésultatRecherche<InfoRésultatTexte | InfoRésultatVide>
+    | InfoRésultatVide
   >;
 }>();
 
@@ -83,7 +81,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Sources résultat directes (nom, description, id de la bd)
-const sourceDirecte = (de: string): ComputedRef<types.infoRésultatTexte | undefined> => {
+const sourceDirecte = (de: string): ComputedRef<InfoRésultatTexte | undefined> => {
   return computed(() => {
     const {de: sourceRésultat, info} = props.résultat.résultatObjectif;
     if (info.type === 'texte' && sourceRésultat === de) {
@@ -104,7 +102,7 @@ const sourceObjetConnexe = (
 ): ComputedRef<
   | {
       id: string;
-      info: types.infoRésultatRecherche<types.infoRésultatTexte>;
+      info: InfoRésultatRecherche<InfoRésultatTexte>;
     }
   | undefined
 > => {
@@ -131,17 +129,17 @@ const infoSourceVariable = sourceObjetConnexe('variable');
 const infoSourceMotClef = sourceObjetConnexe('motClef');
 
 // Nom
-const noms = suivre(constl.bds.suivreNomsBd, {idBd: computed(() => props.résultat.id)});
+const noms = suivre(constl.bds.suivreNoms, {idBd: computed(() => props.résultat.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Descriptions
-const descriptions = suivre(constl.bds.suivreDescriptionsBd, {
+const descriptions = suivre(constl.bds.suivreDescriptions, {
   idBd: computed(() => props.résultat.id),
 });
 const descriptionTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursVariable, {
+const auteurs = suivre(constl.variables.suivreAuteurs, {
   idVariable: computed(() => props.résultat.id),
 });
 

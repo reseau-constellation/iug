@@ -52,7 +52,7 @@ import {computed} from 'vue';
 import {useDisplay} from 'vuetify';
 
 import {utiliserIlYA} from '../membres/utils';
-import {icôneObjet, utiliserConstellation} from '../utils';
+import {icôneObjet, typeObjetDId, utiliserConstellation} from '../utils';
 import {utiliserImagesDéco} from '/@/composables/images';
 import {sourceImage} from '/@/utils';
 import {utiliserHistoriqueDocuments} from '/@/état/historiqueDocuments';
@@ -68,12 +68,12 @@ const {obtImageDéco} = utiliserImagesDéco();
 const constl = utiliserConstellation();
 
 // Solution temporaire pour Constellation qui ne sait pas de quel type est l'objet
-const noms = suivre(constl.motsClefs.suivreNomsMotClef, {idMotClef: computed(() => props.id)});
+const noms = suivre(constl.motsClefs.suivreNoms, {idMotClef: computed(() => props.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 const historiqueDocuments = utiliserHistoriqueDocuments();
 
-const typeObjet = suivre(constl.suivreTypeObjet, {idObjet: computed(() => props.id)});
+const typeObjet = computed(()=>typeObjetDId(props.id));
 const icôneTypeItem = computed(() => {
   const icône = icôneObjet(typeObjet.value);
   return icône || 'mdi-file-document-outline';

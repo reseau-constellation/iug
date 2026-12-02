@@ -1,5 +1,5 @@
 import {type IpcMainInvokeEvent, dialog, ipcMain} from 'electron';
-import mergeOptions from 'merge-options';
+import {merge} from 'ts-deepmerge';
 const choisirDossier = async (_événement: IpcMainInvokeEvent): Promise<string | undefined> => {
   return (
     await dialog.showOpenDialog({
@@ -16,7 +16,7 @@ const choisirFichierSauvegarde = async (
     properties: ['createDirectory', 'showOverwriteConfirmation'],
   };
 
-  const {canceled, filePath} = await dialog.showSaveDialog(mergeOptions(argsDéfaut, args[0] || {}));
+  const {canceled, filePath} = await dialog.showSaveDialog(merge(argsDéfaut, args[0] || {}));
   if (!canceled) return filePath;
 };
 

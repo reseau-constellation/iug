@@ -51,8 +51,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import type {ComputedRef} from 'vue';
 import {computed} from 'vue';
@@ -67,12 +65,13 @@ import {மொழிகளைப்_பயன்படுத்து, மொழ
 import {utiliserConstellation} from '/@/components/utils';
 import {utiliserImagesDéco} from '/@/composables/images';
 import {sourceImage} from '/@/utils';
+import { InfoRésultatRecherche, InfoRésultatTexte, InfoRésultatVide, RésultatRecherche } from '@constl/interface/recherche';
 
 const props = defineProps<{
-  résultat: types.résultatRecherche<
-    | types.infoRésultatTexte
-    | types.infoRésultatRecherche<types.infoRésultatTexte | types.infoRésultatVide>
-    | types.infoRésultatVide
+  résultat: RésultatRecherche<
+    | InfoRésultatTexte
+    | InfoRésultatRecherche<InfoRésultatTexte | InfoRésultatVide>
+    | InfoRésultatVide
   >;
 }>();
 
@@ -83,7 +82,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Sources résultat directes (nom, description, id de la nuée)
-const sourceDirecte = (de: string): ComputedRef<types.infoRésultatTexte | undefined> => {
+const sourceDirecte = (de: string): ComputedRef<InfoRésultatTexte | undefined> => {
   return computed(() => {
     const {de: sourceRésultat, info} = props.résultat.résultatObjectif;
     if (info.type === 'texte' && sourceRésultat === de) {
@@ -104,7 +103,7 @@ const sourceObjetConnexe = (
 ): ComputedRef<
   | {
       id: string;
-      info: types.infoRésultatRecherche<types.infoRésultatTexte>;
+      info: InfoRésultatRecherche<InfoRésultatTexte>;
     }
   | undefined
 > => {
@@ -131,17 +130,17 @@ const infoSourceVariable = sourceObjetConnexe('variable');
 const infoSourceMotClef = sourceObjetConnexe('motClef');
 
 // Nom
-const noms = suivre(constl.nuées.suivreNomsNuée, {idNuée: computed(() => props.résultat.id)});
+const noms = suivre(constl.nuées.suivreNoms, {idNuée: computed(() => props.résultat.id)});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Descriptions
-const descriptions = suivre(constl.nuées.suivreDescriptionsNuée, {
+const descriptions = suivre(constl.nuées.suivreDescriptions, {
   idNuée: computed(() => props.résultat.id),
 });
 const descriptionTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteursNuée, {
+const auteurs = suivre(constl.nuées.suivreAuteurs, {
   idNuée: computed(() => props.résultat.id),
 });
 

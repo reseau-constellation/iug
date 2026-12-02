@@ -80,8 +80,8 @@
           </v-window-item>
           <v-window-item :value="étapes.indexOf('format')">
             <v-select
-              v-model="formatDoc"
-              :items="optionsFormatsDoc"
+              v-model="formatDocu"
+              :items="optionsFormatsDocu"
               :label="t('exportations.carte.étiquetteFormatDoc')"
               class="mt-2"
               variant="outlined"
@@ -271,8 +271,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
 import {எண்ணிக்கையை_கண்டுப்பிடி, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -290,6 +288,7 @@ import SelecteurTableau from '/@/components/tableaux/SélecteurTableau.vue';
 import {cloneDeep} from 'lodash-es';
 import {isBrowser} from 'wherearewe';
 import {choisirDossier, plateforme} from '/@/utils';
+import { CopiesExportation, FormatTélécharger, FréquenceFixe } from '@constl/interface/automatisations';
 
 const props = defineProps<{
   infoObjet?: {
@@ -376,7 +375,7 @@ const suivantActif = computed<{actif: boolean; visible: boolean}>(() => {
     case 'destination':
       return {actif: !!destination.value, visible: true};
     case 'format':
-      return {actif: !!formatDoc.value, visible: true};
+      return {actif: !!formatDocu.value, visible: true};
     case 'automatiser':
       return {actif: !!optionAutomatiser.value, visible: true};
     case 'confirmation':
@@ -421,8 +420,8 @@ const choisirDestination = async () => {
 };
 
 // Format
-const formatDoc = ref<automatisation.formatTélécharger>('ods');
-const optionsFormatsDoc = ['ods', 'csv', 'txt', 'xlsx', 'xls'];
+const formatDocu = ref<FormatTélécharger>('ods');
+const optionsFormatsDocu = ['ods', 'csv', 'txt', 'xlsx', 'xls'];
 
 const langues = ref<string[]>();
 const inclureDocuments = ref(true);
@@ -440,8 +439,8 @@ const choixFréquenceNumérique = computed(() => {
     return undefined;
   }
 });
-const choixUnitéFréquence = ref<automatisation.fréquenceFixe['détails']['unités']>('jours');
-const optionsUnitésFréquence: automatisation.fréquenceFixe['détails']['unités'][] = [
+const choixUnitéFréquence = ref<FréquenceFixe['détails']['unités']>('jours');
+const optionsUnitésFréquence: FréquenceFixe['détails']['unités'][] = [
   'années',
   'mois',
   'semaines',
@@ -469,7 +468,7 @@ const règleEntierPositif = () => {
     : t('règles.nombreEntierPositif');
 };
 
-const sauvegardes = ref<automatisation.copiesExportation>();
+const sauvegardes = ref<CopiesExportation>();
 
 // Confirmation
 const enCréation = ref(false);
@@ -478,41 +477,41 @@ const exporter = async () => {
 
   if (optionAutomatiser.value === 'aucune') {
     if (typeObjet.value === 'tableau') {
-      await constl.tableaux.exporterTableauÀFichier(
+      await constl.bds.tableaux.exporterDonnéesÀFichier(
         cloneDeep({
-          idTableau: idObjet.value,
+          idStructure: idObjet.value,
           langues: langues.value,
-          formatDoc: formatDoc.value,
+          formatDocu: formatDocu.value,
           dossier: destination.value,
           inclureDocuments: inclureDocuments.value,
         }),
       );
     } else if (typeObjet.value === 'bd') {
-      await constl.bds.exporterBdÀFichier(
+      await constl.bds.exporterÀFichier(
         cloneDeep({
           idBd: idObjet.value,
           langues: langues.value,
-          formatDoc: formatDoc.value,
+          formatDocu: formatDocu.value,
           dossier: destination.value,
           inclureDocuments: inclureDocuments.value,
         }),
       );
     } else if (typeObjet.value === 'nuée') {
-      await constl.nuées.exporterNuéeÀFichier(
+      await constl.nuées.exporterÀFichier(
         cloneDeep({
           idNuée: idObjet.value,
           langues: langues.value,
-          formatDoc: formatDoc.value,
+          formatDocu: formatDocu.value,
           dossier: destination.value,
           inclureDocuments: inclureDocuments.value,
         }),
       );
     } else if (typeObjet.value === 'projet') {
-      await constl.projets.exporterProjetÀFichier(
+      await constl.projets.exporterÀFichier(
         cloneDeep({
           idProjet: idObjet.value,
           langues: langues.value,
-          formatDoc: formatDoc.value,
+          formatDocu: formatDocu.value,
           dossier: destination.value,
           inclureDocuments: inclureDocuments.value,
         }),
@@ -522,7 +521,7 @@ const exporter = async () => {
     if (!choixFréquenceNumérique.value) return;
     await constl.automatisations.ajouterAutomatisationExporter(
       cloneDeep({
-        id: idObjet.value,
+        idObjet: idObjet.value,
         typeObjet: typeObjet.value,
         formatDoc: formatDoc.value,
         inclureDocuments: inclureDocuments.value,

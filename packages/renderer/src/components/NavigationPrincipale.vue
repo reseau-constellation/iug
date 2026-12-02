@@ -65,7 +65,7 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 // Dispositif
 const idDispositif = ref<string>();
 onMounted(async () => {
-  idDispositif.value = await constl.obtIdDispositif();
+  idDispositif.value = await constl.compte.obtIdDispositif();
 });
 const {nomDispositif, typeDispositif} = utiliserNomEtTypeDispositif({
   idDispositif: idDispositif,

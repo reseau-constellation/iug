@@ -330,8 +330,6 @@
   </v-data-table>
 </template>
 <script setup lang="ts">
-import type {tableaux, types, valid} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed, ref, watch} from 'vue';
 
@@ -345,6 +343,8 @@ import CarteExportationObjet from '/@/components/automatisations/CarteExportatio
 import NouvelleImportation from '/@/components/automatisations/NouvelleImportation.vue';
 import CarteCodeTableau from '/@/components/tableaux/CarteCodeTableau.vue';
 
+import type {RègleVariable} from '@constl/interface/règles';
+import type {DonnéesRangéeTableau, DonnéesRangéeTableauAvecId} from '@constl/interface/tableaux';
 import {watchEffect} from 'vue';
 import CelluleTableau from './cellules/CelluleTableau.vue';
 import {triable} from './utils';
@@ -356,23 +356,27 @@ const constl = utiliserConstellation();
 const props = defineProps<{idTableau: string; idBd: string}>();
 
 // Autorisation
-const autorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.idTableau)});
+const autorisation = suivre(constl.bds.suivrePermission, {idObjet: computed(() => props.idBd)});
 
 // Noms
-const noms = suivre(constl.tableaux.suivreNomsTableau, {
+const noms = suivre(constl.bds.tableaux.suivreNoms, {
+  idStructure: props.idBd,
   idTableau: computed(() => props.idTableau),
 });
 
 // Variables
-const variables = suivre(constl.tableaux.suivreVariables, {
+const variables = suivre(constl.bds.tableaux.suivreVariables, {
+  idStructure: props.idBd,
   idTableau: computed(() => props.idTableau),
 });
 
 // Colonnes
-const colonnes = suivre(constl.tableaux.suivreColonnesTableau, {
+const colonnes = suivre(constl.bds.tableaux.suivreColonnes, {
+  idStructure: props.idBd,
   idTableau: computed(() => props.idTableau),
 });
-const colonnesAvecCatégories = suivre(constl.tableaux.suivreColonnesEtCatégoriesTableau, {
+const colonnesAvecCatégories = suivre(constl.bds.tableaux.suivreCatégoriesColonnes, {
+  idStructure: props.idBd,
   idTableau: computed(() => props.idTableau),
 });
 
@@ -411,21 +415,18 @@ const ajouterColonne = async ({
   idVariable: string;
   idColonne?: string | undefined;
   index: boolean;
-  règles: valid.règleVariable[];
+  règles: RègleVariable[];
 }) => {
-  idColonne = await constl.tableaux.ajouterColonneTableau({
+  idColonne = await constl.bds.tableaux.ajouterColonne({
+    idStructure: props.idBd,
     idTableau: props.idTableau,
     idVariable,
     idColonne,
+    index,
   });
-  if (index)
-    await constl.tableaux.changerColIndex({
-      idTableau: props.idTableau,
-      idColonne,
-      val: true,
-    });
   for (const règle of règles) {
-    await constl.tableaux.ajouterRègleTableau({
+    await constl.bds.tableaux.ajouterRègle({
+      idStructure: props.idBd,
       idTableau: props.idTableau,
       idColonne,
       règle,
@@ -443,34 +444,43 @@ const modifierColonne = async ({
   index: boolean;
   // variable: string;
   règles: {
-    nouvelles: valid.règleVariable[];
+    nouvelles: RègleVariable[];
     àEffacer: string[];
   };
 }) => {
-  await constl.tableaux.changerColIndex({idTableau: props.idTableau, idColonne, val: index});
+  await constl.bds.tableaux.modifierIndexColonne({
+    idStructure: props.idBd,
+    idTableau: props.idTableau,
+    idColonne,
+    index,
+  });
   for (const r of règles.nouvelles)
-    await constl.tableaux.ajouterRègleTableau({
+    await constl.bds.tableaux.ajouterRègle({
+      idStructure: props.idBd,
       idTableau: props.idTableau,
       idColonne,
       règle: r,
     });
-  // await constl.tableaux.changerVariableColonne({idTableau: props.idTableau, idColonne, variable})
+  // await constl.bds.tableaux.changerVariableColonne({idTableau: props.idTableau, idColonne, variable})
   for (const r of règles.àEffacer)
-    await constl.tableaux.effacerRègleTableau({
+    await constl.bds.tableaux.effacerRègle({
+      idStructure: props.idBd,
       idTableau: props.idTableau,
       idRègle: r,
     });
 };
 
 const effacerColonne = async ({idColonne}: {idColonne: string}) => {
-  await constl.tableaux.effacerColonneTableau({
+  await constl.bds.tableaux.effacerColonne({
+    idStructure: props.idBd,
     idTableau: props.idTableau,
     idColonne,
   });
 };
 
 // Données
-const données = suivre(constl.tableaux.suivreDonnées<tableaux.élémentBdListeDonnées>, {
+const données = suivre(constl.bds.tableaux.suivreDonnées, {
+  idStructure: computed(() => props.idBd),
   idTableau: computed(() => props.idTableau),
 });
 const filesTableau = computed(() => {
@@ -499,7 +509,7 @@ const filesTableau = computed(() => {
     }
   });
 
-  const nouvelleFile: tableaux.élémentDonnées<tableaux.élémentBdListeDonnées> = {
+  const nouvelleFile: DonnéesRangéeTableauAvecId = {
     id: '-1',
     données: {},
   };
@@ -512,21 +522,24 @@ const ordonnerPar = ref<{key: string; order: 'asc' | 'desc'}[]>();
 const sélectionnées = ref<string[]>([]);
 
 // Règles
-const règles = suivre(constl.tableaux.suivreRègles, {idTableau: computed(() => props.idTableau)});
+const règles = suivre(constl.bds.tableaux.suivreRègles, {
+  idStructure: props.idBd,
+  idTableau: computed(() => props.idTableau),
+});
 
 // Modification valeurs
 const édition = ref(false);
 
 const modifsEnCours = ref(false);
 const modifications = ref<{
-  [idÉlément: string]: {[idCol: string]: types.élémentsBd | File | undefined};
+  [idÉlément: string]: {[idCol: string]: DonnéesRangéeTableau[string] | File | undefined};
 }>();
 const modificationsDéfinitives = computed<
-  {idÉlément: string; vals: {[idCol: string]: types.élémentsBd | File | undefined}}[]
+  {idÉlément: string; vals: {[idCol: string]: DonnéesRangéeTableau[string] | File | undefined}}[]
 >(() => {
   const définitives: {
     idÉlément: string;
-    vals: {[idCol: string]: types.élémentsBd | File | undefined};
+    vals: {[idCol: string]: DonnéesRangéeTableau[string] | File | undefined};
   }[] = [];
   for (const [idÉlément, modifsÉlément] of Object.entries(modifications.value || {})) {
     const élémentExistant = données.value?.find(d => d.id === idÉlément);
@@ -549,10 +562,10 @@ const différence = ({
   original,
 }: {
   modifs: {
-    [idCol: string]: types.élémentsBd | File | undefined;
+    [idCol: string]: DonnéesRangéeTableau[string] | File | undefined;
   };
   original: {
-    [idCol: string]: types.élémentsBd | File | undefined;
+    [idCol: string]: DonnéesRangéeTableau[string] | File | undefined;
   };
 }): boolean => {
   return Object.keys(modifs).some(idCol => {
@@ -560,7 +573,7 @@ const différence = ({
   });
 };
 
-const nouvelleLigne = ref<{[idCol: string]: types.élémentsBd | File}>({});
+const nouvelleLigne = ref<{[idCol: string]: DonnéesRangéeTableau[string] | File}>({});
 watchEffect(() => {
   if (!édition.value) nouvelleLigne.value = {};
 });
@@ -573,7 +586,7 @@ const celluleModifiée = ({
   idCol,
   idÉlément,
 }: {
-  val: types.élémentsBd | File | undefined;
+  val: DonnéesRangéeTableau[string] | File | undefined;
   idCol: string;
   idÉlément: string;
 }) => {
@@ -597,7 +610,7 @@ const sfipifierFichiers = async <T,>({
     await Promise.all(
       Object.entries(vals).map(async ([idCol, val]) => {
         if (val instanceof File) {
-          const id = await constl.ajouterÀSFIP({
+          const id = await constl.services.hélia.ajouterFichierÀSFIP({
             contenu: new Uint8Array(await val.arrayBuffer()),
             nomFichier: val.name,
           });
@@ -614,7 +627,8 @@ const sauvegarderModifications = async () => {
   modifsEnCours.value = true;
 
   for (const {idÉlément, vals} of modificationsDéfinitives.value) {
-    await constl.tableaux.modifierÉlément({
+    await constl.bds.tableaux.modifierÉlément({
+      idStructure: props.idBd,
       idTableau: props.idTableau,
       idÉlément,
       vals: await sfipifierFichiers({vals}),
@@ -626,9 +640,10 @@ const sauvegarderModifications = async () => {
 };
 
 const ajouterLigne = async () => {
-  await constl.tableaux.ajouterÉlément({
+  await constl.bds.tableaux.ajouterÉléments({
+    idStructure: props.idBd,
     idTableau: props.idTableau,
-    vals: await sfipifierFichiers({vals: nouvelleLigne.value}),
+    éléments: await sfipifierFichiers({vals: nouvelleLigne.value}),
   });
   nouvelleLigne.value = {};
 };
@@ -648,7 +663,11 @@ watch([dialogueEffacer, dialogueEffacerSélectionnées], () => {
 
 const effacerÉlément = async ({idÉlément}: {idÉlément: string}) => {
   enEffaçage.value = true;
-  await constl.tableaux.effacerÉlément({idTableau: props.idTableau, idÉlément});
+  await constl.bds.tableaux.effacerÉlément({
+    idStructure: props.idBd,
+    idTableau: props.idTableau,
+    idÉlément,
+  });
   enEffaçage.value = false;
 };
 
@@ -661,6 +680,6 @@ const effacerSélectionnées = async () => {
 
 // Effacer tableau
 const effacerTableau = async () => {
-  await constl.bds.effacerTableauBd({idBd: props.idBd, idTableau: props.idTableau});
+  await constl.bds.effacerTableau({idBd: props.idBd, idTableau: props.idTableau});
 };
 </script>
