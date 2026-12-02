@@ -98,9 +98,8 @@
           </template>
         </carte-automatisations-objet>
         <carte-exportation-objet
-          :id-objet="idTableau"
+          :objet="{type: 'tableau', idTableau, idObjet: idBd}"
           :noms-objet="noms"
-          type-objet="tableau"
         >
           <template #activateur="{props: propsActivateurCarte}">
             <v-tooltip

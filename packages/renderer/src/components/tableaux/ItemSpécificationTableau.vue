@@ -62,8 +62,8 @@
 </template>
 
 <script setup lang="ts">
-import type {tableaux} from '@constl/ipa';
-
+import type {RègleVariable} from '@constl/interface/règles';
+import type {InfoColonne} from '@constl/interface/tableaux';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import ItemSpecificationColonne from './ItemSpécificationColonne.vue';
@@ -77,7 +77,7 @@ const props = defineProps<{
   clef: string;
   noms: {[langue: string]: string};
   idTableau?: string;
-  colonnes: {info: tableaux.InfoCol; règles: RègleVariable[]}[];
+  colonnes: {info: InfoColonne; règles: RègleVariable[]}[];
   modificationPermise: boolean;
 }>();
 const émettre = defineEmits<{

@@ -299,7 +299,6 @@ import {useDisplay, useRtl} from 'vuetify';
 
 import {எண்களைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 
-import type {types} from '@constl/ipa';
 import NouvelleNumeration from '../ennikkai/NouvelleNumération.vue';
 import NouvelleEcriture from './NouvelleÉcriture.vue';
 import ItemNumeration from '/@/components/langues/ItemNumération.vue';
@@ -307,6 +306,7 @@ import JetonNumeration from '/@/components/langues/JetonNumération.vue';
 import SelecteurEcriture from '/@/components/langues/SélecteurÉcriture.vue';
 import {détecterLangue, utiliserNuchabäl} from '/@/components/utils';
 
+import type {Suivi} from '@constl/interface';
 import {ouvrirLien} from '/@/utils';
 
 const nuchabäl = utiliserNuchabäl();

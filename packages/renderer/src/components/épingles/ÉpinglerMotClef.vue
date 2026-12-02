@@ -56,9 +56,9 @@ import SelectionDispositifs from './SélectionDispositifs.vue';
 import {optionsDispositifs} from './utils';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {ContenuÉpingleMotClef} from '@constl/interface/mots-clefs';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
-import { ContenuÉpingleMotClef } from '@constl/interface/mots-clefs';
 
 const props = defineProps<{idMotClef: string}>();
 

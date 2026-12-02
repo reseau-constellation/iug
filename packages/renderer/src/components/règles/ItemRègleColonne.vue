@@ -9,8 +9,6 @@
   </item-regle>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
-
 import {computed} from 'vue';
 
 import ItemRegle from './ItemRègle.vue';

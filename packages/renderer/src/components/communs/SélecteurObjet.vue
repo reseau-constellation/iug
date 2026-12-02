@@ -82,8 +82,8 @@
     </v-scroll-x-transition>
   </v-list>
 </template>
-<script setup lang="ts" generic="T extends RésultatRecherche<types.infoRésultat>">
-import type {types} from '@constl/ipa';
+<script setup lang="ts" generic="T extends RésultatRecherche<InfoRésultat>">
+import type {InfoRésultat, RésultatRecherche} from '@constl/interface/recherche';
 import {computed, ref, watchEffect} from 'vue';
 
 const props = defineProps<{

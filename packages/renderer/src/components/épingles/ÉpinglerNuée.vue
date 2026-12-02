@@ -105,9 +105,9 @@ import SelectionDispositifs from './SélectionDispositifs.vue';
 import {optionsDispositifs} from './utils';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {ContenuÉpingleNuée} from '@constl/interface/nuées';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
-import { ContenuÉpingleNuée } from '@constl/interface/nuées';
 
 const props = defineProps<{idNuee: string}>();
 

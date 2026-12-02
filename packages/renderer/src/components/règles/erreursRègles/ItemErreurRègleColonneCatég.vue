@@ -34,11 +34,15 @@
 <script setup lang="ts">
 import {suivre} from '@constl/vue';
 
+import type {
+  DétailsRègleValeurCatégoriqueDynamique,
+  ErreurRègleCatégoriqueColonneInexistante,
+  RègleValeurCatégorique,
+} from '@constl/interface/règles';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import {utiliserMonAutorisationRègleSourceErreur} from './utils';
 import {utiliserConstellation} from '/@/components/utils';
-import { DétailsRègleValeurCatégoriqueDynamique, ErreurRègleCatégoriqueColonneInexistante, RègleValeurCatégorique } from '@constl/interface/règles';
 
 const props = defineProps<{
   idTableau: string;
@@ -74,16 +78,15 @@ const changerColonne = async ({
   idColNouvelle: string;
 }) => {
   const {source} = props.erreur.règle;
-  const nouvelleRègle: RègleValeurCatégorique<DétailsRègleValeurCatégoriqueDynamique> =
-    {
-      type: 'valeurCatégorique',
-      détails: {
-        type: 'dynamique',
-        structure,
-        tableau: idTableauNouveau,
-        colonne: idColNouvelle,
-      },
-    };
+  const nouvelleRègle: RègleValeurCatégorique<DétailsRègleValeurCatégoriqueDynamique> = {
+    type: 'valeurCatégorique',
+    détails: {
+      type: 'dynamique',
+      structure,
+      tableau: idTableauNouveau,
+      colonne: idColNouvelle,
+    },
+  };
   await effacerRègle();
   if (source.type === 'tableau') {
     await constl.tableaux.ajouterRègleTableau({

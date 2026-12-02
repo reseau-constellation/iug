@@ -63,7 +63,7 @@ const icôneDispositif = computed(() => {
 const {ilYAMs: vuIlYA, texte: texteVuIlYA} = utiliserIlYA({vuÀ: computed(() => props.vuA), t});
 const ceDispositif = ref<string>();
 onMounted(async () => {
-  ceDispositif.value = await constl.obtIdDispositif();
+  ceDispositif.value = await constl.compte.obtIdDispositif();
 });
 
 const sousTitre = computed(() => {

@@ -21,7 +21,7 @@
         </v-list-item-title>
         <jeton-part-epingle
           icone="mdi-save-outline"
-          :dispositifs="props.epingle.épingle.base"
+          :dispositifs="props.epingle.épingle.épingle.base"
           :statut="statutÉpingle?.base"
           indice="épingler.indicesJetons.projet"
         >
@@ -29,7 +29,7 @@
         </jeton-part-epingle>
         <jeton-part-epingle
           icone="mdi-table-multiple"
-          :dispositifs="props.epingle.épingle.bds.base"
+          :dispositifs="props.epingle.épingle.épingle.bds?.base"
           :statut="statutÉpingle?.bds?.base"
           indice="épingler.indicesJetons.bds"
         >
@@ -37,7 +37,7 @@
         </jeton-part-epingle>
         <jeton-part-epingle
           icone="mdi-database"
-          :dispositifs="props.epingle.épingle.bds.données.tableaux"
+          :dispositifs="props.epingle.épingle.épingle.bds?.données?.tableaux"
           :statut="statutÉpingle?.bds?.données?.tableaux"
           indice="épingler.indicesJetons.données"
         >
@@ -45,7 +45,7 @@
         </jeton-part-epingle>
         <jeton-part-epingle
           icone="mdi-image-multiple-outline"
-          :dispositifs="props.epingle.épingle.bds.données.fichiers"
+          :dispositifs="props.epingle.épingle.épingle.bds?.données?.fichiers"
           :statut="statutÉpingle?.bds?.données?.fichiers"
           indice="épingler.indicesJetons.documents"
         >
@@ -57,9 +57,10 @@
 </template>
 
 <script setup lang="ts">
-import type {favoris} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
+import type {BooléenniserPropriétés, ÉpingleFavorisAvecId} from '@constl/interface/favoris';
+import type {ContenuÉpingleProjet} from '@constl/interface/projets';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref, watchEffect} from 'vue';
 import LienObjet from '../communs/LienObjet.vue';
@@ -68,7 +69,7 @@ import {icôneObjet, utiliserConstellation} from '../utils';
 import JetonPartEpingle from './JetonPartÉpingle.vue';
 import EpinglerProjet from './ÉpinglerProjet.vue';
 
-const props = defineProps<{epingle: favoris.ÉpingleFavorisAvecId<favoris.ÉpingleProjet>}>();
+const props = defineProps<{epingle: ÉpingleFavorisAvecId<ContenuÉpingleProjet>}>();
 
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
@@ -86,10 +87,10 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 const icôneTypeItem = icôneObjet('projet');
 
 // Statut sur ce dispositif
-const statutÉpingle = ref<favoris.BooléenniserPropriétés<favoris.ÉpingleProjet>>();
+const statutÉpingle = ref<BooléenniserPropriétés<ContenuÉpingleProjet>>();
 watchEffect(async () => {
   statutÉpingle.value = await constl.favoris.résoudreÉpinglesSurDispositif({
-    épingle: props.epingle.épingle,
+    épingle: props.epingle.épingle.épingle,
   });
 });
 </script>

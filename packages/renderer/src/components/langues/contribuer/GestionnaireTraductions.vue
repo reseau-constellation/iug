@@ -92,8 +92,8 @@ import {கிளிமூக்கு} from '/@/components/utils';
 
 import GroupeSuggestionsTraduction from './GroupeSuggestionsTraduction.vue';
 
+import type {Suivi} from '@constl/interface';
 import {saveAs} from 'file-saver';
-import { Suivi } from '@constl/interface';
 
 const {mdAndUp} = useDisplay();
 
@@ -183,8 +183,7 @@ const nouvellementAutorisées = computed(()=>{
 
 // Exportation
 const toutesTraductions = suivre(
-  async ({f}: {f: Suivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
-    await கிளி.மொழிபெயர்ப்புகளை_கேள்ளு({செ: f}),
+  async ({f}: {f: Suivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) => await கிளி.மொழிபெயர்ப்புகளை_கேள்ளு({செ: f}),
 );
 const exporter = async () => {
   const traductionsJSON = JSON.stringify(

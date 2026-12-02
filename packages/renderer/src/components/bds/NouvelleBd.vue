@@ -186,6 +186,7 @@ import {computed, ref, watchEffect} from 'vue';
 import {useRouter} from 'vue-router';
 import {useDisplay, useRtl} from 'vuetify';
 
+import type {SchémaBd} from '@constl/interface/bds';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserConstellation} from '../utils';
 import SelecteurBd from './SélecteurBd.vue';
@@ -196,7 +197,6 @@ import ListeNoms from '/@/components/communs/listeNoms/ListeNoms.vue';
 import ChoixLicence from '/@/components/licences/ChoixLicence.vue';
 import SelecteurMotClef from '/@/components/motsClefs/SélecteurMotClef.vue';
 import SelecteurNuee from '/@/components/nuées/SélecteurNuée.vue';
-import { SchémaBd } from '@constl/interface/bds';
 
 const props = defineProps<{init?: {type: 'nuée' | 'bd'; id: string}}>();
 const émettre = defineEmits<{(é: 'nouvelle', id: string): void}>();
@@ -447,7 +447,7 @@ watchEffect(() => {
 });
 
 // Statut
-const statut = ref<types.schémaStatut>({statut: 'active'});
+const statut = ref<StatutDonnées>({statut: 'active'});
 
 // Création
 const prêtÀCréer = computed(() => {

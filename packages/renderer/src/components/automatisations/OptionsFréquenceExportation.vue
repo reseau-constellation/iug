@@ -100,13 +100,18 @@
   </v-expand-transition>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
+import type {
+  Fréquence,
+  FréquenceDynamique,
+  FréquenceFixe,
+  FréquenceManuelle,
+} from '@constl/interface/automatisations';
 import {எண்ணிக்கையை_கண்டுப்பிடி, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref, watchEffect} from 'vue';
 import {useDisplay} from 'vuetify';
 import {isBrowser} from 'wherearewe';
 
-const fréquence = defineModel<automatisation.fréquence>();
+const fréquence = defineModel<Fréquence>();
 
 const {mdAndUp} = useDisplay();
 
@@ -141,8 +146,8 @@ const choixFréquenceFixeNumérique = computed(() =>
   எண்ணிக்கை.எண்ணுக்கு({உரை: choixFréquenceFixe.value}),
 );
 
-const choixUnitéFréquenceFixe = ref<automatisation.fréquenceFixe['détails']['unités']>('jours');
-const optionsUnitésFréquenceFixe: automatisation.fréquenceFixe['détails']['unités'][] = [
+const choixUnitéFréquenceFixe = ref<FréquenceFixe['détails']['unités']>('jours');
+const optionsUnitésFréquenceFixe: FréquenceFixe['détails']['unités'][] = [
   'années',
   'mois',
   'semaines',
@@ -173,21 +178,21 @@ const règleEntierPositif = () => {
 watchEffect(() => {
   switch (typeFréquence.value) {
     case 'manuelle': {
-      const nouvelleFréquence: automatisation.fréquenceManuelle = {
+      const nouvelleFréquence: FréquenceManuelle = {
         type: 'manuelle',
       };
       fréquence.value = nouvelleFréquence;
       break;
     }
     case 'dynamique': {
-      const nouvelleFréquence: automatisation.fréquenceDynamique = {
+      const nouvelleFréquence: FréquenceDynamique = {
         type: 'dynamique',
       };
       fréquence.value = nouvelleFréquence;
       break;
     }
     case 'fixe': {
-      const nouvelleFréquence: automatisation.fréquenceFixe = {
+      const nouvelleFréquence: FréquenceFixe = {
         type: 'fixe',
         détails: {
           unités: choixUnitéFréquenceFixe.value,

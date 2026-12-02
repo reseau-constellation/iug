@@ -26,13 +26,13 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 import {computed} from 'vue';
 
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserNuchabäl} from '/@/components/utils';
 
+import type {Suivi} from '@constl/interface';
 import JetonNumeration from '/@/components/langues/JetonNumération.vue';
 
 const props = defineProps<{code: string}>();

@@ -66,7 +66,7 @@ const ajusterNoms = async (nouveauxNoms: {[langue: string]: string}) => {
 
 // Descriptions mot-clef
 const descriptions = suivre(
-  constl.motsClefs.suivreDescriptionsMotClef,
+  constl.motsClefs.suivreDescriptions,
   {idMotClef: computed(() => props.id)},
   {},
 );
@@ -89,12 +89,12 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
 };
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteurs, {
+const auteurs = suivre(constl.motsClefs.suivreAuteurs, {
   idMotClef: computed(() => props.id),
 });
 
 // Effacer
 const effacerMotClef = async () => {
-  await constl.motsClefs.effacer({idMotClef: props.id});
+  await constl.motsClefs.effacerMotClef({idMotClef: props.id});
 };
 </script>

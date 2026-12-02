@@ -42,8 +42,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed} from 'vue';
 
@@ -52,12 +50,17 @@ import {utiliserConstellation} from '/@/components/utils';
 
 import NouvelleColonne from '/@/components/tableaux/NouvelleColonne.vue';
 
+import type {
+  DétailsRègleBornesDynamiqueVariable,
+  ErreurRègleBornesVariableNonPrésente,
+  RègleBornes,
+} from '@constl/interface/règles';
 import {utiliserMonAutorisationRègleSourceErreur} from './utils';
 import {créerColonneTableau} from '/@/components/tableaux/utils';
 
 const props = defineProps<{
   idTableau: string;
-  erreur: valid.erreurRègleBornesVariableNonPrésente;
+  erreur: ErreurRègleBornesVariableNonPrésente;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
@@ -73,11 +76,7 @@ const nomTableau = அகராதியிலிருந்து_மொழி
 
 // Nom variable référence
 const idVariable = computed(() => props.erreur.règle.règle.règle.détails.val);
-const nomsVariable = suivre(
-  constl.variables.suivreNomsVariable,
-  {idVariable: idVariable.value},
-  {},
-);
+const nomsVariable = suivre(constl.variables.suivreNoms, {idVariable: idVariable.value}, {});
 const nomVariable = அகராதியிலிருந்து_மொழிபெயர்ப்பு(nomsVariable);
 
 // Autorisation
@@ -90,7 +89,7 @@ const monAutorisation = utiliserMonAutorisationRègleSourceErreur({
 const changerVariable = async (idVar: string) => {
   const {source} = props.erreur.règle;
   const {op} = props.erreur.règle.règle.règle.détails;
-  const nouvelleRègle: RègleBornes<valid.détailsRègleBornesDynamiqueVariable> = {
+  const nouvelleRègle: RègleBornes<DétailsRègleBornesDynamiqueVariable> = {
     type: 'bornes',
     détails: {
       type: 'dynamiqueVariable',

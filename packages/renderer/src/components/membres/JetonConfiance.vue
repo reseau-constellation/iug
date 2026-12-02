@@ -80,7 +80,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const monCompte = suivre(constl.compte.suivreIdCompte);
 
 // Confiance
-const {résultats: confiance} = rechercher(constl.réseau.suivreConfianceMonRéseauPourMembre, {
+const {résultats: confiance} = rechercher(constl.réseau.suivreConfianceCompte, {
   idCompte: computed(() => props.id),
   profondeur: 5,
 });

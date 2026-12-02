@@ -40,11 +40,10 @@
 </template>
 <script setup lang="ts">
 import {suivre} from '@constl/vue';
-import {computed, ref, toRaw} from 'vue';
-import {useDisplay} from 'vuetify';
-import deepEqual from "fast-deep-equal";
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
-import {watchEffect} from 'vue';
+import deepEqual from 'fast-deep-equal';
+import {computed, ref, toRaw, watchEffect} from 'vue';
+import {useDisplay} from 'vuetify';
 import {utiliserConstellation} from '../utils';
 import SelecteurBd from './SélecteurBd.vue';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
@@ -68,19 +67,18 @@ watchEffect(() => {
   statutChoisi.value = statut.value;
 });
 const modifié = computed(() => {
-  return !deepEqual(
-    statut.value, statutChoisi.value
-  );
+  return !deepEqual(statut.value, statutChoisi.value);
 });
 const enModification = ref(false);
 const sauvegarder = async () => {
   enModification.value = true;
-  const choix = toRaw(statutChoisi.value)
-  if (choix && choix.statut){
+  const choix = toRaw(statutChoisi.value);
+  if (choix && choix.statut) {
     await constl.bds.sauvegarderStatut({
       idBd: props.idBd,
       statut: choix,
-    })};
+    });
+  }
   enModification.value = false;
   dialogue.value = false;
 };

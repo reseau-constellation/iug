@@ -18,7 +18,7 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import {rechercher} from '@constl/vue';
+import {suivre} from '@constl/vue';
 
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
@@ -30,10 +30,9 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 
 const constl = utiliserConstellation();
 
-const {résultats: réplications} = rechercher(constl.réseau.suivreRéplications, {
+const réplications = suivre(constl.favoris.suivreRéplications, {
   idObjet: computed(() => props.id),
-  profondeur: 10,
 });
 
-const nRéplications = computed(() => réplications.value?.dispositifs.length || 0);
+const nRéplications = computed(() => réplications.value?.length || 0);
 </script>

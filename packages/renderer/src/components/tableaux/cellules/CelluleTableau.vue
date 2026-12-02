@@ -68,11 +68,12 @@
   <span v-else>{{ val }}</span>
 </template>
 <script setup lang="ts">
-import type {types, variables} from '@constl/ipa';
 import {computed} from 'vue';
 
 import {devinerCatégorie} from '@constl/utils-ipa';
 
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
+import type {CatégorieBaseVariables} from '@constl/interface/variables';
 import CelluleAudio from './CelluleAudio.vue';
 import CelluleBooleenne from './CelluleBooléenne.vue';
 import CelluleChaine from './CelluleChaîne.vue';
@@ -86,21 +87,21 @@ import CelluleNumerique from './CelluleNumérique.vue';
 import CelluleVideo from './CelluleVidéo.vue';
 
 const props = defineProps<{
-  categorie?: variables.catégorieBaseVariables;
-  val: types.élémentsBd;
+  categorie?: CatégorieBaseVariables;
+  val: DonnéesRangéeTableau[string];
   editable: boolean;
 }>();
 const émettre = defineEmits<{
-  (é: 'modifiee', args: {val?: types.élémentsBd | File}): void;
+  (é: 'modifiee', args: {val?: DonnéesRangéeTableau[string] | File}): void;
 }>();
 
-const catégorieFinale = computed<variables.catégorieBaseVariables | undefined>(() => {
+const catégorieFinale = computed<CatégorieBaseVariabless | undefined>(() => {
   if (props.categorie) return props.categorie;
   else return devinerCatégorie(props.val);
 });
 
 // Modifications
-const modifiée = ({val}: {val?: types.élémentsBd | File}) => {
+const modifiée = ({val}: {val?: DonnéesRangéeTableau[string] | File}) => {
   émettre('modifiee', {val});
 };
 </script>

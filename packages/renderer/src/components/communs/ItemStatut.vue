@@ -11,12 +11,12 @@
     <template #title>
       {{ t(`données.statut.${statut.statut}`) }}
       <v-btn
-        v-if="statut.idNouvelle"
+        v-if="idNouvelle"
         icon="mdi-open-in-new"
         @click="
           () =>
             $router.push(
-              encodeURI(`/données/${typeObjet}/${encodeURIComponent(statut.idNouvelle as string)}`),
+              encodeURI(`/données/${typeObjet}/${encodeURIComponent(idNouvelle as string)}`),
             )
         "
       >
@@ -26,8 +26,7 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
+import type {StatutDonnées} from '@constl/interface/objets';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import {icôneStatut} from '../utils';
@@ -36,8 +35,13 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 
 const props = defineProps<{
   typeObjet: 'bd' | 'nuée' | 'projet';
-  statut: types.schémaStatut;
+  statut: StatutDonnées;
 }>();
+
+const idNouvelle = computed(() => {
+  if (props.statut.statut === 'obsolète') return props.statut.idNouvelle;
+  return undefined;
+});
 
 const couleur = computed(() => {
   switch (props.statut.statut) {

@@ -19,14 +19,14 @@
   </v-select>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
+import type {FormatTélécharger} from '@constl/interface/automatisations';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {ref} from 'vue';
 
-defineModel<automatisation.formatTélécharger>();
+defineModel<FormatTélécharger>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
-const formatDoc = ref<automatisation.formatTélécharger>('ods');
+const formatDoc = ref<FormatTélécharger>('ods');
 const optionsFormatsDoc = ['ods', 'csv', 'txt', 'xlsx', 'xls'];
 </script>

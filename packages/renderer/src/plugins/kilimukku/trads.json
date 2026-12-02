@@ -488,6 +488,7 @@
       "jetonStatut": {
         "écoute": "Écoute de changements",
         "sync": "En syncronisation depuis {depuis}",
+        "inconnu": "Statut inconnu",
         "programmée": "Programmée dans {dans}",
         "erreurRéssayer": "Erreur, ressaie dans {dans}",
         "erreur": "Erreur"

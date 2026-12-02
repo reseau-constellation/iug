@@ -1,5 +1,5 @@
-import type {variables as typesVariables} from '@constl/ipa';
-
+import type {RègleVariable} from '@constl/interface/règles';
+import type {CatégorieBaseVariables} from '@constl/interface/variables';
 import {utiliserConstellation} from '../utils';
 
 export const créerColonneTableau = async ({
@@ -39,7 +39,7 @@ export const créerColonneTableau = async ({
   }
 };
 
-const triables: typesVariables.catégorieBaseVariables[] = [
+const triables: CatégorieBaseVariables[] = [
   'booléen',
   'chaîne',
   'chaîneNonTraductible',
@@ -47,6 +47,6 @@ const triables: typesVariables.catégorieBaseVariables[] = [
   'intervaleTemps',
   'numérique',
 ];
-export const triable = (catégorieBase: typesVariables.catégorieBaseVariables): boolean => {
+export const triable = (catégorieBase: CatégorieBaseVariables): boolean => {
   return triables.includes(catégorieBase);
 };

@@ -13,7 +13,6 @@
   </template>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 import {type ComputedRef, computed} from 'vue';
 
@@ -21,10 +20,11 @@ import {adresseOrbiteValide} from '@constl/utils-ipa';
 import {மொழிகளைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
 import TexteTronqué from '/@/components/communs/TexteTronqué.vue';
 // import DialogueNoms from '/@/components/communs/listeNoms/DialogueNoms.vue';
 
-const props = defineProps<{val?: types.élémentsBd; editable: boolean}>();
+const props = defineProps<{val?: DonnéesRangéeTableau[string]; editable: boolean}>();
 
 const constl = utiliserConstellation();
 

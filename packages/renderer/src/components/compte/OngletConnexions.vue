@@ -109,5 +109,4 @@ const connexionsLibp2p = suivre(constl.réseau.suivreConnexionsLibp2p);
 
 // Connexions Constellation
 const connexionsComptes = suivre(constl.réseau.suivreConnexionsComptes);
-
 </script>

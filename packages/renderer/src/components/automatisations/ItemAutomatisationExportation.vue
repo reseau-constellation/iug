@@ -34,10 +34,9 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
 import {computed} from 'vue';
 
+import type {SpécificationExporter} from '@constl/interface/automatisations';
 import {suivre} from '@constl/vue';
 import JetonFichierExportation from './JetonFichierExportation.vue';
 import JetonStatutAutomatisation from './JetonStatutAutomatisation.vue';
@@ -48,7 +47,7 @@ import NomTableau from '/@/components/tableaux/NomTableau.vue';
 import {icôneObjet, utiliserConstellation} from '/@/components/utils';
 
 const props = defineProps<{
-  specification: automatisation.SpécificationExporter;
+  specification: SpécificationExporter;
 }>();
 
 const constl = utiliserConstellation();

@@ -183,6 +183,7 @@ import {useDisplay} from 'vuetify';
 
 import ItemListeIconeEpingler from '/@/components/épingles/ItemListeIcôneÉpingler.vue';
 
+import type {InfoAuteur} from '@constl/interface/objets';
 import AuteursObjet from './AuteursObjet.vue';
 import CarteEffacer from './CarteEffacer.vue';
 import DivisionCarte from './DivisionCarte.vue';
@@ -191,7 +192,6 @@ import LienObjet from './LienObjet.vue';
 import DialogueNoms from './listeNoms/DialogueNoms.vue';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
-import { InfoAuteur } from '@constl/interface/objets';
 
 const props = defineProps<{
   id: string;
@@ -222,7 +222,9 @@ const {அகராதியிலிருந்து_மொழிபெயர
 const dialogue = ref(false);
 
 // Autorisation
-const monAutorisation = suivre(constl.compte.suivrePermission, {idObjet: computed(() => àIdOrbite(props.id))});
+const monAutorisation = suivre(constl.compte.suivrePermission, {
+  idObjet: computed(() => àIdOrbite(props.id)),
+});
 
 // Nom
 const nom = அகராதியிலிருந்து_மொழிபெயர்ப்பு(computed(() => props.noms));

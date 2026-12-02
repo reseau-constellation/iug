@@ -134,7 +134,7 @@ const réplications = suivre(constl.favoris.suivreRéplications, {
 });
 
 const dispositifs = computed(() => {
-  return réplications.value?.map(rép=>rép.idDispositif);
+  return réplications.value?.map(rép => rép.idDispositif);
 });
 const nDispositifs = computed(() => dispositifs.value?.length || 0);
 const nDispositifsFormatté = எண்ணை_வடிவூட்டு(nDispositifs);

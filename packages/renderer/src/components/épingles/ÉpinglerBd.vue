@@ -98,9 +98,9 @@ import SelectionDispositifs from './SélectionDispositifs.vue';
 import {optionsDispositifs} from './utils';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {ContenuÉpingleBd} from '@constl/interface/bds';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
-import { ContenuÉpingleBd } from '@constl/interface/bds';
 
 const props = defineProps<{idBd: string}>();
 
@@ -164,7 +164,6 @@ const épingler = async () => {
 
   if (dispositifsBase.value !== 'AUCUN') {
     const épingle: ContenuÉpingleBd = {
-      type: 'bd',
       base: dispositifsBase.value,
       données: {
         tableaux: dispositifsTableaux.value,

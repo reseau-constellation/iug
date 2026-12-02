@@ -20,7 +20,7 @@
   </v-tooltip>
 </template>
 <script setup lang="ts">
-import type {favoris} from '@constl/ipa';
+import type {DispositifsÉpingle} from '@constl/interface/favoris';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 
@@ -28,7 +28,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 
 const props = defineProps<{
   icone: string;
-  dispositifs: favoris.typeDispositifs;
+  dispositifs?: DispositifsÉpingle;
   statut?: boolean;
   indice: string;
 }>();
@@ -37,7 +37,7 @@ const props = defineProps<{
 const icôneStatut = computed(() => {
   return props.statut
     ? 'mdi-pin'
-    : props.dispositifs === 'AUCUN'
+    : props.dispositifs === undefined || props.dispositifs === 'AUCUN'
       ? 'mdi-pin-off-outline'
       : 'mdi-pin-outline';
 });

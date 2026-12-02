@@ -198,8 +198,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {tableaux, valid, variables} from '@constl/ipa';
-
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
@@ -211,16 +209,31 @@ import JetonColonneTableau from '/@/components/tableaux/JetonColonneTableau.vue'
 import SelecteurColonne from '/@/components/tableaux/SélecteurColonne.vue';
 import SelecteurVariable from '/@/components/variables/SélecteurVariable.vue';
 
+import type {
+  DétailsRègleBornes,
+  DétailsRègleBornesDynamiqueColonne,
+  DétailsRègleBornesDynamiqueVariable,
+  DétailsRègleBornesFixe,
+  DétailsRègleValeurCatégorique,
+  DétailsRègleValeurCatégoriqueDynamique,
+  DétailsRègleValeurCatégoriqueFixe,
+  Op,
+  RègleBornes,
+  RègleExiste,
+  RègleValeurCatégorique,
+  RègleVariable,
+} from '@constl/interface/règles';
+import type {InfoColonne} from '@constl/interface/tableaux';
+import type {CatégorieBaseVariables} from '@constl/interface/variables';
 import {suivre} from '@constl/vue';
 import {utiliserConstellation} from '../utils';
 import {texteInfoRègle} from './utils';
-import { RègleVariable, RègleExiste, RègleBornes, RègleValeurCatégorique } from '@constl/interface/règles';
 
 const props = defineProps<{
   source:
     | {type: 'variable'; idVariable?: string}
     | {type: 'tableau'; idTableau?: string; idColonne?: string; idVariable?: string};
-  categorieVariable?: variables.catégorieBaseVariables;
+  categorieVariable?: CatégorieBaseVariables;
   existantes?: RègleVariable[];
 }>();
 const émettre = defineEmits<{
@@ -404,10 +417,10 @@ const utiliserBorne = (type: 'dynamiqueColonne' | 'dynamiqueVariable' | 'fixe') 
   suivant();
 };
 
-const opBorne = ref<valid.typeOp>();
+const opBorne = ref<Op>();
 const valBorneFixe = ref<number>();
 const valBorneDynamiqueVariable = ref<string[]>();
-const choixColonneBorneDynamique = ref<tableaux.InfoCol>();
+const choixColonneBorneDynamique = ref<InfoColonne>();
 const valBorneDynamiqueColonne = computed(() => choixColonneBorneDynamique.value?.id);
 const colonnesTableau = suivre(constl.tableaux.suivreColonnesTableau, {
   idTableau: computed(() => (props.source.type === 'tableau' ? props.source.idTableau : undefined)),
@@ -444,11 +457,11 @@ const règleFinale = computed(() => {
     return règle;
   } else if (cheminement.value === 'borne') {
     if (!opBorne.value) return;
-    let détails: valid.détailsRègleBornes;
+    let détails: DétailsRègleBornes;
     switch (typeBornes.value) {
       case 'fixe': {
         if (!valBorneFixe.value) return;
-        const détailsBorne: valid.détailsRègleBornesFixe = {
+        const détailsBorne: DétailsRègleBornesFixe = {
           type: 'fixe',
           op: opBorne.value,
           val: valBorneFixe.value,
@@ -458,7 +471,7 @@ const règleFinale = computed(() => {
       }
       case 'dynamiqueColonne': {
         if (!valBorneDynamiqueColonne.value) return;
-        const détailsBorne: valid.détailsRègleBornesDynamiqueColonne = {
+        const détailsBorne: DétailsRègleBornesDynamiqueColonne = {
           type: 'dynamiqueColonne',
           op: opBorne.value,
           val: valBorneDynamiqueColonne.value,
@@ -468,7 +481,7 @@ const règleFinale = computed(() => {
       }
       case 'dynamiqueVariable': {
         if (!valBorneDynamiqueVariable.value?.length) return;
-        const détailsBorne: valid.détailsRègleBornesDynamiqueVariable = {
+        const détailsBorne: DétailsRègleBornesDynamiqueVariable = {
           type: 'dynamiqueVariable',
           op: opBorne.value,
           val: valBorneDynamiqueVariable.value[0],
@@ -485,11 +498,11 @@ const règleFinale = computed(() => {
     };
     return règle;
   } else {
-    let détails: valid.détailsRègleValeurCatégorique;
+    let détails: DétailsRègleValeurCatégorique;
     switch (typeCatégorie.value) {
       case 'fixe': {
         if (!valCatégorieFixe.value) return;
-        const détailsBorne: valid.détailsRègleValeurCatégoriqueFixe = {
+        const détailsBorne: DétailsRègleValeurCatégoriqueFixe = {
           type: 'fixe',
           options: valCatégorieFixe.value,
         };
@@ -498,7 +511,7 @@ const règleFinale = computed(() => {
       }
       case 'dynamique': {
         if (!valCatégorieDynamique.value) return;
-        const détailsBorne: valid.détailsRègleValeurCatégoriqueDynamique = {
+        const détailsBorne: DétailsRègleValeurCatégoriqueDynamique = {
           type: 'dynamique',
           ...valCatégorieDynamique.value,
         };

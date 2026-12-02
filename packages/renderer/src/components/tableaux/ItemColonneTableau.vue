@@ -12,7 +12,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {tableaux} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 import {மொழிகளைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
@@ -22,7 +21,7 @@ const {அகராதியிலிருந்து_மொழிபெயர
 
 const constl = utiliserConstellation();
 
-const props = defineProps<{info: tableaux.InfoCol}>();
+const props = defineProps<{info: InfoColonne}>();
 
 const nomsVariable = suivre(constl.variables.suivreNoms, {
   idVariable: computed(() => props.info.variable),

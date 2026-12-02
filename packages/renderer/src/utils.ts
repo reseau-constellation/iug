@@ -183,7 +183,7 @@ export const sourceImage = (
       const ext = image.value.idImage.slice(((image.value.idImage.lastIndexOf('.') - 1) >>> 0) + 2);
 
       const type = ext === 'svg' ? 'image/svg+xml' : `image/${ext}`;
-      return URL.createObjectURL(new Blob([image.value.image], {type}));
+      return URL.createObjectURL(new Blob([new Uint8Array(image.value.image)], {type}));
     } else {
       return undefined;
     }

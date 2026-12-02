@@ -61,6 +61,12 @@ import JetonIdObjet from '/@/components/communs/JetonIdObjet.vue';
 import JetonMotClef from '/@/components/motsClefs/JetonMotClef.vue';
 import JetonVariable from '/@/components/variables/JetonVariable.vue';
 
+import type {
+  InfoRésultatRecherche,
+  InfoRésultatTexte,
+  InfoRésultatVide,
+  RésultatRecherche,
+} from '@constl/interface/recherche';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserConstellation} from '/@/components/utils';
 import {utiliserImagesDéco} from '/@/composables/images';

@@ -215,7 +215,6 @@ import {suivre} from '@constl/vue';
 import {computed, ref, watch, watchEffect} from 'vue';
 import {useDisplay} from 'vuetify';
 
-import type {types} from '@constl/ipa';
 import {எண்களைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {direction as détecterDirection} from 'direction';
 import {utiliserNuchabäl} from '/@/components/utils';

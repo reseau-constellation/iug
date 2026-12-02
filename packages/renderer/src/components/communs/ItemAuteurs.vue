@@ -9,10 +9,9 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {computed} from 'vue';
 
+import type {InfoAuteur} from '@constl/interface/objets';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import ImageProfil from './ImageProfil.vue';
 

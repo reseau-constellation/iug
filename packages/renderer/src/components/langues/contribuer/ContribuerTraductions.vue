@@ -445,8 +445,8 @@ import JetonLangue from '/@/components/langues/JetonLangue.vue';
 
 import NouvelleLangue from './nuchabäl/NouvelleLangue.vue';
 
+import type {Suivi} from '@constl/interface';
 import {utiliserConstellation, கிளிமூக்கு} from '/@/components/utils';
-import { Suivi } from '@constl/interface';
 
 const constl = utiliserConstellation();
 const கிளி = கிளிமூக்கு();
@@ -624,8 +624,7 @@ const nSuggestionsClefLangue = computed(() => suggestionsLangueCibleClef.value.l
 const nSuggestionsClefLangueFormattée = எண்ணை_வடிவூட்டு(nSuggestionsClefLangue);
 
 const toutesTraductions = suivre(
-  async ({f}: {f: Suivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) =>
-    await கிளி.மொழிபெயர்ப்புகளை_கேள்ளு({செ: f}),
+  async ({f}: {f: Suivi<மொழிபெயர்ப்பு_அகராதி_வகை>}) => await கிளி.மொழிபெயர்ப்புகளை_கேள்ளு({செ: f}),
 );
 const traductionsClefToutesLangues = computed(() => {
   if (clefSélectionnée.value && toutesTraductions.value)

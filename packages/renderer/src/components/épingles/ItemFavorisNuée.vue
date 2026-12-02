@@ -22,7 +22,7 @@
         <jeton-part-epingle
           class="me-1"
           icone="mdi-save-outline"
-          :dispositifs="props.epingle.épingle.base"
+          :dispositifs="props.epingle.épingle.épingle.base"
           :statut="statutÉpingle?.base"
           indice="épingler.indicesJetons.nuée"
         >
@@ -31,8 +31,8 @@
         <jeton-part-epingle
           class="me-1"
           icone="mdi-database"
-          :dispositifs="props.epingle.épingle.données.base"
-          :statut="statutÉpingle?.données?.base"
+          :dispositifs="props.epingle.épingle.épingle.bds?.base"
+          :statut="statutÉpingle?.bds?.base"
           indice="épingler.indicesJetons.bds"
         >
           {{ t('épingler.jetons.bds') }}
@@ -40,8 +40,8 @@
         <jeton-part-epingle
           class="me-1"
           icone="mdi-table-multiple"
-          :dispositifs="props.epingle.épingle.données.données.tableaux"
-          :statut="statutÉpingle?.données?.données?.tableaux"
+          :dispositifs="props.epingle.épingle.épingle.bds?.données?.tableaux"
+          :statut="statutÉpingle?.bds?.données?.tableaux"
           indice="épingler.indicesJetons.données"
         >
           {{ t('épingler.jetons.données') }}
@@ -49,8 +49,8 @@
         <jeton-part-epingle
           class="me-1"
           icone="mdi-image-multiple-outline"
-          :dispositifs="props.epingle.épingle.données.données.fichiers"
-          :statut="statutÉpingle?.données?.données?.fichiers"
+          :dispositifs="props.epingle.épingle.épingle.bds?.données?.fichiers"
+          :statut="statutÉpingle?.bds?.données?.fichiers"
           indice="épingler.indicesJetons.documents"
         >
           {{ t('épingler.jetons.documents') }}
@@ -61,9 +61,10 @@
 </template>
 
 <script setup lang="ts">
-import type {favoris} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
+import type {BooléenniserPropriétés, ÉpingleFavorisAvecId} from '@constl/interface/favoris';
+import type {ContenuÉpingleNuée} from '@constl/interface/nuées';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref, watchEffect} from 'vue';
 import LienObjet from '../communs/LienObjet.vue';
@@ -72,7 +73,7 @@ import {icôneObjet, utiliserConstellation} from '../utils';
 import JetonPartEpingle from './JetonPartÉpingle.vue';
 import EpinglerNuee from './ÉpinglerNuée.vue';
 
-const props = defineProps<{epingle: favoris.ÉpingleFavorisAvecId<favoris.ÉpingleNuée>}>();
+const props = defineProps<{epingle: ÉpingleFavorisAvecId<ContenuÉpingleNuée>}>();
 
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
@@ -90,10 +91,10 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 const icôneTypeItem = icôneObjet('nuée');
 
 // Statut sur ce dispositif
-const statutÉpingle = ref<favoris.BooléenniserPropriétés<favoris.ÉpingleNuée>>();
+const statutÉpingle = ref<BooléenniserPropriétés<ContenuÉpingleNuée>>();
 watchEffect(async () => {
   statutÉpingle.value = await constl.favoris.résoudreÉpinglesSurDispositif({
-    épingle: props.epingle.épingle,
+    épingle: props.epingle.épingle.épingle,
   });
 });
 </script>

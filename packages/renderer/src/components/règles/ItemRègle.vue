@@ -14,6 +14,7 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
+import type {RègleVariableAvecId} from '@constl/interface/règles';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import {texteInfoRègle} from './utils';

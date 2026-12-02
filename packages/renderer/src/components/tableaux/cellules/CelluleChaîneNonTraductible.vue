@@ -39,12 +39,11 @@
   </template> -->
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
 import {computed, ref, watch} from 'vue';
 import TexteTronque from '/@/components/communs/TexteTronqué.vue';
 
-const props = defineProps<{val?: types.élémentsBd; editable: boolean}>();
+const props = defineProps<{val?: DonnéesRangéeTableau[string]; editable: boolean}>();
 const émettre = defineEmits<{(é: 'modifiee', args: {val?: string}): void}>();
 
 const valValide = computed(() => (typeof props.val === 'string' ? props.val : undefined));

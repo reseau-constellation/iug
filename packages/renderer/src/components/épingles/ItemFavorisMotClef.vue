@@ -21,7 +21,7 @@
         </v-list-item-title>
         <jeton-part-epingle
           icone="mdi-save-outline"
-          :dispositifs="props.epingle.épingle.base"
+          :dispositifs="props.epingle.épingle.épingle.base"
           :statut="statut"
           indice="épingler.indicesJetons.motClef"
         >
@@ -33,9 +33,10 @@
 </template>
 
 <script setup lang="ts">
-import type {favoris} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
+import type {ÉpingleFavorisAvecId} from '@constl/interface/favoris';
+import type {ContenuÉpingleMotClef} from '@constl/interface/mots-clefs';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref, watchEffect} from 'vue';
 import LienObjet from '../communs/LienObjet.vue';
@@ -44,7 +45,7 @@ import {icôneObjet, utiliserConstellation} from '../utils';
 import JetonPartEpingle from './JetonPartÉpingle.vue';
 import EpinglerMotClef from './ÉpinglerMotClef.vue';
 
-const props = defineProps<{epingle: favoris.ÉpingleFavorisAvecId<favoris.ÉpingleMotClef>}>();
+const props = defineProps<{epingle: ÉpingleFavorisAvecId<ContenuÉpingleMotClef>}>();
 
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
@@ -65,7 +66,7 @@ const icôneTypeItem = icôneObjet('motClef');
 const statut = ref<boolean>();
 watchEffect(async () => {
   statut.value = (
-    await constl.favoris.résoudreÉpinglesSurDispositif({épingle: props.epingle.épingle})
+    await constl.favoris.résoudreÉpinglesSurDispositif({épingle: props.epingle.épingle.épingle})
   ).base;
 });
 </script>

@@ -148,8 +148,8 @@ const {mdAndUp} = useDisplay();
 const dialogue = ref(false);
 
 // Statut relation
-const fiables = suivre(constl.réseau.suivreFiables);
-const bloqués = suivre(constl.réseau.suivreBloqués);
+const fiables = suivre(constl.réseau.suivreComptesFiables);
+const bloqués = suivre(constl.réseau.suivreComptesBloqués);
 
 const statutRelation = computed<'fiable' | 'bloquéPrivé' | 'bloquéPublique' | 'inconnu'>(() => {
   if (fiables.value?.includes(props.id)) {
@@ -168,22 +168,22 @@ watchEffect(() => {
 const sauvegarder = async () => {
   switch (statutRelationSélectionné.value) {
     case 'fiable':
-      await constl.réseau.faireConfianceAuMembre({idCompte: props.id});
+      await constl.réseau.faireConfianceAuCompte({idCompte: props.id});
       break;
     case 'bloquéPublique':
     case 'bloquéPrivé':
-      await constl.réseau.bloquerMembre({
+      await constl.réseau.bloquerCompte({
         idCompte: props.id,
         privé: statutRelationSélectionné.value === 'bloquéPrivé',
       });
       break;
     case 'inconnu':
       if (statutRelation.value === 'fiable') {
-        await constl.réseau.nePlusFaireConfianceAuMembre({
+        await constl.réseau.nePlusFaireConfianceAuCompte({
           idCompte: props.id,
         });
       } else {
-        await constl.réseau.débloquerMembre({
+        await constl.réseau.débloquerCompte({
           idCompte: props.id,
         });
       }

@@ -92,10 +92,10 @@ const ajusterDescriptions = async (descrs: {[langue: string]: string}) => {
 };
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteurs, {idBd: computed(() => props.id)});
+const auteurs = suivre(constl.nuées.suivreAuteurs, {idNuée: computed(() => props.id)});
 
 // Effacer
 const effacerNuée = async () => {
-  await constl.nuées.effacer({idNuée: props.id});
+  await constl.nuées.effacerNuée({idNuée: props.id});
 };
 </script>

@@ -4,10 +4,10 @@
   </p>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
+import type {SourceRègle} from '@constl/interface/règles';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 defineProps<{
-  source: valid.sourceRègle;
+  source: SourceRègle;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();

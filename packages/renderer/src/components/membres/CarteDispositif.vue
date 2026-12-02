@@ -97,9 +97,12 @@ const enModification = ref(false);
 const sauvegarder = async () => {
   if (!nomDispositifChoisi.value || !typeDispositifChoisi.value) return; // À faire: permettre d'effacer le nom ou le type
   enModification.value = true;
-  await constl.nommerDispositif({
+  await constl.services.dispositifs.sauvegarderNomDispositif({
     idDispositif: props.idDispositif,
     nom: nomDispositifChoisi.value,
+  });
+  await constl.services.dispositifs.sauvegarderTypeDispositif({
+    idDispositif: props.idDispositif,
     type: typeDispositifChoisi.value,
   });
   enModification.value = false;

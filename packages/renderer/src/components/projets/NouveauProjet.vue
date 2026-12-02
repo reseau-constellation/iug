@@ -240,9 +240,7 @@ const créerProjet = async () => {
     descriptions: Object.fromEntries(Object.entries(descriptions.value)),
   });
   await constl.projets.ajouterMotsClefs({idProjet, idsMotsClefs: motsClefs.value});
-  await Promise.all(
-    bds.value.map(async idBd => await constl.projets.ajouterBd({idProjet, idBd})),
-  );
+  await constl.projets.ajouterBds({idProjet, idsBds: bds.value});
 
   émettre('nouveau', idProjet);
 

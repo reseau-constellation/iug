@@ -70,5 +70,5 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const optionsÉpingles = utiliserOptionsÉpingles();
 
 // Dispositifs
-const dispositifs = suivre(constl.suivreDispositifs);
+const dispositifs = suivre(constl.compte.suivreDispositifsAutorisés);
 </script>

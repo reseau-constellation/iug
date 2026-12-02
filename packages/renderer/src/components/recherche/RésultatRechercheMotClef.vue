@@ -41,11 +41,15 @@ import {type ComputedRef, computed} from 'vue';
 import AuteursObjet from '../communs/AuteursObjet.vue';
 import JetonIdObjet from '../communs/JetonIdObjet.vue';
 
+import type {
+  InfoRésultatTexte,
+  InfoRésultatVide,
+  RésultatRecherche,
+} from '@constl/interface/recherche';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import LienObjet from '../communs/LienObjet.vue';
 import TexteSurligneRecherche from './TexteSurlignéRecherche.vue';
 import {utiliserConstellation} from '/@/components/utils';
-import { RésultatRecherche, InfoRésultatTexte, InfoRésultatVide } from '@constl/interface/recherche';
 
 const props = defineProps<{
   résultat: RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>;

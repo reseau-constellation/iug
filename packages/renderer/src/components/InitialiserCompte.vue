@@ -257,7 +257,7 @@
 </template>
 
 <script setup lang="ts">
-import {rechercher, suivre} from '@constl/vue';
+import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay, useRtl} from 'vuetify';
 import {isBrowser} from 'wherearewe';
@@ -278,9 +278,9 @@ import LecteurCodeR2 from '/@/components/communs/LecteurCodeR2.vue';
 import ListeNoms from '/@/components/communs/listeNoms/ListeNoms.vue';
 import ItemMembre from '/@/components/membres/ItemMembre.vue';
 
+import type {InvitationRejoindreCompte} from '@constl/interface/réseau';
 import {schémaCodeR2AjoutDispositif} from '/@/codesR2';
 import {utiliserÉtatConditions} from '/@/état/conditions';
-import { InvitationRejoindreCompte } from '@constl/interface/réseau';
 
 const props = defineProps<{cheminement?: 'nouveau' | 'connecter'}>();
 
@@ -361,7 +361,7 @@ const suivantActif = computed<{actif: boolean; visible: boolean}>(() => {
     case 'noms':
       return {actif: Object.keys(noms.value).length > 0, visible: true};
     case 'rejoindreCompte':
-      return {actif: !!(invitationRejoindreCompte.value), visible: true};
+      return {actif: !!invitationRejoindreCompte.value, visible: true};
     case 'cestParti':
       return {actif: false, visible: false};
     default:
@@ -528,5 +528,9 @@ const créerCompte = async () => {
 };
 
 const idCompte = ref();
-constl.compte.suivreIdCompte({f: id => {(idCompte.value = id)}});
+constl.compte.suivreIdCompte({
+  f: id => {
+    idCompte.value = id;
+  },
+});
 </script>

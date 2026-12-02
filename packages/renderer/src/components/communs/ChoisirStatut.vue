@@ -40,33 +40,36 @@
   </v-expand-transition>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {ref, watchEffect} from 'vue';
 
+import type {StatutDonnées} from '@constl/interface/objets';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {icôneStatut} from '/@/components/utils';
 
 const props = defineProps<{
-  initial?: types.schémaStatut;
+  initial?: StatutDonnées;
 }>();
 const émettre = defineEmits<{
-  (é: 'choisir', choix: types.schémaStatut): void;
+  (é: 'choisir', choix: StatutDonnées): void;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 const statut = ref(props.initial?.statut);
 const inclureNouvelle = ref<boolean>();
-const idNouvelle = ref(props.initial?.idNouvelle);
+const idNouvelle = ref<string>();
+watchEffect(() => {
+  if (props.initial?.statut === 'obsolète') idNouvelle.value = props.initial.idNouvelle;
+  else idNouvelle.value = undefined;
+});
 
 watchEffect(() => {
-  if (statut.value !== 'obsolète') idNouvelle.value = undefined;
+  if (statut.value === 'obsolète') idNouvelle.value = undefined;
 });
 
 watchEffect(() => {
   if (statut.value) {
-    const statutFinal: types.schémaStatut = {statut: statut.value};
+    const statutFinal: StatutDonnées = {statut: statut.value};
     if (idNouvelle.value) statutFinal.idNouvelle = idNouvelle.value;
     émettre('choisir', statutFinal);
   }

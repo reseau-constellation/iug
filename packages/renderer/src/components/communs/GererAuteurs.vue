@@ -84,8 +84,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {rechercher} from '@constl/vue';
 import {computed, ref} from 'vue';
 
@@ -97,6 +95,7 @@ import DivisionCarte from './DivisionCarte.vue';
 import JetonMembre from '/@/components/membres/JetonMembre.vue';
 import RésultatRechercheProfil from '/@/components/recherche/RésultatRechercheProfil.vue';
 
+import type {InfoAuteur} from '@constl/interface/objets';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 
@@ -126,7 +125,7 @@ const ajouterCommeModérateur = ref(false);
 
 // Membres
 const requête = ref<string>();
-const {résultats: membres} = rechercher(constl.recherche.rechercherProfilsSelonTexte, {
+const {résultats: membres} = rechercher(constl.profil.recherche.selonTexte, {
   texte: requête,
 });
 const membresOrdonnées = computed(() => {

@@ -34,12 +34,11 @@
   </cellule-fichier>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {idcEtExt} from '@constl/utils-ipa';
 import {computed, ref, watchEffect} from 'vue';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import CelluleFichier from './CelluleFichier.vue';
 
@@ -47,7 +46,7 @@ const constl = utiliserConstellation();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
-const props = defineProps<{val?: types.élémentsBd; editable: boolean}>();
+const props = defineProps<{val?: DonnéesRangéeTableau[string]; editable: boolean}>();
 const émettre = defineEmits<{(é: 'modifiee', args: {val?: File}): void}>();
 
 // À faire - obtenir l'objet validé directement de CelluleFichier.vue
@@ -62,10 +61,10 @@ const valValide = computed(() => {
 const srcImg = ref<string>();
 watchEffect(async () => {
   if (!valValide.value) return undefined;
-  const fichier = await constl.obtFichierSFIP({id: valValide.value?.id});
+  const fichier = await constl.services.hélia.obtFichierDeSFIP({id: valValide.value?.id});
 
   if (fichier) {
-    srcImg.value = URL.createObjectURL(new Blob([fichier], {type: 'image'}));
+    srcImg.value = URL.createObjectURL(new Blob([new Uint8Array(fichier)], {type: 'image'}));
   } else {
     srcImg.value = undefined;
   }

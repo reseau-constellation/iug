@@ -1,4 +1,4 @@
-import { RègleVariable } from '@constl/interface/règles';
+import type {RègleVariable} from '@constl/interface/règles';
 import type {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 
 type typeT = ReturnType<typeof மொழியாக்கத்தைப்_பயன்படுத்து>['$மொ'];

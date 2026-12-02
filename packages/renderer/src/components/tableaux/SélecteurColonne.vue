@@ -87,7 +87,6 @@ import {useDisplay} from 'vuetify';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserConstellation} from '../utils';
 
-import type {tableaux} from '@constl/ipa';
 import {watchEffect} from 'vue';
 import SelecteurBd from '/@/components/bds/SélecteurBd.vue';
 import BtnRetour from '/@/components/communs/BtnRetour.vue';
@@ -189,7 +188,7 @@ const idBd = ref<string>();
 const idTableauSélectionné = ref(props.idTableau);
 
 // Colonne
-const choixColonne = ref<tableaux.InfoCol>();
+const choixColonne = ref<InfoColonne>();
 const idColonne = computed(() => choixColonne.value?.id);
 const colonnesTableau = suivre(constl.tableaux.suivreColonnesTableau, {
   idTableau: idTableauSélectionné,

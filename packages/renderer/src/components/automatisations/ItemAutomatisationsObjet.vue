@@ -25,7 +25,13 @@ const automatisations = suivre(constl.automatisations.suivreAutomatisations);
 const automatisationsObjet = computed(() => {
   return automatisations.value
     ? automatisations.value.filter(
-        a => (a.type === 'exportation' ? a.idObjet : a.idTableau) === props.idObjet,
+        a =>
+          a.type &&
+          (a.type === 'exportation'
+            ? a.idObjet
+            : a.type === 'importation'
+              ? a.idTableau
+              : undefined) === props.idObjet,
       )
     : undefined;
 });

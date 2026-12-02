@@ -161,6 +161,8 @@
 <script setup lang="ts">
 import {v4 as uuidv4} from 'uuid';
 
+import type {RègleVariable} from '@constl/interface/règles';
+import type {InfoColonne} from '@constl/interface/tableaux';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
 import {useRouter} from 'vue-router';
@@ -171,8 +173,6 @@ import BtnRetour from '/@/components/communs/BtnRetour.vue';
 import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
 import ItemSpecificationTableau from '/@/components/tableaux/ItemSpécificationTableau.vue';
 import {utiliserConstellation} from '/@/components/utils';
-import { RègleVariable } from '@constl/interface/règles';
-import { InfoColonne } from '@constl/interface/tableaux';
 
 const {mdAndUp} = useDisplay();
 
@@ -282,7 +282,7 @@ const ajusterDescriptions = (desrc: {[lng: string]: string}) => {
 };
 
 // Autorisation
-const autorisation = ref<'ouverte'|'par invitation'>('ouverte');
+const autorisation = ref<'ouverte' | 'par invitation'>('ouverte');
 
 // Tableaux
 const tableaux = ref<
@@ -416,7 +416,7 @@ const créerNuée = async () => {
       // Ajotuer les règles colonne
       for (const règle of col.règles) {
         await constl.nuées.tableaux.ajouterRègle({
-            idStructure: idNuée,
+          idStructure: idNuée,
           idTableau,
           idColonne,
           règle,

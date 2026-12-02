@@ -67,6 +67,10 @@ defineProps<{
   metadonnees: Métadonnées;
 }>();
 
+defineEmits<{
+  (é: 'sauvegarde', args: {clef: string; val: Métadonnées[string]}): void;
+}>();
+
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 const mdAndUp = useDisplay();
 

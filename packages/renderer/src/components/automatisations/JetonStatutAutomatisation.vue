@@ -19,19 +19,18 @@
         {{ icôneStatut.icône }}
       </v-icon>
     </template>
-    {{ t(texteStatut) }}
+    {{ texteStatut ? t(texteStatut) : t('automatisations.jetonStatut.statutInconnu') }}
   </v-chip>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
+import type {ÉtatAutomatisation} from '@constl/interface/automatisations';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, onMounted, onUnmounted, ref} from 'vue';
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 const props = defineProps<{
-  statut: automatisation.ÉtatAutomatisation;
+  statut: ÉtatAutomatisation;
 }>();
 
 // Icône
@@ -79,8 +78,6 @@ const texteStatut = computed(() => {
       } else {
         return 'automatisations.jetonStatut.erreur';
       }
-    default:
-      throw new Error(props.statut);
   }
 });
 </script>

@@ -73,7 +73,7 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 
 const historiqueDocuments = utiliserHistoriqueDocuments();
 
-const typeObjet = computed(()=>typeObjetDId(props.id));
+const typeObjet = computed(() => typeObjetDId(props.id));
 const icôneTypeItem = computed(() => {
   const icône = icôneObjet(typeObjet.value);
   return icône || 'mdi-file-document-outline';

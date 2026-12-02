@@ -1,16 +1,17 @@
 /* eslint-env node */
 
+import nodePolyfills from '@rolldown/plugin-node-polyfills';
 import vue from '@vitejs/plugin-vue';
 import {copyFileSync} from 'fs';
 import {join} from 'node:path';
+import rollupNodePolyFill from 'rollup-plugin-polyfill-node';
 import {renderer} from 'unplugin-auto-expose';
-import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify';
-import infoÉlectron from '../../.electron-vendors.cache.json' with { type: 'json' };
+import ViteFonts from 'unplugin-fonts/vite';
+import type {Plugin, PluginOption, ResolvedConfig, UserConfig} from 'vite';
+import {defineConfig} from 'vite';
+import vuetify, {transformAssetUrls} from 'vite-plugin-vuetify';
+import infoÉlectron from '../../.electron-vendors.cache.json' with {type: 'json'};
 import {injectAppVersion} from '../../version/inject-app-version-plugin.mjs';
-import rollupNodePolyFill from "rollup-plugin-polyfill-node";
-import nodePolyfills from "@rolldown/plugin-node-polyfills";
-import { defineConfig, PluginOption, ResolvedConfig, UserConfig } from 'vite';
-import ViteFonts from "unplugin-fonts/vite";
 
 const PACKAGE_ROOT = import.meta.dirname;
 const PROJECT_ROOT = join(PACKAGE_ROOT, '../..');
@@ -26,7 +27,7 @@ if (pourÉlectron) {
 
 const générerExtentions: () => PluginOption[] = () => {
   const extentions = [
-    vue({ template: { transformAssetUrls } }),
+    vue({template: {transformAssetUrls}}),
     // https://github.com/vuetifyjs/vuetify-loader/tree/next/packages/vite-plugin
     vuetify({
       autoImport: true,
@@ -35,22 +36,22 @@ const générerExtentions: () => PluginOption[] = () => {
       google: {
         families: [
           {
-            name: "Roboto",
-            styles: "wght@100;300;400;500;700;900",
+            name: 'Roboto',
+            styles: 'wght@100;300;400;500;700;900',
           },
         ],
       },
     }),
     nodePolyfills(),
     {
-      name: "vite:global-polyfill",
+      name: 'vite:global-polyfill',
       transformIndexHtml: {
         handler(html) {
           return {
             html,
             tags: [
               {
-                tag: "script",
+                tag: 'script',
                 children: `
                 function getGlobal() {
                   if (typeof globalThis === 'object') return globalThis;
@@ -58,7 +59,7 @@ const générerExtentions: () => PluginOption[] = () => {
                 }
                 global = getGlobal()
               `,
-                injectTo: "head-prepend",
+                injectTo: 'head-prepend',
               },
             ],
           };
@@ -80,8 +81,8 @@ const générerExtentions: () => PluginOption[] = () => {
 
 function viteIgnoreStaticImport(importKeys: string[]) {
   return {
-    name: "vite-plugin-ignore-static-import",
-    enforce: "pre",
+    name: 'vite-plugin-ignore-static-import',
+    enforce: 'pre',
     // 1. insert to optimizeDeps.exclude to prevent pre-transform
     config(config: UserConfig) {
       config.optimizeDeps = {
@@ -91,37 +92,33 @@ function viteIgnoreStaticImport(importKeys: string[]) {
     },
     // 2. push a plugin to rewrite the 'vite:import-analysis' prefix
     configResolved(resolvedConfig: ResolvedConfig) {
-      const VALID_ID_PREFIX = `/@id/`;
-      const reg = new RegExp(
-        `${VALID_ID_PREFIX}(${importKeys.join("|")})`,
-        "g",
-      );
+      const VALID_ID_PREFIX = '/@id/';
+      const reg = new RegExp(`${VALID_ID_PREFIX}(${importKeys.join('|')})`, 'g');
       // @ts-expect-error
       resolvedConfig.plugins.push({
-        name: "vite-plugin-ignore-static-import-replace-idprefix",
-        transform: (code) =>
-          reg.test(code) ? code.replace(reg, (m, s1) => s1) : code,
+        name: 'vite-plugin-ignore-static-import-replace-idprefix',
+        transform: code => (reg.test(code) ? code.replace(reg, (m, s1) => s1) : code),
       } as Plugin);
     },
     // 3. rewrite the id before 'vite:resolve' plugin transform to 'node_modules/...'
     resolveId: (id: string) => {
       if (importKeys.includes(id)) {
-        return { id, external: true };
+        return {id, external: true};
       }
     },
   };
 }
 const générerAliasRésolution = () => {
   const commun = {
-    "/@/": join(PACKAGE_ROOT, "src") + "/",
-    assert: "rollup-plugin-node-polyfills/polyfills/assert",
-    crypto: "crypto-browserify",
-    path: "rollup-plugin-node-polyfills/polyfills/path",
-    "./buffer-globalThis": "crypto-browserify",
-    stream: "rollup-plugin-node-polyfills/polyfills/stream",
-    os: "rollup-plugin-node-polyfills/polyfills/os",
-    process: "rollup-plugin-node-polyfills/polyfills/process-es6",
-    util: "util",
+    '/@/': join(PACKAGE_ROOT, 'src') + '/',
+    assert: 'rollup-plugin-node-polyfills/polyfills/assert',
+    crypto: 'crypto-browserify',
+    path: 'rollup-plugin-node-polyfills/polyfills/path',
+    './buffer-globalThis': 'crypto-browserify',
+    stream: 'rollup-plugin-node-polyfills/polyfills/stream',
+    os: 'rollup-plugin-node-polyfills/polyfills/os',
+    process: 'rollup-plugin-node-polyfills/polyfills/process-es6',
+    util: 'util',
   };
   if (pourÉlectron) {
     return Object.assign({}, commun, {});
@@ -141,7 +138,6 @@ const dépendancesÀExclure = [
   'datastore-fs',
   'blockstore-fs',
 ];
-
 
 export default defineConfig({
   mode: process.env.MODE,
@@ -165,7 +161,7 @@ export default defineConfig({
     rollupOptions: {
       input: join(PACKAGE_ROOT, 'index.html'),
       external: dépendancesÀExclure,
-      plugins: [rollupNodePolyFill()]
+      plugins: [rollupNodePolyFill()],
     },
     emptyOutDir: true,
     reportCompressedSize: false,

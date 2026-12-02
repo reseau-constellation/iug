@@ -1,6 +1,6 @@
 import type {variables} from '@constl/ipa';
 
-export const catégoriesBase: variables.catégorieBaseVariables[] = [
+export const catégoriesBase: CatégorieBaseVariabless[] = [
   'numérique',
   'horoDatage',
   'intervaleTemps',

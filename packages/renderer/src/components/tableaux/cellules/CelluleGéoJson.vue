@@ -63,16 +63,15 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
 import gjv from 'geojson-validation';
 import {computed, ref, watchEffect} from 'vue';
 import VisualisateurGeoJson from './VisualisateurGéoJSON.vue';
 
-const props = defineProps<{val?: types.élémentsBd; editable: boolean}>();
-const émettre = defineEmits<{(é: 'modifiee', args: {val?: types.élémentsBd}): void}>();
+const props = defineProps<{val?: DonnéesRangéeTableau[string]; editable: boolean}>();
+const émettre = defineEmits<{(é: 'modifiee', args: {val?: DonnéesRangéeTableau[string]}): void}>();
 
-const valValide = computed<types.élémentsBd | undefined>(() => {
+const valValide = computed<DonnéesRangéeTableau[string] | undefined>(() => {
   if (gjv.valid(props.val)) return props.val;
   else return undefined;
 });

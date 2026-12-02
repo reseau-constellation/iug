@@ -4,10 +4,10 @@
     @click="utiliser"
   >
     <v-list-item-title class="d-flex">
-      <carte-membre :id="suggestion.பங்கேற்பாளர்">
+      <carte-membre :id="contributrice">
         <template #activateur="{props: propsActivateur}">
           <span v-bind="propsActivateur">
-            <image-profil :id="suggestion.பங்கேற்பாளர்" />
+            <image-profil :id="contributrice" />
             <span class="mx-3">{{ nomCompte }}</span>
           </span>
         </template>
@@ -54,9 +54,11 @@ const constl = utiliserConstellation();
 
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
+const contributrice = computed(() => props.suggestion.பங்கேற்பாளர்கள்[0]);
+
 // Noms du compte
 const nomsCompte = suivre(constl.profil.suivreNoms, {
-  idCompte: computed(() => props.suggestion.பங்கேற்பாளர்),
+  idCompte: contributrice,
 });
 const nomCompte = அகராதியிலிருந்து_மொழிபெயர்ப்பு(nomsCompte);
 
@@ -71,6 +73,6 @@ const effacer = () => {
 // Autorisations
 const monCompte = suivre(constl.compte.suivreIdCompte);
 const autorisé = computed(() => {
-  return props.suggestion.பங்கேற்பாளர் === monCompte.value;
+  return monCompte.value && props.suggestion.பங்கேற்பாளர்கள்.includes(monCompte.value);
 });
 </script>

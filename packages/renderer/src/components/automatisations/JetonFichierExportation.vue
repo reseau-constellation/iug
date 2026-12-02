@@ -31,15 +31,14 @@
 </template>
 
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
+import type {SpécificationExporter} from '@constl/interface/automatisations';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import path from 'path';
 import {computed, onMounted, ref} from 'vue';
 import {utiliserConstellation} from '../utils';
 
 const props = defineProps<{
-  spécification: automatisation.SpécificationExporter;
+  spécification: SpécificationExporter;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
@@ -49,7 +48,7 @@ const dispositifPrésent = ref<string>();
 
 // Dispositifs
 onMounted(async () => {
-  dispositifPrésent.value = await constl.obtIdDispositif();
+  dispositifPrésent.value = await constl.compte.obtIdDispositif();
 });
 const surCeDispositif = computed<boolean>(() => {
   return (

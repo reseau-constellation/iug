@@ -7,9 +7,9 @@
   </v-chip>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
+import type {Suivi} from '@constl/interface';
 import {computed} from 'vue';
 import {utiliserNuchabäl} from '/@/components/utils';
 

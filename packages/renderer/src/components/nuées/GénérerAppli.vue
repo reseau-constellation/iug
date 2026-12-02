@@ -104,8 +104,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {bds} from '@constl/ipa';
-
 import {computed, ref, watchEffect} from 'vue';
 import {useDisplay} from 'vuetify';
 
@@ -122,6 +120,7 @@ import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
 import {utiliserConstellation} from '../utils';
 import DialogueLicence from '/@/components/licences/DialogueLicence.vue';
 import {GABARIT_CODE} from '/@/consts';
+import { SchémaBd } from '@constl/interface/bds';
 
 const constl = utiliserConstellation();
 
@@ -214,11 +213,11 @@ const motsClefNuée = ref<string[]>([]);
 const bdPrincipale = ref<string>();
 
 // Spécifications nuée
-const clefTableauNuée = ref<string>();
-const schémaSpécificationBdsNuée = ref<bds.schémaSpécificationBd>();
+const idTableauNuée = ref<string>();
+const schémaSpécificationBdsNuée = ref<SchémaBd>();
 
 watchEffect(async () => {
-  schémaSpécificationBdsNuée.value = await constl.nuées.générerSchéma({
+  schémaSpécificationBdsNuée.value = await constl.nuées.créerSchémaDeNuée({
     idNuée: props.idNuee,
     licence: licenceDéfaut.value,
   });
@@ -281,10 +280,10 @@ import { type Constellation, bds } from "@constl/ipa";
 });
 
 const codeSchémaBdTsJs = computed(() => {
-  if (!clefTableauNuée.value) throw new Error('Clef tableau nuée non spécifiée.');
+  if (!idTableauNuée.value) throw new Error('Id tableau nuée non spécifiée.');
 
   return `
-export const clefTableauNuée = ${clefTableauNuée.value};
+export const idTableauNuée = ${idTableauNuée.value};
 ${bdPrincipale.value ? 'const idBd = ' + bdPrincipale.value : ''}
 export const idNuée = ${props.idNuee}
 export const schéma ${langage.value === 'ts' ? ': bds.schémaSpécificationBd' : ''} = {
@@ -300,14 +299,14 @@ export const schéma ${langage.value === 'ts' ? ': bds.schémaSpécificationBd' 
 const codeSpécificationTableauxTsJs = computed(() => {
   if (!tableaux.value) throw Error('Tableaux non définis.');
 
-  return tableaux.value
-    .map(t => {
+  return Object.entries(tableaux.value)
+    .map(([id, t]) => {
       return `
 {
   cols: [
 ${t.cols.map(c => générerCodeSpécificationCol(c)).join('\n')}
 ]
-  clef: "${t.clef}",
+  id: "${id}",
 },
 `;
     })
@@ -315,7 +314,7 @@ ${t.cols.map(c => générerCodeSpécificationCol(c)).join('\n')}
 });
 
 const générerCodeSpécificationCol = (
-  col: bds.schémaSpécificationBd['tableaux'][0]['cols'][0],
+  col: SchémaBd['tableaux'][0]['cols'][0],
 ): string => {
   return `
 {
@@ -327,7 +326,7 @@ ${col.index ? 'index: true;' : ''}
 };
 
 const codeTypesTs = computed(() => {
-  const cols = tableaux.value?.find(t => t.clef === clefTableauNuée.value)?.cols;
+  const cols = idTableauNuée.value && tableaux.value?.[idTableauNuée.value]?.cols;
   if (!cols) throw new Error('Colonnes non définies');
   return `
 export type entréeDonnéesMonProjet = {

@@ -31,11 +31,11 @@
 import type {PropType} from 'vue';
 import {computed} from 'vue';
 
+import type {InfoAuteur} from '@constl/interface/objets';
 import CarteMembre from '../membres/CarteMembre.vue';
 import SerieJetons from './SérieJetons.vue';
 import ItemMembre from '/@/components/membres/ItemMembre.vue';
 import JetonMembre from '/@/components/membres/JetonMembre.vue';
-import { InfoAuteur } from '@constl/interface/objets';
 
 const props = defineProps({
   auteurs: {

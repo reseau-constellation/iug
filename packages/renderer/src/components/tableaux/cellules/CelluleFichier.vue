@@ -98,10 +98,9 @@
   </template>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
-
 import {computed, ref, watch} from 'vue';
 
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
 import {idcEtExt} from '@constl/utils-ipa';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import TexteTronque from '/@/components/communs/TexteTronqué.vue';
@@ -109,7 +108,7 @@ import {utiliserConstellation} from '/@/components/utils';
 import {itérableÀFlux, téléchargerFlux} from '/@/utils';
 
 const props = defineProps<{
-  val?: types.élémentsBd;
+  val?: DonnéesRangéeTableau[string];
   editable: boolean;
   icone?: string;
   accepter?: string;
@@ -154,7 +153,7 @@ const télécharger = async () => {
       nom: sélectionFichier.value.name,
     });
   } else if (valValide.value) {
-    const itérable = await constl.obtItérableAsyncSFIP({id: valValide.value.id});
+    const itérable = await constl.services.hélia.obtItérableAsyncSFIP({id: valValide.value.id});
     const flux = itérableÀFlux(itérable);
     téléchargerFlux({flux, nom: valValide.value.fichier});
   }

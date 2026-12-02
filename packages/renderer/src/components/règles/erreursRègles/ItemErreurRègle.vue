@@ -1,16 +1,16 @@
 <template>
   <ItemErreurRègleColonneBornes
-    v-if="erreur.détails === 'colonneBornesInexistante'"
+    v-if="erreur.type === 'colonneBornesInexistante'"
     :erreur="erreur"
     :id-tableau="idTableau"
   />
   <ItemErreurRègleColonneCatég
-    v-else-if="erreur.détails === 'colonneCatégInexistante'"
+    v-else-if="erreur.type === 'colonneCatégInexistante'"
     :erreur="erreur"
     :id-tableau="idTableau"
   />
   <ItemErreurRègleVariableBornes
-    v-else-if="erreur.détails === 'variableBornesNonPrésente'"
+    v-else-if="erreur.type === 'variableBornesNonPrésente'"
     :erreur="erreur"
     :id-tableau="idTableau"
   />
@@ -24,8 +24,11 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
-
+import type {
+  ErreurRègleBornesColonneInexistante,
+  ErreurRègleBornesVariableNonPrésente,
+  ErreurRègleCatégoriqueColonneInexistante,
+} from '@constl/interface/règles';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import ItemErreurRègleColonneBornes from './ItemErreurRègleColonneBornes.vue';
 import ItemErreurRègleColonneCatég from './ItemErreurRègleColonneCatég.vue';
@@ -34,9 +37,9 @@ import ItemErreurRègleVariableBornes from './ItemErreurRègleVariableBornes.vue
 defineProps<{
   idTableau: string;
   erreur:
-    | valid.erreurRègleBornesColonneInexistante
-    | valid.erreurRègleBornesVariableNonPrésente
-    | valid.erreurRègleCatégoriqueColonneInexistante;
+    | ErreurRègleBornesColonneInexistante
+    | ErreurRègleBornesVariableNonPrésente
+    | ErreurRègleCatégoriqueColonneInexistante;
 }>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();

@@ -131,9 +131,8 @@
       </epingler-nuee>
 
       <carte-exportation-objet
-        :id-objet="id"
+        :objet="{type: 'nuée', idObjet: id}"
         :noms-objet="noms"
-        type-objet="nuée"
       >
         <template #activateur="{props: propsActivateurCarte}">
           <v-tooltip
@@ -623,6 +622,7 @@ import EnteteTableau from '/@/components/tableaux/EntêteTableau.vue';
 import CarteExportationObjet from '/@/components/automatisations/CarteExportationObjet.vue';
 import CarteReplicationsObjet from '/@/components/épingles/CarteRéplicationsObjet.vue';
 
+import type {Métadonnées} from '@constl/interface/objets';
 import type {RègleVariable} from '@constl/interface/règles';
 import type {InfoColonne} from '@constl/interface/tableaux';
 import {useDisplay, useRtl} from 'vuetify';
@@ -745,7 +745,7 @@ const statut = suivre(constl.nuées.suivreStatut, {idNuée: computed(() => props
 
 // Métadonnées
 const métadonnnées = suivre(constl.nuées.suivreMétadonnées, {idNuée: computed(() => props.id)});
-const sauvegarderMétadonnée = async ({clef, val}: {clef: string; val: string}) => {
+const sauvegarderMétadonnée = async ({clef, val}: {clef: string; val: Métadonnées[string]}) => {
   await constl.nuées.sauvegarderMétadonnée({
     idNuée: props.id,
     clef,

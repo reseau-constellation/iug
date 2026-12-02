@@ -90,7 +90,7 @@ import {useDisplay} from 'vuetify';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserConstellation} from '/@/components/utils';
 
-import type {automatisation as typeAutomatisation} from '@constl/ipa';
+import type {SpécificationExporter, SpécificationImporter} from '@constl/interface/automatisations';
 import ItemAutomatisationExportation from './ItemAutomatisationExportation.vue';
 import ItemAutomatisationImportation from './ItemAutomatisationImportation.vue';
 import NouvelleExportation from '/@/components/automatisations/NouvelleExportation.vue';
@@ -117,15 +117,17 @@ const automatisations = suivre(constl.automatisations.suivreAutomatisations);
 
 const automatisationsObject = computed(() => {
   return automatisations.value?.filter(
-    a => props.idObjet === (a.type === 'exportation' ? a.idObjet : a.idTableau),
+    a =>
+      props.idObjet ===
+      (a.type === 'exportation' ? a.idObjet : a.type === 'importation' ? a.idTableau : undefined),
   );
 });
 const automatisationsImportationObject = computed(() => {
   return (automatisationsObject.value?.filter(a => a.type === 'importation') ||
-    []) as typeAutomatisation.SpécificationImporter[];
+    []) as SpécificationImporter[];
 });
 const automatisationsExportationObject = computed(() => {
   return (automatisationsObject.value?.filter(a => a.type === 'exportation') ||
-    []) as typeAutomatisation.SpécificationExporter[];
+    []) as SpécificationExporter[];
 });
 </script>

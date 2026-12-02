@@ -55,7 +55,7 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 const monCompte = suivre(constl.compte.suivreIdCompte);
 
 // Confiance
-const {résultats: confiance} = rechercher(constl.réseau.suivreConfianceMonRéseauPourMembre, {
+const {résultats: confiance} = rechercher(constl.réseau.suivreConfianceCompte, {
   idCompte: computed(() => props.compte),
   profondeur: 5,
 });

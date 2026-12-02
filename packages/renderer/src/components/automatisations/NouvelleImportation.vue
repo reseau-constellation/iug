@@ -194,8 +194,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref, watchEffect} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -206,6 +204,7 @@ import {icôneObjet} from '../utils';
 import SelecteurBd from '/@/components/bds/SélecteurBd.vue';
 import SelecteurTableau from '/@/components/tableaux/SélecteurTableau.vue';
 
+import type {FréquenceFixe} from '@constl/interface/automatisations';
 import {isBrowser} from 'wherearewe';
 
 const props = defineProps<{
@@ -288,8 +287,8 @@ watchEffect(async () => {
 const optionAutomatiser = ref<'aucune' | 'manuelle' | 'dynamique' | 'fixe'>('manuelle');
 
 const choixFréquence = ref(1);
-const choixUnitéFréquence = ref<automatisation.fréquenceFixe['détails']['unités']>('jours');
-const optionsUnitésFréquence: automatisation.fréquenceFixe['détails']['unités'][] = [
+const choixUnitéFréquence = ref<FréquenceFixe['détails']['unités']>('jours');
+const optionsUnitésFréquence: FréquenceFixe['détails']['unités'][] = [
   'années',
   'mois',
   'semaines',

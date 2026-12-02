@@ -46,11 +46,11 @@
 <script setup lang="ts">
 import {suivre} from '@constl/vue';
 
+import type {RègleColonne, RègleVariable} from '@constl/interface/règles';
 import {மொழிகளைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, onMounted, ref} from 'vue';
 import {utiliserConstellation} from '../utils';
 import CarteColonneTableau from './CarteColonneTableau.vue';
-import { RègleColonne, RègleVariable } from '@constl/interface/règles';
 
 const props = defineProps<{
   index: boolean;

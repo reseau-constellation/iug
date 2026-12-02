@@ -214,7 +214,7 @@ const retourActif = computed<{actif: boolean; visible: boolean}>(() => {
 });
 
 // Génération invitation
-const mesAdresses = suivre(constl.réseau.suivreMesAdresses);
+const mesAdresses = suivre(constl.services.libp2p.suivreMesAdresses);
 const générationEnCours = ref(false);
 const invitation = ref<{
   idCompte: string;
@@ -223,7 +223,7 @@ const invitation = ref<{
 }>();
 const générerInvitation = async () => {
   générationEnCours.value = true;
-  invitation.value = await constl.générerInvitationRejoindreCompte();
+  invitation.value = await constl.réseau.générerInvitationRejoindreCompte();
   invitation.value.adresses = mesAdresses.value;
   générationEnCours.value = false;
 };
@@ -238,7 +238,7 @@ const codeSecret = computed(() => {
 
 // Annulation
 const révoquerInvitation = async () => {
-  await constl.révoquerInvitationRejoindreCompte({});
+  await constl.réseau.révoquerInvitationRejoindreCompte({});
   invitation.value = undefined;
 };
 

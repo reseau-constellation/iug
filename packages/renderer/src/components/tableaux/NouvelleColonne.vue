@@ -123,13 +123,13 @@ import {v4 as uuidv4} from 'uuid';
 import {utiliserConstellation} from '/@/components/utils';
 import SelecteurVariable from '/@/components/variables/SélecteurVariable.vue';
 
+import type {RègleColonne, RègleVariable, RègleVariableAvecId} from '@constl/interface/règles';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import BtnRetour from '/@/components/communs/BtnRetour.vue';
 import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
 import ItemRegle from '/@/components/règles/ItemRègle.vue';
 import ItemRegleColonne from '/@/components/règles/ItemRègleColonne.vue';
 import NouvelleRegle from '/@/components/règles/NouvelleRègle.vue';
-import { RègleColonne, RègleVariable, RègleVariableAvecId } from '@constl/interface/règles';
 
 const props = defineProps<{
   idTableau?: string;

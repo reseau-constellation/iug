@@ -100,7 +100,7 @@ watchEffect(() => {
   historique.observer({clef: 'mesNuées', val: nNuées.value});
 });
 
-const membresFiables = suivre(constl.réseau.suivreFiables);
+const membresFiables = suivre(constl.réseau.suivreComptesFiables);
 const nMembresFiables = computed(() => membresFiables.value?.length);
 watchEffect(() => {
   historique.observer({clef: 'mesConnaissances', val: nMembresFiables.value});

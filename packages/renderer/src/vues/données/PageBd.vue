@@ -131,9 +131,8 @@
       </epingler-bd>
 
       <carte-exportation-objet
-        :id-objet="id"
+        :objet="{type: 'bd', idObjet: id}"
         :noms-objet="noms"
-        type-objet="bd"
       >
         <template #activateur="{props: propsActivateurCarte}">
           <v-tooltip

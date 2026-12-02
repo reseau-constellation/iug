@@ -12,10 +12,10 @@
   />
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
 import {computed, ref, watch, watchEffect} from 'vue';
 
-const props = defineProps<{val?: types.élémentsBd; editable: boolean}>();
+const props = defineProps<{val?: DonnéesRangéeTableau[string]; editable: boolean}>();
 const émettre = defineEmits<{(é: 'modifiee', args: {val?: boolean}): void}>();
 
 const valValide = computed(() => {

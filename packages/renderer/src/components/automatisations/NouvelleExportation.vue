@@ -285,10 +285,14 @@ import SelecteurNuee from '/@/components/nuées/SélecteurNuée.vue';
 import SelecteurProjet from '/@/components/projets/SélecteurProjet.vue';
 import SelecteurTableau from '/@/components/tableaux/SélecteurTableau.vue';
 
+import type {
+  CopiesExportation,
+  FormatTélécharger,
+  FréquenceFixe,
+} from '@constl/interface/automatisations';
 import {cloneDeep} from 'lodash-es';
 import {isBrowser} from 'wherearewe';
 import {choisirDossier, plateforme} from '/@/utils';
-import { CopiesExportation, FormatTélécharger, FréquenceFixe } from '@constl/interface/automatisations';
 
 const props = defineProps<{
   infoObjet?: {

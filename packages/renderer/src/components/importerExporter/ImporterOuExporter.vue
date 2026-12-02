@@ -51,7 +51,7 @@
           <v-window-item :value="3">
             <span v-if="formatImportation === 'tableau'">
               <v-select :items="colonnesImportation" />
-              <v-select :items="idsColonnesTableauConstellation" />
+              <v-select :items="colonnesTableauConstellation" />
               <v-combobox chips />
             </span>
             <span v-else-if="formatImportation === 'json'">
@@ -123,10 +123,19 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
-import type {clefsExtraction} from '@constl/ipa/dist/importateur/json';
+import type {
+  FormatTélécharger,
+  Fréquence,
+  InfoImporterFeuilleCalcul,
+  InfoImporterJSON,
+  SourceDonnéesImportation,
+  SourceDonnéesImportationFichier,
+  SourceDonnéesImportationURL,
+  XLSXParsingOptions,
+} from '@constl/interface/automatisations';
+import type {ClefsExtraction} from '@constl/interface/importateur';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -373,9 +382,6 @@ const urlImportation = ref<string>();
 const origineImportation = ref<'url' | 'fichier'>();
 
 const colonnesTableauConstellation = suivre(constl.bds.suivreTableaux, {idBd: idObjet});
-const idsColonnesTableauConstellation = computed(() => {
-  return colonnesTableauConstellation.value?.map(c => c.id);
-});
 
 const colonnesImportation = ref<string[]>();
 
@@ -392,15 +398,15 @@ const formatImportation = computed(() => {
       : formatURLImportation.value;
   return format;
 });
-const correspondancesJSONClefRacine = ref<clefsExtraction>();
-const correspondancesJSONClefsÉléments = ref<clefsExtraction>();
-const correspondancesJSONCols = ref<{[key: string]: clefsExtraction}>();
+const correspondancesJSONClefRacine = ref<ClefsExtraction>();
+const correspondancesJSONClefsÉléments = ref<ClefsExtraction>();
+const correspondancesJSONCols = ref<{[key: string]: ClefsExtraction}>();
 
 const correspondancesFeuilleCalculNomTableau = ref<string>();
 const correspondancesFeuilleCalculCols = ref<{[key: string]: string}>();
-const correspondancesFeuilleCalculOptionsXLSX = ref<automatisation.XLSXParsingOptions>();
+const correspondancesFeuilleCalculOptionsXLSX = ref<XLSXParsingOptions>();
 
-const générerInfoJSON = (): automatisation.infoImporterJSON => {
+const générerInfoJSON = (): InfoImporterJSON => {
   if (!correspondancesJSONClefRacine.value) throw new Error('Clefs racine JSON non définies.');
   if (!correspondancesJSONClefsÉléments.value) throw new Error('Clefs éléments JSON non définies.');
   if (!correspondancesJSONCols.value) throw new Error('Colonnes JSON non définies.');
@@ -411,7 +417,7 @@ const générerInfoJSON = (): automatisation.infoImporterJSON => {
     cols: correspondancesJSONCols.value,
   };
 };
-const générerInfoTableau = (): automatisation.infoImporterFeuilleCalcul => {
+const générerInfoTableau = (): InfoImporterFeuilleCalcul => {
   if (!correspondancesFeuilleCalculNomTableau.value) throw new Error('Nom tableau non défini.');
   if (!correspondancesFeuilleCalculCols.value)
     throw new Error('Colonnes feuille calcul non définies.');
@@ -424,49 +430,43 @@ const générerInfoTableau = (): automatisation.infoImporterFeuilleCalcul => {
   };
 };
 const sourceImportation = computed<
-  | automatisation.SourceDonnéesImportation<
-      automatisation.infoImporterJSON | automatisation.infoImporterFeuilleCalcul
-    >
-  | undefined
+  SourceDonnéesImportation<InfoImporterJSON | InfoImporterFeuilleCalcul> | undefined
 >(() => {
   if (!origineImportation.value) return undefined;
 
   if (origineImportation.value === 'fichier') {
     if (!fichierImportation.value) throw new Error('Fichier importation non défini.');
     if (formatImportation.value === 'json') {
-      const source: automatisation.SourceDonnéesImportationFichier<automatisation.infoImporterJSON> =
-        {
-          typeSource: origineImportation.value,
-          adresseFichier: fichierImportation.value,
-          info: générerInfoJSON(),
-        };
+      const source: SourceDonnéesImportationFichier<InfoImporterJSON> = {
+        type: origineImportation.value,
+        adresseFichier: fichierImportation.value,
+        info: générerInfoJSON(),
+      };
       return source;
     } else {
-      const source: automatisation.SourceDonnéesImportationFichier<automatisation.infoImporterFeuilleCalcul> =
-        {
-          typeSource: origineImportation.value,
-          adresseFichier: fichierImportation.value,
-          info: générerInfoTableau(),
-        };
+      const source: SourceDonnéesImportationFichier<InfoImporterFeuilleCalcul> = {
+        type: origineImportation.value,
+        adresseFichier: fichierImportation.value,
+        info: générerInfoTableau(),
+      };
       return source;
     }
   } else {
     if (!urlImportation.value) throw new Error('URL importation non défini.');
     if (formatImportation.value === 'json') {
-      const source: automatisation.SourceDonnéesImportationURL<automatisation.infoImporterJSON> = {
-        typeSource: origineImportation.value,
+      const source: SourceDonnéesImportationURL<InfoImporterJSON> = {
+        type: origineImportation.value,
         url: urlImportation.value,
         info: générerInfoJSON(),
       };
       return source;
     } else {
       const urlRésolu = résoudreUrl(urlImportation.value);
-      const source: automatisation.SourceDonnéesImportationURL<automatisation.infoImporterFeuilleCalcul> =
-        {
-          typeSource: origineImportation.value,
-          url: urlRésolu,
-          info: générerInfoTableau(),
-        };
+      const source: SourceDonnéesImportationURL<InfoImporterFeuilleCalcul> = {
+        type: origineImportation.value,
+        url: urlRésolu,
+        info: générerInfoTableau(),
+      };
       return source;
     }
   }
@@ -511,10 +511,10 @@ const correspondancesImportationBienSpécifiées = computed(() => {
 
 // Options exportation
 const languesExportation = ref<string[]>();
-const formatDocExportation = ref<automatisation.formatTélécharger>();
+const formatDocExportation = ref<FormatTélécharger>();
 
 // Automatisation
-const fréquence = ref<automatisation.fréquence>();
+const fréquence = ref<Fréquence>();
 const dispositifAutomatisation = ref<string>();
 
 const aussiAjouterAutomatisation = ref<boolean>();

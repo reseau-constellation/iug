@@ -43,13 +43,13 @@ import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
-import type {types} from '@constl/ipa';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {watchEffect} from 'vue';
 import {utiliserConstellation} from '../utils';
 import SelecteurNuee from './SélecteurNuée.vue';
 import ChoisirStatut from '/@/components/communs/ChoisirStatut.vue';
 
+import type {StatutDonnées} from '@constl/interface/objets';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 
@@ -65,7 +65,7 @@ const dialogue = ref(false);
 
 // Statut
 const statut = suivre(constl.nuées.suivreStatut, {idNuée: computed(() => props.idNuee)});
-const statutChoisi = ref<types.schémaStatut>();
+const statutChoisi = ref<StatutDonnées>();
 watchEffect(() => {
   statutChoisi.value = statut.value;
 });
@@ -79,7 +79,7 @@ const enModification = ref(false);
 const sauvegarder = async () => {
   enModification.value = true;
   if (statutChoisi.value)
-    await constl.nuées.changerStatut({
+    await constl.nuées.sauvegarderStatut({
       idNuée: props.idNuee,
       statut: statutChoisi.value,
     });

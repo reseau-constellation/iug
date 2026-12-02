@@ -27,11 +27,10 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
 import {ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
+import type {SpécificationImporter} from '@constl/interface/automatisations';
 import {suivre} from '@constl/vue';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
@@ -44,7 +43,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const {mdAndUp} = useDisplay();
 
 const props = defineProps<{
-  specification: automatisation.SpécificationImporter;
+  specification: SpécificationImporter;
 }>();
 
 const constl = utiliserConstellation();

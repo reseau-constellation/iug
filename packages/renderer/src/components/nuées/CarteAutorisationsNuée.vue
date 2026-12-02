@@ -66,7 +66,9 @@
             <v-list-item
               v-bind="propsActivateur"
               :prepend-icon="
-                typeAutorisation === 'par invitation' ? 'mdi-account-plus-outline' : 'mdi-account-cancel-outline'
+                typeAutorisation === 'par invitation'
+                  ? 'mdi-account-plus-outline'
+                  : 'mdi-account-cancel-outline'
               "
             >
               {{
@@ -91,7 +93,11 @@
           </v-card>
         </v-dialog>
         <p
-          v-if="typeAutorisation === 'par invitation' ? !membresAcceptés?.length : !membresExclus?.length"
+          v-if="
+            typeAutorisation === 'par invitation'
+              ? !membresAcceptés?.length
+              : !membresExclus?.length
+          "
           class="text-h6 text-disabled text-center"
         >
           {{
@@ -172,25 +178,25 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Accès à la Nuée
-const monAutorisation = suivre(constl.nuées.suivrePermission, {idObjet: computed(() => props.idNuee)});
+const monAutorisation = suivre(constl.nuées.suivrePermission, {
+  idObjet: computed(() => props.idNuee),
+});
 
 // Autorisation
 const autorisationNuée = suivre(constl.nuées.suivreAutorisation, {
   idNuée: computed(() => props.idNuee),
 });
-const typeAutorisationNuée = computed(()=>
-  autorisationNuée.value?.type
-)
+const typeAutorisationNuée = computed(() => autorisationNuée.value?.type);
 const typeAutorisation = ref(typeAutorisationNuée.value);
 watchEffect(() => {
   typeAutorisation.value = autorisationNuée.value?.type;
 });
 
 const membresAcceptés = computed(() =>
-  autorisationNuée.value?.type === "par invitation" ? autorisationNuée.value.invités : undefined
+  autorisationNuée.value?.type === 'par invitation' ? autorisationNuée.value.invités : undefined,
 );
 const membresExclus = computed(() =>
-  autorisationNuée.value?.type === "ouverte" ? autorisationNuée.value.bloqués : undefined
+  autorisationNuée.value?.type === 'ouverte' ? autorisationNuée.value.bloqués : undefined,
 );
 
 const lorsqueMembresSélectionnés = async (membres: string[]) => {
@@ -237,6 +243,6 @@ const sauvegarder = async () => {
     await constl.nuées.modifierTypeAutorisation({
       idNuée: props.idNuee,
       type: typeAutorisation.value,
-    })
+    });
 };
 </script>

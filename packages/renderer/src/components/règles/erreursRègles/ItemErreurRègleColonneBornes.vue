@@ -43,8 +43,6 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {valid} from '@constl/ipa';
-
 import {suivre} from '@constl/vue';
 import {computed} from 'vue';
 
@@ -53,10 +51,11 @@ import {மொழிகளைப்_பயன்படுத்து, மொழ
 import NouvelleColonne from '/@/components/tableaux/NouvelleColonne.vue';
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {ErreurRègleBornesColonneInexistante} from '@constl/interface/règles';
 import {utiliserMonAutorisationRègleSourceErreur} from './utils';
 import {créerColonneTableau} from '/@/components/tableaux/utils';
 
-const props = defineProps<{idTableau: string; erreur: valid.erreurRègleBornesColonneInexistante}>();
+const props = defineProps<{idTableau: string; erreur: ErreurRègleBornesColonneInexistante}>();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
@@ -82,7 +81,7 @@ const monAutorisation = utiliserMonAutorisationRègleSourceErreur({
 const changerColonne = async (idCol: string) => {
   const {source} = props.erreur.règle;
   const {op} = props.erreur.règle.règle.règle.détails;
-  const nouvelleRègle: RègleBornes<valid.détailsRègleBornesDynamiqueColonne> = {
+  const nouvelleRègle: RègleBornes<DétailsRègleBornesDynamiqueColonne> = {
     type: 'bornes',
     détails: {
       type: 'dynamiqueColonne',

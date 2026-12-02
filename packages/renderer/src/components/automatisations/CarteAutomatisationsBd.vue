@@ -70,7 +70,7 @@ import {computed} from 'vue';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserConstellation} from '/@/components/utils';
 
-import type {automatisation as typeAutomatisation} from '@constl/ipa';
+import type {SpécificationExporter, SpécificationImporter} from '@constl/interface/automatisations';
 import CarteAutomatisationsObjet from './CarteAutomatisationsObjet.vue';
 import ItemAutomatisationExportation from './ItemAutomatisationExportation.vue';
 import ItemAutomatisationImportation from './ItemAutomatisationImportation.vue';
@@ -94,18 +94,20 @@ const tableauxBd = suivre(constl.bds.suivreTableaux, {
 });
 
 const automatisationsTableaux = computed(() => {
-  const idsÀInclure = (tableauxBd.value || []).filter(t => t.id).map(t => t.id);
+  const idsÀInclure = tableauxBd.value || [];
   return automatisations.value?.filter(a =>
-    idsÀInclure.includes(a.type === 'exportation' ? a.idObjet : a.idTableau),
+    idsÀInclure.includes(
+      a.type === 'exportation' ? a.idObjet : a.type === 'importation' ? a.idTableau : undefined,
+    ),
   );
 });
 
 const automatisationsImportationTableau = computed(() => {
   return (automatisationsTableaux.value?.filter(a => a.type === 'importation') ||
-    []) as typeAutomatisation.SpécificationImporter[];
+    []) as SpécificationImporter[];
 });
 const automatisationsExportationTableau = computed(() => {
   return (automatisationsTableaux.value?.filter(a => a.type === 'exportation') ||
-    []) as typeAutomatisation.SpécificationExporter[];
+    []) as SpécificationExporter[];
 });
 </script>

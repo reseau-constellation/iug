@@ -26,10 +26,15 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
+import type {Métadonnées} from '@constl/interface/objets';
 import {ref} from 'vue';
 
-const props = defineProps<{id: string; clef: string; val: types.élémentsBd; modifiable: boolean}>();
+const props = defineProps<{
+  id: string;
+  clef: string;
+  val: Métadonnées[string];
+  modifiable: boolean;
+}>();
 const émettre = defineEmits<{
   (é: 'modifiee', info: {clef: string; val: string}): void;
   (é: 'effacee'): void;

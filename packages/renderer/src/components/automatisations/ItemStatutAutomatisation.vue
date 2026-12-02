@@ -29,13 +29,12 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, onMounted, onUnmounted, ref} from 'vue';
 import {utiliserConstellation} from '../utils';
 import JetonFichierExportation from './JetonFichierExportation.vue';
 // import { choisirFichierSauvegarde } from '/@/utils';
+import type {SpécificationAutomatisation, ÉtatAutomatisation} from '@constl/interface/automatisations';
 import {utiliserDans} from './utils';
 
 const constl = utiliserConstellation();
@@ -45,8 +44,8 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const dans = utiliserDans({t});
 
 const props = defineProps<{
-  statut: automatisation.ÉtatAutomatisation;
-  spécification: automatisation.SpécificationAutomatisation;
+  statut: ÉtatAutomatisation;
+  spécification: SpécificationAutomatisation;
 }>();
 
 // Icône
@@ -112,7 +111,7 @@ const texteStatut = computed(() => {
         return 'automatisations.jetonStatut.erreur';
       }
     default:
-      throw new Error(props.statut);
+      throw new Error(props.statut.toString());
   }
 });
 

@@ -277,7 +277,7 @@ const retourActif = computed<{actif: boolean; visible: boolean}>(() => {
 
 // Catégorie
 const catégorieListe = ref(false);
-const catégorieBase = ref<variables.catégorieBaseVariables>();
+const catégorieBase = ref<CatégorieBaseVariabless>();
 const catégorie = computed<variables.catégorieVariables | undefined>(() => {
   if (!catégorieBase.value) return;
   return {type: catégorieListe.value ? 'liste' : 'simple', catégorie: catégorieBase.value};

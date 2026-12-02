@@ -80,7 +80,7 @@ const dialogue = ref(false);
 // Contrôles
 const mesNoms = suivre(constl.profil.suivreNoms, undefined, {});
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(mesNoms);
-const idDispositif = obt(constl.obtIdDispositif);
+const idDispositif = obt(constl.compte.obtIdDispositif);
 
 const erreurExportation = ref(false);
 

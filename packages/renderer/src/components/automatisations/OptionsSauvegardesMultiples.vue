@@ -117,7 +117,12 @@
   </v-expand-transition>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
+import type {
+  CopiesExportation,
+  CopiesExportationN,
+  CopiesExportationTemps,
+  FréquenceFixe,
+} from '@constl/interface/automatisations';
 import {எண்ணிக்கையை_கண்டுப்பிடி, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref, watchEffect} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -127,7 +132,7 @@ const {mdAndUp} = useDisplay();
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 const எண்ணிக்கை = எண்ணிக்கையை_கண்டுப்பிடி();
 
-const sauvegardes = defineModel<automatisation.copiesExportation>();
+const sauvegardes = defineModel<CopiesExportation>();
 
 const typeSauvegarde = ref<'n' | 'temps' | 'aucune'>(
   sauvegardes.value?.type ? sauvegardes.value.type : 'aucune',
@@ -140,14 +145,14 @@ const nSauvegardesTexte = ref(
 const nSauvegardes = computed(() => எண்ணிக்கை.எண்ணுக்கு({உரை: nSauvegardesTexte.value}));
 
 const nFréquenceTexte = ref(
-  sauvegardes.value?.type === 'temps' ? sauvegardes.value.temps.détails.n.toString() : '1',
+  sauvegardes.value?.type === 'temps' ? sauvegardes.value.temps.n.toString() : '1',
 );
 const nFréquence = computed(() => எண்ணிக்கை.எண்ணுக்கு({உரை: nFréquenceTexte.value}));
 
-const unitéFréquence = ref<automatisation.fréquenceFixe['détails']['unités']>(
-  sauvegardes.value?.type === 'temps' ? sauvegardes.value.temps.détails.unités : 'jours',
+const unitéFréquence = ref<FréquenceFixe['détails']['unités']>(
+  sauvegardes.value?.type === 'temps' ? sauvegardes.value.temps.unités : 'jours',
 );
-const optionsUnitésFréquence: automatisation.fréquenceFixe['détails']['unités'][] = [
+const optionsUnitésFréquence: FréquenceFixe['détails']['unités'][] = [
   'années',
   'mois',
   'semaines',
@@ -164,7 +169,7 @@ watchEffect(() => {
       sauvegardes.value = undefined;
       break;
     case 'n': {
-      const nouvelleValeur: automatisation.copiesExportationN = {
+      const nouvelleValeur: CopiesExportationN = {
         type: 'n',
         n: nSauvegardes.value,
       };
@@ -172,14 +177,11 @@ watchEffect(() => {
       break;
     }
     case 'temps': {
-      const nouvelleValeur: automatisation.copiesExportationTemps = {
+      const nouvelleValeur: CopiesExportationTemps = {
         type: 'temps',
         temps: {
-          type: 'fixe',
-          détails: {
-            unités: unitéFréquence.value,
-            n: nFréquence.value,
-          },
+          unités: unitéFréquence.value,
+          n: nFréquence.value,
         },
       };
       sauvegardes.value = nouvelleValeur;

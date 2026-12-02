@@ -1,4 +1,4 @@
-import { Oublier, RetourRecherche, RetourRechercheProfondeur } from '@constl/interface';
+import type {Oublier, RetourRecherche, RetourRechercheProfondeur} from '@constl/interface';
 import type {Constellation} from '@constl/ipa';
 import type {GestionnaireServeur} from '@constl/mandataire-electron-rendu';
 import type {கிளிமூக்கு as கிளிமூக்கு_வகை} from '@lassi-js/kilimukku';
@@ -57,22 +57,14 @@ export class MultiChercheur {
       requête: T;
       nOuProfondeur: number;
       réfRésultat: Ref;
-    }) => Promise<
-      | RetourRecherche
-      | RetourRechercheProfondeur
-      | undefined
-    >;
+    }) => Promise<RetourRecherche | RetourRechercheProfondeur | undefined>;
     fRechercheDéfaut?: ({
       nOuProfondeur,
       réfRésultat,
     }: {
       nOuProfondeur: number;
       réfRésultat: Ref;
-    }) => Promise<
-      | RetourRecherche
-      | RetourRechercheProfondeur
-      | undefined
-    >;
+    }) => Promise<RetourRecherche | RetourRechercheProfondeur | undefined>;
   }): Promise<void> {
     if (this.fOublierRecherche) {
       await this.fOublierRecherche();
@@ -99,9 +91,7 @@ export class MultiChercheur {
 
         if (retour) {
           fOublierRecherche = retour.oublier;
-          fChangerNOuProfondeur = vérifierSiParProfondeur(retour)
-            ? retour.profondeur
-            : retour.n;
+          fChangerNOuProfondeur = vérifierSiParProfondeur(retour) ? retour.profondeur : retour.n;
         }
       } else {
         if (fRechercheDéfaut) {
@@ -112,9 +102,7 @@ export class MultiChercheur {
 
           if (retour) {
             fOublierRecherche = retour.oublier;
-            fChangerNOuProfondeur = vérifierSiParProfondeur(retour)
-              ? retour.profondeur
-              : retour.n;
+            fChangerNOuProfondeur = vérifierSiParProfondeur(retour) ? retour.profondeur : retour.n;
           }
         } else {
           réfRésultat.value = [];
@@ -149,19 +137,19 @@ export const icôneObjet = (typeObjet?: string): string | undefined => {
   }
 };
 
-const préfixeÀTypeObjet : {[préfixe: string]: string}= {
-  variables: "variable",
-  motsClefs: "motClef",
-  bds: "bd",
-  projets: "projet",
-  nuées: "nuée",
-}
+const préfixeÀTypeObjet: {[préfixe: string]: string} = {
+  variables: 'variable',
+  motsClefs: 'motClef',
+  bds: 'bd',
+  projets: 'projet',
+  nuées: 'nuée',
+};
 
 export const typeObjetDId = (id: string): string | undefined => {
   const préfixe = id.startsWith('/constl/') ? id.split('/')[2] : undefined;
-  if (préfixe) return préfixeÀTypeObjet[préfixe]
+  if (préfixe) return préfixeÀTypeObjet[préfixe];
   return undefined;
-}
+};
 
 export const détecterLangue = async ({texte}: {texte: string}) => {
   const {francAll: francAllMin} = await import('franc-min');

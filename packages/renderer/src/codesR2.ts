@@ -1,4 +1,4 @@
-import { InvitationRejoindreCompte } from '@constl/interface/réseau';
+import type {InvitationRejoindreCompte} from '@constl/interface/réseau';
 import {isLoopback} from '@libp2p/utils';
 import {multiaddr} from '@multiformats/multiaddr';
 import type {JSONSchemaType} from 'ajv';
@@ -41,7 +41,7 @@ export const schémaCodeR2AjoutDispositif: JSONSchemaType<CodeR2AjoutDispositif>
       const: 'ajout dispositif',
     },
     invitation: {
-      type: "object",
+      type: 'object',
       properties: {
         idCompte: {
           type: 'string',
@@ -53,7 +53,7 @@ export const schémaCodeR2AjoutDispositif: JSONSchemaType<CodeR2AjoutDispositif>
           type: 'string',
         },
       },
-      required: ["codeSecret", "idCompte", "idPair"]
+      required: ['codeSecret', 'idCompte', 'idPair'],
     },
     adresses: {
       type: 'array',

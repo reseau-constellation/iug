@@ -26,7 +26,6 @@
   </v-select>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
 import {ref} from 'vue';
@@ -37,6 +36,7 @@ import {watchEffect} from 'vue';
 import ItemEcriture from './contribuer/nuchabäl/ItemÉcriture.vue';
 import JetonEcriture from './contribuer/nuchabäl/JetonÉcriture.vue';
 import NouvelleEcriture from './contribuer/nuchabäl/NouvelleÉcriture.vue';
+import { Suivi } from '@constl/interface';
 
 const émettre = defineEmits<{
   (é: 'selectionnee', args: {code?: string}): void;

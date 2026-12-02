@@ -18,12 +18,12 @@
   </template>
 </template>
 <script setup lang="ts">
-import type {types} from '@constl/ipa';
 import {computed, ref, watch} from 'vue';
 
+import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
 import SelecteurDate from './SélecteurDate.vue';
 
-const props = defineProps<{val?: types.élémentsBd; editable: boolean}>();
+const props = defineProps<{val?: DonnéesRangéeTableau[string]; editable: boolean}>();
 const émettre = defineEmits<{(é: 'modifiee', args: {val?: number}): void}>();
 
 const valValide = computed(() => {

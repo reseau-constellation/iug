@@ -55,11 +55,10 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {automatisation} from '@constl/ipa';
-
 import {ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
+import type {SpécificationExporter} from '@constl/interface/automatisations';
 import {obt, suivre} from '@constl/vue';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import deepEqual from 'deep-equal';
@@ -81,7 +80,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const {mdAndUp} = useDisplay();
 
 const props = defineProps<{
-  spécification: automatisation.SpécificationExporter;
+  spécification: SpécificationExporter;
   objetModifiable: boolean;
 }>();
 
@@ -91,7 +90,7 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Dispositif
-const monDispositif = obt(constl.obtIdDispositif);
+const monDispositif = obt(constl.compte.obtIdDispositif);
 
 // Statut
 const statuts = suivre(constl.automatisations.suivreÉtatAutomatisations);
@@ -106,8 +105,8 @@ const inclureDocuments = ref(props.spécification.inclureDocuments);
 const copies = ref(props.spécification.copies);
 const dispositifs = ref(props.spécification.dispositifs);
 
-const spécificationExportation = computed<automatisation.SpécificationExporter>(() => {
-  const spécification: automatisation.SpécificationExporter = {
+const spécificationExportation = computed<SpécificationExporter>(() => {
+  const spécification: SpécificationExporter = {
     id: props.spécification.id,
     type: 'exportation',
     fréquence: fréquence.value,

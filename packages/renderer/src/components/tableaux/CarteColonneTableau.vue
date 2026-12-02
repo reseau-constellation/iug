@@ -166,8 +166,8 @@ import NouvelleRegle from '/@/components/règles/NouvelleRègle.vue';
 import JetonVariable from '/@/components/variables/JetonVariable.vue';
 import SelecteurVariable from '/@/components/variables/SélecteurVariable.vue';
 
+import type {RègleColonne, RègleVariable, RègleVariableAvecId} from '@constl/interface/règles';
 import {utiliserConstellation} from '../utils';
-import { RègleColonne, RègleVariable, RègleVariableAvecId } from '@constl/interface/règles';
 
 const props = defineProps<{
   permissionModifier: boolean;

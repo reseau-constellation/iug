@@ -1,8 +1,12 @@
 import {suivre} from '@constl/vue';
 import {computed, type ComputedRef, isRef, type MaybeRef, ref} from 'vue';
 
+import type {
+  ErreurRègleBornesColonneInexistante,
+  ErreurRègleBornesVariableNonPrésente,
+  ErreurRègleCatégoriqueColonneInexistante,
+} from '@constl/interface/règles';
 import {utiliserConstellation} from '/@/components/utils';
-import { ErreurRègleBornesColonneInexistante, ErreurRègleBornesVariableNonPrésente, ErreurRègleCatégoriqueColonneInexistante } from '@constl/interface/règles';
 
 export const utiliserMonAutorisationRègleSourceErreur = ({
   erreur,

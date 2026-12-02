@@ -14,7 +14,7 @@
   </v-chip>
 </template>
 <script setup lang="ts">
-import {rechercher, suivre} from '@constl/vue';
+import {suivre} from '@constl/vue';
 import {computed} from 'vue';
 
 import {utiliserConstellation} from '/@/components/utils';
@@ -27,9 +27,8 @@ const constl = utiliserConstellation();
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Réplications
-const {résultats: réplications} = rechercher(constl.réseau.suivreRéplications, {
+const réplications = suivre(constl.favoris.suivreRéplications, {
   idObjet: computed(() => props.id),
-  profondeur: 5,
 });
 const nRéplicationsDispositifs = computed(() => {
   return réplications.value?.dispositifs.length || 0;
