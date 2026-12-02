@@ -95,7 +95,7 @@ const émettre = defineEmits<{
   (é: 'modifiee', args: {val?: DonnéesRangéeTableau[string] | File}): void;
 }>();
 
-const catégorieFinale = computed<CatégorieBaseVariabless | undefined>(() => {
+const catégorieFinale = computed<CatégorieBaseVariables | undefined>(() => {
   if (props.categorie) return props.categorie;
   else return devinerCatégorie(props.val);
 });

@@ -146,8 +146,6 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {variables} from '@constl/ipa';
-
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
@@ -163,6 +161,8 @@ import {icôneCatégorieVariable} from '/@/components/variables/utils';
 
 import {utiliserConstellation} from '../utils';
 import {catégoriesBase} from './utils';
+import { RègleVariableAvecId, RègleVariable } from '@constl/interface/règles';
+import { CatégorieBaseVariables, CatégorieVariable } from '@constl/interface/variables';
 
 const émettre = defineEmits<{(é: 'nouvelle', id: string): void}>();
 
@@ -277,8 +277,8 @@ const retourActif = computed<{actif: boolean; visible: boolean}>(() => {
 
 // Catégorie
 const catégorieListe = ref(false);
-const catégorieBase = ref<CatégorieBaseVariabless>();
-const catégorie = computed<variables.catégorieVariables | undefined>(() => {
+const catégorieBase = ref<CatégorieBaseVariables>();
+const catégorie = computed<CatégorieVariable | undefined>(() => {
   if (!catégorieBase.value) return;
   return {type: catégorieListe.value ? 'liste' : 'simple', catégorie: catégorieBase.value};
 });

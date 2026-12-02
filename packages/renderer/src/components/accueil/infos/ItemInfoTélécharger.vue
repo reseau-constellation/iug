@@ -147,7 +147,7 @@ const avantages: {
 ];
 
 // Options connexion
-const dispositifs = suivre(constl.services.dispositifs.suivreInfoDispositif);
+const dispositifs = suivre(constl.services.dispositifs.suivreInfosDispositifs);
 const connectéÀAuMoinsUnOrdi = computed(() => {
   return (
     dispositifs.value &&

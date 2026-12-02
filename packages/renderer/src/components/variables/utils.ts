@@ -1,6 +1,6 @@
-import type {variables} from '@constl/ipa';
+import { CatégorieBaseVariables, CatégorieVariable } from "@constl/interface/variables";
 
-export const catégoriesBase: CatégorieBaseVariabless[] = [
+export const catégoriesBase: CatégorieBaseVariables[] = [
   'numérique',
   'horoDatage',
   'intervaleTemps',
@@ -14,7 +14,7 @@ export const catégoriesBase: CatégorieBaseVariabless[] = [
   'fichier',
 ];
 
-export const icôneCatégorieVariable = (catégorie: variables.catégorieVariables): string => {
+export const icôneCatégorieVariable = (catégorie: CatégorieVariable): string => {
   if (catégorie.type === 'simple') {
     switch (catégorie.catégorie) {
       case 'numérique':
