@@ -50,6 +50,7 @@ import SelecteurNuee from './SélecteurNuée.vue';
 import ChoisirStatut from '/@/components/communs/ChoisirStatut.vue';
 
 import type {StatutDonnées} from '@constl/interface/objets';
+import {deepEqual} from 'node:assert';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 
@@ -65,15 +66,15 @@ const dialogue = ref(false);
 
 // Statut
 const statut = suivre(constl.nuées.suivreStatut, {idNuée: computed(() => props.idNuee)});
+const idNouvelle = ref<string>(); // À faire
 const statutChoisi = ref<StatutDonnées>();
+
 watchEffect(() => {
   statutChoisi.value = statut.value;
+  if (statut.value?.statut === 'obsolète') idNouvelle.value = statut.value.idNouvelle;
 });
 const modifié = computed(() => {
-  return (
-    statut.value?.statut !== statutChoisi.value?.statut ||
-    statut.value?.idNouvelle !== statutChoisi.value?.idNouvelle
-  );
+  return deepEqual(statut.value, statutChoisi.value);
 });
 const enModification = ref(false);
 const sauvegarder = async () => {

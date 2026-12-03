@@ -32,11 +32,11 @@ import {ref} from 'vue';
 
 import {utiliserNuchabäl} from '../utils';
 
+import type {Suivi} from '@constl/interface';
 import {watchEffect} from 'vue';
 import ItemEcriture from './contribuer/nuchabäl/ItemÉcriture.vue';
 import JetonEcriture from './contribuer/nuchabäl/JetonÉcriture.vue';
 import NouvelleEcriture from './contribuer/nuchabäl/NouvelleÉcriture.vue';
-import { Suivi } from '@constl/interface';
 
 const émettre = defineEmits<{
   (é: 'selectionnee', args: {code?: string}): void;

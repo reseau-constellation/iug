@@ -117,10 +117,10 @@ import VCodeBlock from '@wdns/vue-code-block';
 import BtnRetour from '/@/components/communs/BtnRetour.vue';
 import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
 
+import type {SchémaBd} from '@constl/interface/bds';
 import {utiliserConstellation} from '../utils';
 import DialogueLicence from '/@/components/licences/DialogueLicence.vue';
 import {GABARIT_CODE} from '/@/consts';
-import { SchémaBd } from '@constl/interface/bds';
 
 const constl = utiliserConstellation();
 
@@ -313,9 +313,7 @@ ${t.cols.map(c => générerCodeSpécificationCol(c)).join('\n')}
     .join('\n');
 });
 
-const générerCodeSpécificationCol = (
-  col: SchémaBd['tableaux'][0]['cols'][0],
-): string => {
+const générerCodeSpécificationCol = (col: SchémaBd['tableaux'][0]['cols'][0]): string => {
   return `
 {
   idColonne: ${col.idColonne};

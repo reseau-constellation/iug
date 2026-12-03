@@ -58,7 +58,7 @@ import {மொழியாக்கத்தைப்_பயன்படுத�
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
-import {rechercher} from '@constl/vue';
+import {suivre} from '@constl/vue';
 import {utiliserConstellation} from '../utils';
 import ItemBd from '/@/components/bds/ItemBd.vue';
 import NouvelleBd from '/@/components/bds/NouvelleBd.vue';
@@ -73,7 +73,7 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Bds
-const {résultats: bdsDeNuée} = rechercher(constl.nuées.suivreBdsCorrespondantes, {
+const bdsDeNuée = suivre(constl.nuées.suivreBds, {
   idNuée: computed(() => props.idNuee),
 });
 </script>

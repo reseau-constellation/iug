@@ -159,10 +159,10 @@ import NouvelleRegle from '/@/components/règles/NouvelleRègle.vue';
 import {v4 as uuidv4} from 'uuid';
 import {icôneCatégorieVariable} from '/@/components/variables/utils';
 
+import type {RègleVariable, RègleVariableAvecId} from '@constl/interface/règles';
+import type {CatégorieBaseVariables, CatégorieVariable} from '@constl/interface/variables';
 import {utiliserConstellation} from '../utils';
 import {catégoriesBase} from './utils';
-import { RègleVariableAvecId, RègleVariable } from '@constl/interface/règles';
-import { CatégorieBaseVariables, CatégorieVariable } from '@constl/interface/variables';
 
 const émettre = defineEmits<{(é: 'nouvelle', id: string): void}>();
 

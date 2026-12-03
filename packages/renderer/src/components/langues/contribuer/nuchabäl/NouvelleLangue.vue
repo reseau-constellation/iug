@@ -307,6 +307,17 @@ import SelecteurEcriture from '/@/components/langues/SélecteurÉcriture.vue';
 import {détecterLangue, utiliserNuchabäl} from '/@/components/utils';
 
 import type {Suivi} from '@constl/interface';
+import {
+  Kel,
+  runukRucheelRajilanïkChabäl,
+  runukRucheelRubiChabäl,
+  runukRucheelRunukChabäl,
+  runukRucheelRunukGlChabäl,
+  runukRucheelRunukI1Chabäl,
+  runukRucheelRunukI2Chabäl,
+  runukRucheelRunukI3Chabäl,
+  runukRucheelRutzibanemChabäl,
+} from '@lassi-js/kel';
 import {ouvrirLien} from '/@/utils';
 
 const nuchabäl = utiliserNuchabäl();
@@ -555,18 +566,19 @@ const prêtÀSuggérer = computed(() => {
   return undefined;
 });
 const créerSuggestion = async () => {
+  if (!(nuchabäl instanceof Kel)) throw new Error('`Kel` non disponible.');
   const vals = prêtÀSuggérer.value;
   if (!vals) return;
   suggestionEnCours.value = true;
   await nuchabäl.tachilabejChabäl({
-    rubiChabäl: vals.nom,
-    runukChabäl: vals.code,
-    rutzibanemChabäl: vals.écriture,
-    rajilanïkChabäl: vals.numération,
-    gl: vals.codeGl,
-    i1: vals.codeI1,
-    i2: vals.codeI2,
-    i3: vals.codeI3,
+    [runukRucheelRunukChabäl]: vals.nom,
+    [runukRucheelRajilanïkChabäl]: vals.code,
+    [runukRucheelRubiChabäl]: vals.écriture,
+    [runukRucheelRutzibanemChabäl]: vals.numération,
+    [runukRucheelRunukGlChabäl]: vals.codeGl,
+    [runukRucheelRunukI1Chabäl]: vals.codeI1,
+    [runukRucheelRunukI2Chabäl]: vals.codeI2,
+    [runukRucheelRunukI3Chabäl]: vals.codeI3,
   });
   suggérer({code: vals.code});
 };

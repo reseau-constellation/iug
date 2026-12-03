@@ -99,7 +99,7 @@ const copier = async () => {
   const idCopie =
     typeCopie.value === 'indépendante'
       ? await constl.nuées.copierNuée({idNuée: props.idNuee})
-      : await constl.nuées.créerNuée({nuéeParent: props.idNuee});
+      : await constl.nuées.créerNuée({parent: props.idNuee});
   copieEnCours.value = false;
   dialogue.value = false;
   if (ouvrirCopie.value) {

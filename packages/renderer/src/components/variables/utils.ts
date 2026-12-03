@@ -1,4 +1,4 @@
-import { CatégorieBaseVariables, CatégorieVariable } from "@constl/interface/variables";
+import type {CatégorieBaseVariables, CatégorieVariable} from '@constl/interface/variables';
 
 export const catégoriesBase: CatégorieBaseVariables[] = [
   'numérique',

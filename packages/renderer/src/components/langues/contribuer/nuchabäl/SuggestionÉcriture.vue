@@ -1,12 +1,12 @@
 <template>
   <item-ecriture
-    :nom="suggestion.பரிந்துரை.rubiTzib"
-    :code="suggestion.பரிந்துரை.runukTzib"
-    :direction="suggestion.பரிந்துரை.rucholanemTzib"
+    :nom="suggestion.பரிந்துரை[runukRucheelRubiTzib]"
+    :code="suggestion.பரிந்துரை[runukRucheelRunukTzib]"
+    :direction="suggestion.பரிந்துரை[runukRucheelRucholanemTzib]"
     ,
-    :numeration="suggestion.பரிந்துரை.rajilanïkTzib"
+    :numeration="suggestion.பரிந்துரை[runukRucheelRajilanïkTzib]"
   >
-    {{ t('nuchabäl.suggestion.par') }} <jeton-membre :compte="suggestion.பங்கேற்பாளர்" />
+    {{ t('nuchabäl.suggestion.par') }} <jeton-membre :compte="suggestion.பங்கேற்பாளர்கள்[0]" />
   </item-ecriture>
 </template>
 <script setup lang="ts">
@@ -15,7 +15,13 @@ import {மொழியாக்கத்தைப்_பயன்படுத�
 import ItemEcriture from './ItemÉcriture.vue';
 import JetonMembre from '/@/components/membres/JetonMembre.vue';
 
-import type {RucholajEtamabälTzibanem} from 'nuchabal';
+import {
+  runukRucheelRajilanïkTzib,
+  runukRucheelRubiTzib,
+  runukRucheelRucholanemTzib,
+  runukRucheelRunukTzib,
+  type RucholajEtamabälTzibanem,
+} from '@lassi-js/kel';
 
 defineProps<{suggestion: பிணையம்_பரிந்துரை<RucholajEtamabälTzibanem>}>();
 

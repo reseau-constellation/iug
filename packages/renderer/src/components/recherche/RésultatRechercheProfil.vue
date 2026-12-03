@@ -42,11 +42,15 @@ import {மொழிகளைப்_பயன்படுத்து} from '@la
 
 import {utiliserConstellation} from '/@/components/utils';
 
+import type {
+  InfoRésultatTexte,
+  InfoRésultatVide,
+  RésultatRecherche,
+} from '@constl/interface/recherche';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import JetonContactMembre from '../membres/JetonContactMembre.vue';
 import TexteSurligneRecherche from './TexteSurlignéRecherche.vue';
 import ImageProfil from '/@/components/communs/ImageProfil.vue';
-import { RésultatRecherche, InfoRésultatTexte, InfoRésultatVide } from '@constl/interface/recherche';
 
 const props = defineProps<{
   résultat: RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>;

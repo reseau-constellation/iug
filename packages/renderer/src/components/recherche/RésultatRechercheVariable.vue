@@ -44,12 +44,16 @@ import {மொழிகளைப்_பயன்படுத்து} from '@la
 import AuteursObjet from '/@/components/communs/AuteursObjet.vue';
 import JetonIdObjet from '/@/components/communs/JetonIdObjet.vue';
 
+import type {
+  InfoRésultatTexte,
+  InfoRésultatVide,
+  RésultatRecherche,
+} from '@constl/interface/recherche';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import TexteTronque from '../communs/TexteTronqué.vue';
 import TexteSurligneRecherche from './TexteSurlignéRecherche.vue';
 import {utiliserConstellation} from '/@/components/utils';
 import {icôneCatégorieVariable} from '/@/components/variables/utils';
-import { RésultatRecherche, InfoRésultatTexte, InfoRésultatVide } from '@constl/interface/recherche';
 
 const props = defineProps<{
   résultat: RésultatRecherche<InfoRésultatTexte | InfoRésultatVide>;

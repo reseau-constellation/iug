@@ -220,6 +220,15 @@ import {direction as détecterDirection} from 'direction';
 import {utiliserNuchabäl} from '/@/components/utils';
 import {couper, ouvrirLien} from '/@/utils';
 
+import type {Suivi} from '@constl/interface';
+import {
+  Kel,
+  runukRucheelRajilanïkTzib,
+  runukRucheelRubiTzib,
+  runukRucheelRucholanemTzib,
+  runukRucheelRunukTzib,
+  runukRucheelRutzibTzib,
+} from '@lassi-js/kel';
 import ItemNumeration from '/@/components/langues/ItemNumération.vue';
 import JetonNumeration from '/@/components/langues/JetonNumération.vue';
 import NouvelleNumeration from '/@/components/langues/contribuer/ennikkai/NouvelleNumération.vue';
@@ -378,15 +387,17 @@ const prêtÀSuggérer = computed(() => {
   return undefined;
 });
 const créerSuggestion = async () => {
+  if (!(nuchabäl instanceof Kel)) throw new Error('`Kel` non disponible.');
+
   const vals = prêtÀSuggérer.value;
   if (!vals) return;
   suggestionEnCours.value = true;
   await nuchabäl.tachilabejTzibanem({
-    runukTzib: vals.code,
-    rajilanïkTzib: vals.numération,
-    rubiTzib: vals.nom,
-    rucholanemTzib: vals.direction,
-    rutzibTzib: vals.expré,
+    [runukRucheelRunukTzib]: vals.code,
+    [runukRucheelRajilanïkTzib]: vals.numération,
+    [runukRucheelRubiTzib]: vals.nom,
+    [runukRucheelRucholanemTzib]: vals.direction,
+    [runukRucheelRutzibTzib]: vals.expré,
   });
   suggérer({code: vals.code});
   fermer();

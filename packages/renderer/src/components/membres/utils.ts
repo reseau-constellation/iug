@@ -40,14 +40,10 @@ export const utiliserNomEtTypeDispositif = ({
 
   const monCompte = suivre(constl.compte.suivreIdCompte);
 
-  const nomEtType = suivre(
-    // @ts-expect-error Je ne sais pas comment régler ça...
-    constl.suivreNomDispositif,
-    {
-      idCompte: computed(() => unref(idCompte) || monCompte.value),
-      idDispositif,
-    },
-  );
+  const nomEtType = suivre(constl.services.dispositifs.suivreInfoDispositif, {
+    idCompte: computed(() => unref(idCompte) || monCompte.value),
+    idDispositif,
+  });
 
   const nomDispositif = computed(() => {
     if (!nomEtType.value) return undefined;

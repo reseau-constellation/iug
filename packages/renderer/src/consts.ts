@@ -14,4 +14,6 @@ export const MAX_TAILLE_IMAGE = 500 * 1000; // 500 kilooctets
 export const GABARIT_CODE =
   'https://github.com/reseau-constellation/gabarits/archive/refs/heads/main.zip';
 
-export const ID_KILIMUKKU_INTERFACE = '/orbitdb/zdpuB2TS5hMwjrYKmCife6WxBFUAG4JiUfR9zct9s8FnH278n';
+// À faire : mettre la vraie valeur
+export const ID_KILIMUKKU_INTERFACE =
+  '/constl/nuées/orbitdb/zdpuB2TS5hMwjrYKmCife6WxBFUAG4JiUfR9zct9s8FnH278n';

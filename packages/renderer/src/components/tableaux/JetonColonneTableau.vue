@@ -7,6 +7,7 @@
   </v-chip>
 </template>
 <script setup lang="ts">
+import type {InfoColonne} from '@constl/interface/tableaux';
 import {suivre} from '@constl/vue';
 import {மொழிகளைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';

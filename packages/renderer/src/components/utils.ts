@@ -1,10 +1,13 @@
 import type {Oublier, RetourRecherche, RetourRechercheProfondeur} from '@constl/interface';
 import type {Constellation} from '@constl/ipa';
 import type {GestionnaireServeur} from '@constl/mandataire-electron-rendu';
+import type {Kel} from '@lassi-js/kel';
+import type {கிளிக்கை} from '@lassi-js/kilikkai';
 import type {கிளிமூக்கு as கிளிமூக்கு_வகை} from '@lassi-js/kilimukku';
 import type {Nuchabäl} from 'nuchabal';
 import {type Ref} from 'vue';
 
+import type {எண்ணிக்கை} from 'ennikkai';
 import {inject, onUnmounted, ref, watch, watchEffect} from 'vue';
 
 export const utiliserConstellation = (): Constellation => {
@@ -25,10 +28,16 @@ export const கிளிமூக்கு = (): கிளிமூக்கு
   throw new Error("Kilimukku n'est pas trouvable.");
 };
 
-export const utiliserNuchabäl = (): Nuchabäl => {
-  const nuchabäl = inject<Nuchabäl>("nuch'ab'äl");
+export const utiliserNuchabäl = (): Nuchabäl | Kel => {
+  const nuchabäl = inject<Kel>('kel') || inject<Nuchabäl>("nuch'ab'äl");
   if (nuchabäl) return nuchabäl;
   throw new Error("Nuchab'äl n'est pas trouvable.");
+};
+
+export const utiliserஎண்ணிக்கை = (): கிளிக்கை | எண்ணிக்கை => {
+  const எண்ணிக்கை_ = inject<கிளிக்கை>('கிளிக்கை') || inject<எண்ணிக்கை>('எண்ணிக்கை');
+  if (எண்ணிக்கை_) return எண்ணிக்கை_;
+  throw new Error("எண்ணிக்கை n'est pas trouvable.");
 };
 
 export class MultiChercheur {

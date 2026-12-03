@@ -1,12 +1,12 @@
 import type {Browser, ElectronApplication, Page} from 'playwright';
 import {chromium, _electron as electron, firefox, webkit} from 'playwright';
 
-import {dossiers} from '@constl/utils-tests';
+import {dossierTempo} from '@constl/utils-tests';
 import {Nuchabäl} from 'nuchabal';
 import path, {dirname} from 'path';
 import {fileURLToPath} from 'url';
 
-const nuchabäl = new Nuchabäl({});
+const nuchabäl = new Nuchabäl();
 
 export const surÉlectron = async (): Promise<{
   appli: ElectronApplication;
@@ -14,7 +14,7 @@ export const surÉlectron = async (): Promise<{
   fermer: () => Promise<void>;
 }> => {
   // Utiliser un dossier temporaire pour le compte Constellation dans les tests
-  const {dossier, fEffacer} = await dossiers.dossierTempo();
+  const {dossier, effacer} = await dossierTempo();
 
   // Inclure {...process.env} est nécessaire pour les tests sur Linux
   const appli = await electron.launch({
@@ -27,7 +27,7 @@ export const surÉlectron = async (): Promise<{
     try {
       await appli.close();
     } finally {
-      fEffacer?.();
+      effacer?.();
     }
   };
 

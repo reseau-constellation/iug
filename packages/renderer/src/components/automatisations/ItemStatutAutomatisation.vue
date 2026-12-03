@@ -34,7 +34,10 @@ import {computed, onMounted, onUnmounted, ref} from 'vue';
 import {utiliserConstellation} from '../utils';
 import JetonFichierExportation from './JetonFichierExportation.vue';
 // import { choisirFichierSauvegarde } from '/@/utils';
-import type {SpécificationAutomatisation, ÉtatAutomatisation} from '@constl/interface/automatisations';
+import type {
+  SpécificationAutomatisation,
+  ÉtatAutomatisation,
+} from '@constl/interface/automatisations';
 import {utiliserDans} from './utils';
 
 const constl = utiliserConstellation();

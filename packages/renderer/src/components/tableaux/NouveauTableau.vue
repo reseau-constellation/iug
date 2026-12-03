@@ -97,14 +97,14 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import type {tableaux as tblx} from '@constl/ipa';
-
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {v4 as uuidv4} from 'uuid';
 
+import type {RègleVariable} from '@constl/interface/règles';
+import type {InfoColonne} from '@constl/interface/tableaux';
 import NouvelleColonne from './NouvelleColonne.vue';
 import BtnRetour from '/@/components/communs/BtnRetour.vue';
 import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
@@ -116,7 +116,7 @@ const émettre = defineEmits<{
     é: 'sauvegarder',
     args: {
       noms: {[langue: string]: string};
-      cols: {info: tblx.InfoCol; règles: RègleVariable[]}[];
+      cols: {info: InfoColonne; règles: RègleVariable[]}[];
     },
   ): void;
 }>();
@@ -206,7 +206,7 @@ const ajusterNoms = (nms: {[lng: string]: string}) => {
 };
 
 // Colonnes
-const colonnes = ref<{info: tblx.InfoCol; règles: RègleVariable[]}[]>([]);
+const colonnes = ref<{info: InfoColonne; règles: RègleVariable[]}[]>([]);
 const ajouterColonne = ({
   idVariable,
   idColonne,

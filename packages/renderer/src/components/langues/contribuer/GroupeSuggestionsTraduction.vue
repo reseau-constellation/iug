@@ -26,7 +26,10 @@
       :key="sugg.அடையாளம்"
       @click="() => {}"
     >
-      <jeton-membre v-for="contributrice in sugg.பங்கேற்பாளர்கள்" :compte="contributrice" />
+      <jeton-membre
+        v-for="contributrice in sugg.பங்கேற்பாளர்கள்"
+        :compte="contributrice"
+      />
       <v-chip
         class="ma-2"
         variant="outlined"

@@ -10,13 +10,16 @@ allowBuilds:
 blockExoticSubdeps: false
 
 minimumReleaseAgeExclude:
-  - '@lassi-js/kilimukku-vue@3.0.0'
-  - ennikkai@3.0.0
+  - '@lassi-js/kilimukku-vue@3.0.0 || 3.1.0'
+  - ennikkai@3.0.0 || 3.1.0
   - '@constl/ipa@2.0.6'
   - '@constl/mandataire-electron-principal@4.0.0'
   - '@constl/mandataire-electron-rendu@4.0.0'
   - '@constl/mandataire@3.3.3'
   - '@constl/serveur@3.0.0'
+  - '@lassi-js/kel@0.0.1'
+  - nuchabal@4.1.0
+  - '@lassi-js/kilikkai@0.0.1'
 
 overrides:
   magic-string: "0.30.15"

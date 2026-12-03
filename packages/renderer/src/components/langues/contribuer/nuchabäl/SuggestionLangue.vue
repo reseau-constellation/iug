@@ -1,17 +1,17 @@
 <template>
   <item-langue
-    :nom="suggestion.பரிந்துரை.rubiChabäl"
-    :code="suggestion.பரிந்துரை.runukChabäl"
-    :écriture="suggestion.பரிந்துரை.rutzibanemChabäl"
-    :numération="suggestion.பரிந்துரை.rajilanïkChabäl"
+    :nom="suggestion.பரிந்துரை[runukRucheelRubiChabäl]"
+    :code="suggestion.பரிந்துரை[runukRucheelRunukChabäl]"
+    :écriture="suggestion.பரிந்துரை[runukRucheelRutzibanemChabäl]"
+    :numération="suggestion.பரிந்துரை[runukRucheelRajilanïkChabäl]"
     :codes="{
-      i1: suggestion.பரிந்துரை.i1,
-      i2: suggestion.பரிந்துரை.i2,
-      i3: suggestion.பரிந்துரை.i3,
-      gl: suggestion.பரிந்துரை.gl,
+      i1: suggestion.பரிந்துரை[runukRucheelRunukI1Chabäl],
+      i2: suggestion.பரிந்துரை[runukRucheelRunukI2Chabäl],
+      i3: suggestion.பரிந்துரை[runukRucheelRunukI3Chabäl],
+      gl: suggestion.பரிந்துரை[runukRucheelRunukGlChabäl],
     }"
   >
-    {{ t('nuchabäl.suggestion.par') }} <jeton-membre :compte="suggestion.பங்கேற்பாளர்" />
+    {{ t('nuchabäl.suggestion.par') }} <jeton-membre :compte="suggestion.பங்கேற்பாளர்கள்[0]" />
   </item-langue>
 </template>
 <script setup lang="ts">
@@ -20,7 +20,17 @@ import {மொழியாக்கத்தைப்_பயன்படுத�
 import ItemLangue from './ItemLangue.vue';
 import JetonMembre from '/@/components/membres/JetonMembre.vue';
 
-import type {RucholajEtamabälChabäl} from 'nuchabal';
+import {
+  runukRucheelRajilanïkChabäl,
+  runukRucheelRubiChabäl,
+  runukRucheelRunukChabäl,
+  runukRucheelRunukGlChabäl,
+  runukRucheelRunukI1Chabäl,
+  runukRucheelRunukI2Chabäl,
+  runukRucheelRunukI3Chabäl,
+  runukRucheelRutzibanemChabäl,
+  type RucholajEtamabälChabäl,
+} from '@lassi-js/kel';
 
 defineProps<{suggestion: பிணையம்_பரிந்துரை<RucholajEtamabälChabäl>}>();
 

@@ -164,19 +164,21 @@ import {type எண்_வகை} from 'ennikkai';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
-import {எண்ணிக்கையை_கண்டுப்பிடி, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
+import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 
 import ItemBaseNumeration from './ItemBaseNumération.vue';
 
 import {ouvrirLien} from '/@/utils';
 
+import {கிளிக்கை} from '@lassi-js/kilikkai';
 import {watchEffect} from 'vue';
+import {utiliserஎண்ணிக்கை} from '/@/components/utils.ts';
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 const {mdAndUp} = useDisplay();
 
-const எண்ணிக்கை = எண்ணிக்கையை_கண்டுப்பிடி();
+const எண்ணிக்கை = utiliserஎண்ணிக்கை();
 
 defineEmits<{
   (e: 'suggestion', code: {système: string}): void;
@@ -259,6 +261,7 @@ const prêtÀAjouter = computed(() => {
 });
 
 const proposer = async () => {
+  if (!(எண்ணிக்கை instanceof கிளிக்கை)) throw new Error('`கிளிக்கை` non configuré.');
   const vals = prêtÀAjouter.value;
   if (vals) {
     suggestionEnCours.value = true;

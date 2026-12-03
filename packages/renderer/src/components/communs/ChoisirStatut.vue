@@ -64,7 +64,7 @@ watchEffect(() => {
 });
 
 watchEffect(() => {
-  if (statut.value === 'obsolète') idNouvelle.value = undefined;
+  if (statut.value !== 'obsolète') idNouvelle.value = undefined;
 });
 
 watchEffect(() => {
