@@ -47,6 +47,7 @@
               <NouvelleRegle
                 :source="{
                   type: 'tableau',
+                  idStructure,
                   idTableau,
                 }"
                 :categorie-variable="catégorieBaseVariableChoisie"
@@ -132,7 +133,8 @@ import ItemRegleColonne from '/@/components/règles/ItemRègleColonne.vue';
 import NouvelleRegle from '/@/components/règles/NouvelleRègle.vue';
 
 const props = defineProps<{
-  idTableau?: string;
+  idStructure: string;
+  idTableau: string;
   idVariable?: string;
   idColonne?: string;
   variablesInterdites?: string[];

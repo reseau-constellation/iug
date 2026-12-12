@@ -18,7 +18,7 @@
       hide-details
     >
       <template #selection="{item}">
-        <jeton-tableau :id="item.value" />
+        <jeton-tableau :idTableau="item.value" />
       </template>
       <template #item="{item, props: propsItem}">
         <item-tableau
@@ -42,7 +42,7 @@ import {utiliserConstellation} from '../utils';
 
 const props = defineProps<{idBd?: string}>();
 const émettre = defineEmits<{
-  (é: 'selectionne', idTableau?: string): void;
+  (é: 'selectionne', idStructure: string, idTableau?: string): void;
 }>();
 
 const constl = utiliserConstellation();

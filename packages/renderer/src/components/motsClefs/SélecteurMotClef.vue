@@ -79,7 +79,7 @@ watchEffect(() => {
 
 // Contrôles recherche
 const requête = ref('');
-const {résultats, onTravaille} = rechercher(constl.motClefs.recherche.selonTexte, {
+const {résultats, onTravaille} = rechercher(constl.motsClefs.recherche.selonTexte, {
   texte: requête,
 });
 </script>

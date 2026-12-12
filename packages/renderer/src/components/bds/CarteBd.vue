@@ -160,10 +160,11 @@
       :titre="t('bds.tableaux')"
       :en-attente="!tableaux"
     />
-    <ItemTableau
+    <ItemTableauBd
       v-for="tableau in tableaux"
-      :id="tableau"
       :key="tableau"
+      :idBd="id"
+      :idTableau="tableau"
     />
     <v-skeleton-loader
       v-if="!tableaux"
@@ -198,7 +199,7 @@ import CarteReplicationsObjet from '/@/components/épingles/CarteRéplicationsOb
 
 import ItemMotClef from '/@/components/motsClefs/ItemMotClef.vue';
 import JetonMotClef from '/@/components/motsClefs/JetonMotClef.vue';
-import ItemTableau from '/@/components/tableaux/ItemTableau.vue';
+import ItemTableauBd from '/@/components/tableaux/ItemTableauBd.vue';
 import ItemVariable from '/@/components/variables/ItemVariable.vue';
 import JetonVariable from '/@/components/variables/JetonVariable.vue';
 

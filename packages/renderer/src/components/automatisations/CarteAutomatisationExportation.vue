@@ -37,7 +37,7 @@
         />
         <division-carte :titre="t('automatisations.exportation.sousSections.format')" />
         <OptionsFormatExportation v-model="formatDoc" />
-        <OptionsLanguesExportation v-model="langues" />
+        <OptionsLanguesExportation v-model:langues="langues" v-model:traduire="traduire" />
         <OptionsDocumentsExportation v-model="inclureDocuments" />
         <division-carte :titre="t('automatisations.exportation.sousSections.fréquence')" />
         <OptionsFrequenceExportation v-model="fréquence" />
@@ -97,7 +97,8 @@ const statuts = suivre(constl.automatisations.suivreÉtatAutomatisations);
 const statut = computed(() => statuts.value?.[props.spécification.id]);
 
 // Modifications
-const langues = ref(props.spécification.langues);
+const langues = ref(props.spécification.langues || []);
+const traduire = ref(props.spécification.langues !== false);
 const dossier = ref(props.spécification.dossier);
 const fréquence = ref(props.spécification.fréquence);
 const formatDoc = ref(props.spécification.formatDoc);
@@ -114,7 +115,7 @@ const spécificationExportation = computed<SpécificationExporter>(() => {
     typeObjet: props.spécification.typeObjet,
     formatDoc: formatDoc.value,
     dossier: dossier.value,
-    langues: langues.value,
+    langues: traduire.value && langues.value,
     dispositifs: dispositifs.value,
     inclureDocuments: inclureDocuments.value,
     copies: copies.value,

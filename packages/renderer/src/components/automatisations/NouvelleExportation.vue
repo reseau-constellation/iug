@@ -271,11 +271,11 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import {எண்ணிக்கையை_கண்டுப்பிடி, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
+import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
-import {icôneObjet, utiliserConstellation} from '../utils';
+import {icôneObjet, utiliserConstellation, utiliserஎண்ணிக்கை} from '../utils';
 import OptionsLanguesExportation from './OptionsLanguesExportation.vue';
 import OptionsSauvegardesMultiples from './OptionsSauvegardesMultiples.vue';
 import SelecteurBd from '/@/components/bds/SélecteurBd.vue';
@@ -306,7 +306,7 @@ const {mdAndUp} = useDisplay();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
-const எண்ணிக்கை = எண்ணிக்கையை_கண்டுப்பிடி();
+const எண்ணிக்கை = utiliserஎண்ணிக்கை();
 
 const {so} = plateforme();
 const écranTactile = so === 'androïde' || so === 'iOS';
@@ -484,6 +484,7 @@ const exporter = async () => {
       await constl.bds.tableaux.exporterDonnéesÀFichier(
         cloneDeep({
           idStructure: idObjet.value,
+          idTableau,
           langues: langues.value,
           formatDocu: formatDocu.value,
           dossier: destination.value,

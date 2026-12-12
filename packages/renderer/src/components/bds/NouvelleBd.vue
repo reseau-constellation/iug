@@ -197,6 +197,7 @@ import ListeNoms from '/@/components/communs/listeNoms/ListeNoms.vue';
 import ChoixLicence from '/@/components/licences/ChoixLicence.vue';
 import SelecteurMotClef from '/@/components/motsClefs/SélecteurMotClef.vue';
 import SelecteurNuee from '/@/components/nuées/SélecteurNuée.vue';
+import { StatutDonnées } from '@constl/interface/objets';
 
 const props = defineProps<{init?: {type: 'nuée' | 'bd'; id: string}}>();
 const émettre = defineEmits<{(é: 'nouvelle', id: string): void}>();
@@ -432,7 +433,7 @@ const partageÉgale = computed(() => {
   );
 });
 watchEffect(() => {
-  if (partageÉgale.value) licence.value = licenceBdÀCopier.value;
+  if (partageÉgale.value) licence.value = licenceBdÀCopier.value || undefined;
 });
 
 const licenceContenuBdÀCopier = suivre(constl.bds.suivreLicenceContenu, {idBd: idBdÀCopier});
@@ -443,7 +444,7 @@ const partageÉgaleContenu = computed(() => {
   );
 });
 watchEffect(() => {
-  if (partageÉgaleContenu.value) licenceContenu.value = licenceContenuBdÀCopier.value;
+  if (partageÉgaleContenu.value) licenceContenu.value = (licenceContenuBdÀCopier.value || undefined);
 });
 
 // Statut

@@ -1,6 +1,6 @@
-import type {CatégorieBaseVariables, CatégorieVariable} from '@constl/interface/variables';
+import type {CatégorieBaseVariable, CatégorieVariable} from '@constl/interface/variables';
 
-export const catégoriesBase: CatégorieBaseVariables[] = [
+export const catégoriesBase: CatégorieBaseVariable[] = [
   'numérique',
   'horoDatage',
   'intervaleTemps',

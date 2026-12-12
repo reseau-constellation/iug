@@ -1,4 +1,5 @@
 <template>
+  <v-checkbox v-model="traduire" :label="t('exportations.carte.étiquetteTraduire')"></v-checkbox>
   <v-autocomplete
     v-model="langues"
     :items="languesDisponibles"
@@ -19,6 +20,8 @@ import {
 import {computed, watchEffect} from 'vue';
 
 const langues = defineModel<string[]>();
+const traduire = defineModel<boolean>();
+  
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 const {மொழி, மாற்றுமொழிகள்} = மொழிகளைப்_பயன்படுத்து();

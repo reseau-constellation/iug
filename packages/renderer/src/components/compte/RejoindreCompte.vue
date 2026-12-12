@@ -32,10 +32,16 @@
             {{ t('compte.rejoindreCompte.explication') }}
           </v-window-item>
           <v-window-item>
-            <v-otp-input
+            <v-text-field
               v-model="codeSecret"
-              :length="8"
-              type="text"
+            />
+            <v-select
+              v-model="dispositifQuiInvite"
+              :items="dispositifsDuCompte"
+              :loading="!dispositifsDuCompte?.length"
+              :key="'idDispositif'"
+              :label="t('compte.rejoindreCompte.pairQuiInvite')"
+              variant="outlined"
             />
             <v-btn
               :disabled="!prêt"
@@ -52,9 +58,10 @@
 </template>
 <script setup lang="ts">
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
-import {computed, ref} from 'vue';
+import {computed, ref, watchEffect} from 'vue';
 import {useDisplay} from 'vuetify';
 import {utiliserConstellation} from '../utils';
+import { suivre } from '@constl/vue';
 
 const constl = utiliserConstellation();
 
@@ -72,22 +79,43 @@ const enProgrès = ref(false);
 const idCompte = ref<string>();
 const codeSecret = ref<string>();
 
+const dispositifQuiInvite = ref<string>()
+const idPair = computed<string|undefined>(()=>{
+  if (dispositifQuiInvite.value) {
+    return connexionsDispositifsAuCompte.value?.find(d=>d.idDispositif === dispositifQuiInvite.value)?.pair.pair
+  }
+  return undefined;
+});
+
+const connexionsComptes = suivre(constl.réseau.suivreConnexionsComptes)
+const connexionsDispositifsAuCompte = computed(()=>connexionsComptes.value?.find(c=>c.idCompte === idCompte.value)?.dispositifs)
+const dispositifsDuCompte = suivre(constl.services.dispositifs.suivreInfosDispositifs, {
+  idCompte
+});
+watchEffect(()=>{
+  if (dispositifQuiInvite.value === undefined) {dispositifQuiInvite.value = dispositifsDuCompte.value?.[0].idDispositif};
+})
+
 const prêt = computed(() => {
-  if (!idCompte.value || !codeSecret.value) return;
+  if (!idCompte.value || !codeSecret.value || !idPair.value) return;
   return {
     idCompte: idCompte.value,
     codeSecret: codeSecret.value,
+    idPair: idPair.value,
   };
 });
 
 const rejoindreCompte = async () => {
   if (!prêt.value) return;
-  const {idCompte, codeSecret} = prêt.value;
+  const {idCompte, codeSecret, idPair} = prêt.value;
 
   enProgrès.value = true;
-  await constl.demanderEtPuisRejoindreCompte({
-    idCompte,
-    codeSecret,
+  await constl.réseau.rejoindreCompteParInvitation({
+    invitation: {
+      idCompte,
+      codeSecret,
+      idPair,
+    }
   });
   enProgrès.value = false;
 };

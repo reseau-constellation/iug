@@ -31,16 +31,18 @@ const réplications = suivre(constl.favoris.suivreRéplications, {
   idObjet: computed(() => props.id),
 });
 const nRéplicationsDispositifs = computed(() => {
-  return réplications.value?.dispositifs.length || 0;
+  return réplications.value?.length || 0;
 });
+
+const connexionsDispositifs = suivre(constl.réseau.suivreConnexionsDispositifs);
 
 const nRéplicationsEnLigne = computed(() => {
-  return réplications.value?.dispositifs.filter(d => !d.dispositif.vuÀ).length || 0;
+  return réplications.value?.filter(r => connexionsDispositifs.value?.find(c=>c.idDispositif === r.idDispositif)).length || 0;
 });
 
-const monCompte = suivre(constl.compte.suivreIdCompte);
+const mesDispositifs = suivre(constl.compte.suivreDispositifsAutorisés);
 const répliquéParMoi = computed(
-  () => !!réplications.value?.membres.find(m => m.infoMembre.idCompte === monCompte.value),
+  () => !!réplications.value?.find(r => mesDispositifs.value?.find(d=>d === r.idDispositif)),
 );
 
 // Icône

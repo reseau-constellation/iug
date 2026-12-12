@@ -39,7 +39,7 @@
             <lecteur-code-r2
               v-else-if="!connectéeÀ"
               :schema="schémaCodeR2Connexion"
-              @detecte="({valJSON}) => lorsqueDétecté({adresses: valJSON?.adresses})"
+              @detecte="({valJSON}) => lorsqueDétecté({ idPair: valJSON?.idPair, adresses: valJSON?.adresses})"
             />
             <p v-else>Connecté à {{ connectéeÀ }}.</p>
           </div>
@@ -85,15 +85,17 @@ const dialogue = ref(false);
 const mode = ref<'afficher' | 'numériser'>('afficher');
 
 // Nos adresses
-const adresses = suivre(constl.réseau.suivreMesAdresses);
+const adresses = suivre(constl.services.libp2p.suivreMesAdresses);
 
 const adressesTexte = computed(() => {
   return adresses.value ? JSON.stringify(adresses.value, undefined, 2) : undefined;
 });
 
 const adressesDétectées = ref<string[]>();
+const idPairDétecté = ref<string>();
 
-function lorsqueDétecté({adresses}: {adresses?: string[]}) {
+function lorsqueDétecté({idPair, adresses}: {idPair?: string; adresses?: string[]}) {
+  idPairDétecté.value = idPair;
   adressesDétectées.value = adresses;
 }
 
@@ -103,16 +105,14 @@ const erreurConnexion = ref(false);
 watchEffect(async () => {
   connectéeÀ.value = undefined;
   erreurConnexion.value = false;
-  if (adressesDétectées.value) {
+  if (idPairDétecté.value && adressesDétectées.value) {
     enCoursDeConnexion.value = true;
     try {
-      for (const a of adressesDétectées.value) {
-        await constl.réseau.connecterÀAdresse({adresse: a});
-        connectéeÀ.value = a;
-        erreurConnexion.value = false;
-        enCoursDeConnexion.value = false;
-        break;
-      }
+      await constl.services.libp2p.découvrirAdressesPair({ idPair: idPairDétecté.value, adresses: adressesDétectées.value });
+      await constl.services.libp2p.signalerPair({ idPair: idPairDétecté.value })
+      connectéeÀ.value = idPairDétecté.value;
+      erreurConnexion.value = false;
+      enCoursDeConnexion.value = false;
     } catch {
       erreurConnexion.value = true;
     }

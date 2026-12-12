@@ -1,5 +1,5 @@
 <template>
-  <v-list-group :value="clef">
+  <v-list-group :value="idStructure + idTableau">
     <template #activator="{props: propsActivateur}">
       <v-list-item
         v-bind="propsActivateur"
@@ -33,6 +33,8 @@
     </template>
     <NouvelleColonne
       :variables-interdites="variablesDéjàAjoutées"
+      :id-tableau="idTableau"
+      :id-structure="idStructure"
       @nouvelle="ajouterColonne"
     >
       <template #activateur="{props: propsActivateur}">
@@ -74,9 +76,9 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
 const props = defineProps<{
-  clef: string;
+  idStructure: string;
+  idTableau: string;
   noms: {[langue: string]: string};
-  idTableau?: string;
   colonnes: {info: InfoColonne; règles: RègleVariable[]}[];
   modificationPermise: boolean;
 }>();
@@ -84,7 +86,7 @@ const émettre = defineEmits<{
   (é: 'modifier-noms', noms: {[langue: string]: string}): void;
   (
     é: 'nouvelle-colonne',
-    info: {idVariable: string; index?: boolean; règles: RègleVariable[]},
+    info: {idVariable?: string; index?: boolean; règles: RègleVariable[]},
   ): void;
   (é: 'modifier-colonne', info: {idColonne: string; idVariable?: string; index?: boolean}): void;
   (é: 'effacer-colonne', idColonne: string): void;
@@ -108,7 +110,7 @@ const modifierColonne = (idColonne: string, info: {idVariable?: string; index?: 
 const effacerColonne = (idColonne: string) => {
   émettre('effacer-colonne', idColonne);
 };
-const ajouterColonne = (info: {idVariable: string; index?: boolean; règles: RègleVariable[]}) => {
+const ajouterColonne = (info: {idVariable?: string; index?: boolean; règles: RègleVariable[]}) => {
   émettre('nouvelle-colonne', info);
 };
 </script>

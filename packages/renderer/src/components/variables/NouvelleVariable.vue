@@ -160,7 +160,7 @@ import {v4 as uuidv4} from 'uuid';
 import {icôneCatégorieVariable} from '/@/components/variables/utils';
 
 import type {RègleVariable, RègleVariableAvecId} from '@constl/interface/règles';
-import type {CatégorieBaseVariables, CatégorieVariable} from '@constl/interface/variables';
+import type {CatégorieBaseVariable, CatégorieVariable} from '@constl/interface/variables';
 import {utiliserConstellation} from '../utils';
 import {catégoriesBase} from './utils';
 
@@ -277,7 +277,7 @@ const retourActif = computed<{actif: boolean; visible: boolean}>(() => {
 
 // Catégorie
 const catégorieListe = ref(false);
-const catégorieBase = ref<CatégorieBaseVariables>();
+const catégorieBase = ref<CatégorieBaseVariable>();
 const catégorie = computed<CatégorieVariable | undefined>(() => {
   if (!catégorieBase.value) return;
   return {type: catégorieListe.value ? 'liste' : 'simple', catégorie: catégorieBase.value};

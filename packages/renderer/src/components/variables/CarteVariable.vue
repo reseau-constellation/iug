@@ -125,7 +125,7 @@ import EpinglerVariable from '/@/components/épingles/ÉpinglerVariable.vue';
 import {ajusterTexteTraductible} from '/@/utils';
 
 import type {RègleVariable} from '@constl/interface/règles';
-import type {CatégorieBaseVariables, CatégorieVariable} from '@constl/interface/variables';
+import type {CatégorieBaseVariable, CatégorieVariable} from '@constl/interface/variables';
 import {catégoriesBase} from './utils';
 
 const props = defineProps<{id: string}>();
@@ -190,7 +190,7 @@ const catégorie = suivre(constl.variables.suivreCatégorie, {
 });
 
 const choixCatégorieListe = ref(false);
-const choixCatégorieBase = ref<CatégorieBaseVariables>();
+const choixCatégorieBase = ref<CatégorieBaseVariable>();
 const choixCatégorie = computed<CatégorieVariable | undefined>(() => {
   if (!choixCatégorieBase.value) return;
   return {

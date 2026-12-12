@@ -10,7 +10,7 @@
   </v-tooltip>
 </template>
 <script setup lang="ts">
-import {suivre} from '@constl/vue';
+import {obt, suivre} from '@constl/vue';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import {utiliserConstellation} from '/@/components/utils';
@@ -22,10 +22,11 @@ const constl = utiliserConstellation();
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
 // Statut favoris
-const statutFavoris = suivre(constl.favoris.suivreÉtatFavori, {idObjet: computed(() => props.id)});
+const statutFavoris = suivre(constl.favoris.suivreFavoris, {idObjet: computed(() => props.id)});
 
 const estÉpingléSurCeDispositif = suivre(constl.favoris.suivreEstÉpingléSurDispositif, {
   idObjet: computed(() => props.id),
+  idDispositif: obt(constl.compte.obtIdDispositif)
 });
 
 const icône = computed(() => {

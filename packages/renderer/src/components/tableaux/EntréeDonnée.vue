@@ -2,13 +2,13 @@
   <span> </span>
 </template>
 <script setup lang="ts">
+import { CatégorieVariable } from '@constl/interface/variables';
 import type {
   // tableaux,
-  variables,
 } from '@constl/ipa';
 
 defineProps<{
-  categorie?: variables.catégorieVariables;
+  categorie?: CatégorieVariable;
 }>();
 /*const émettre = defineEmits<{
   (é: 'sauvegarder', val?: tableaux.élémentBdListeDonnées): void;

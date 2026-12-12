@@ -95,11 +95,10 @@ const tableauxBd = suivre(constl.bds.suivreTableaux, {
 
 const automatisationsTableaux = computed(() => {
   const idsÀInclure = tableauxBd.value || [];
-  return automatisations.value?.filter(a =>
-    idsÀInclure.includes(
-      a.type === 'exportation' ? a.idObjet : a.type === 'importation' ? a.idTableau : undefined,
-    ),
-  );
+  return automatisations.value?.filter(a => {
+    const idObjet = a.type === 'exportation' ? a.idObjet : a.type === 'importation' ? a.idTableau : undefined
+    return idObjet && idsÀInclure.includes(idObjet);
+  });
 });
 
 const automatisationsImportationTableau = computed(() => {

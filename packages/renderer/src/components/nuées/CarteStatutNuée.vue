@@ -50,9 +50,9 @@ import SelecteurNuee from './SélecteurNuée.vue';
 import ChoisirStatut from '/@/components/communs/ChoisirStatut.vue';
 
 import type {StatutDonnées} from '@constl/interface/objets';
-import {deepEqual} from 'node:assert';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
+import deepEqual from 'deep-equal';
 
 const props = defineProps<{idNuee: string}>();
 

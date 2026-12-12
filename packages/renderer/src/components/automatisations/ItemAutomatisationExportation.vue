@@ -5,9 +5,10 @@
     </template>
     <v-list-item-title>
       <v-icon>{{ icôneTypeObjet }}</v-icon>
-      <nom-tableau
+      <nom-tableau-bd
         v-if="specification.typeObjet === 'tableau'"
-        :id-tableau="specification.idObjet"
+        :id-bd="specification.idObjet"
+        :id-tableau="specification.idTableau"
       />
       <nom-bd
         v-else-if="specification.typeObjet === 'bd'"
@@ -43,7 +44,7 @@ import JetonStatutAutomatisation from './JetonStatutAutomatisation.vue';
 import NomBd from '/@/components/bds/NomBd.vue';
 import NomNuee from '/@/components/nuées/NomNuée.vue';
 import NomProjet from '/@/components/projets/NomProjet.vue';
-import NomTableau from '/@/components/tableaux/NomTableau.vue';
+import NomTableauBd from '/@/components/tableaux/NomTableauBd.vue';
 import {icôneObjet, utiliserConstellation} from '/@/components/utils';
 
 const props = defineProps<{

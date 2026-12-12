@@ -13,6 +13,7 @@ import {computed} from 'vue';
 
 import ItemRegle from './ItemRègle.vue';
 import SourceRegleColonne from './SourceRègleColonne.vue';
+import { RègleColonne } from '@constl/interface/règles';
 
 const props = defineProps<{
   regle: RègleColonne;

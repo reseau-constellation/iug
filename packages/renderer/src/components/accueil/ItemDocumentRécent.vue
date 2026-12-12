@@ -38,7 +38,7 @@ import {computed} from 'vue';
 import {suivre} from '@constl/vue';
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {utiliserIlYA} from '../membres/utils';
-import {icôneObjet, utiliserConstellation} from '../utils';
+import {icôneObjet, typeObjetDId, utiliserConstellation} from '../utils';
 import {utiliserImagesDéco} from '/@/composables/images';
 import {sourceImage} from '/@/utils';
 import {utiliserHistoriqueDocuments} from '/@/état/historiqueDocuments';
@@ -57,7 +57,7 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 
 const historiqueDocuments = utiliserHistoriqueDocuments();
 
-const typeObjet = suivre(constl.suivreTypeObjet, {idObjet: computed(() => props.id)});
+const typeObjet = computed(() => typeObjetDId(props.id));
 const icôneTypeItem = computed(() => {
   const icône = icôneObjet(typeObjet.value);
   return icône || 'mdi-file-document-outline';

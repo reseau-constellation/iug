@@ -406,7 +406,10 @@
               >
                 <entete-tableau
                   :id="ong.id"
-                  :clef="ong.id"
+                  :noms="noms"
+                  @changer-noms="({anciennes, nouvelles})=>ajusterNomsTableau({
+                    idTableau: ong.id, anciennes, nouvelles
+                  })"
                   @effacer="() => effacerTableau(ong.id)"
                 />
               </v-tab>
@@ -462,7 +465,9 @@
             >
               <entete-tableau
                 :id="ong"
-                :clef="ong"
+                :noms="noms"
+                @changer-noms="({anciennes, nouvelles})=>ajusterNomsTableau({idTableau: ong, anciennes, nouvelles})"
+                @effacer="()=>effacerTableau(ong)"
               />
             </v-chip>
           </v-slide-group-item>
@@ -594,6 +599,7 @@ import {utiliserHistoriqueDocuments} from '/@/état/historiqueDocuments';
 import type {RègleVariable} from '@constl/interface/règles';
 import type {InfoColonne} from '@constl/interface/tableaux';
 import {ajusterTexteTraductible, sourceImage} from '/@/utils';
+import { TraducsTexte } from '@constl/interface';
 
 const props = defineProps<{id: string}>();
 
@@ -631,6 +637,20 @@ const ajusterNoms = async (nms: {[langue: string]: string}) => {
     noms: àAjouter,
   });
 };
+
+// Noms tableaux
+const ajusterNomsTableau = async ({idTableau, anciennes, nouvelles}: {idTableau: string, anciennes: TraducsTexte, nouvelles: TraducsTexte}) => {
+  const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes, nouvelles});
+  for (const langue of àEffacer) {
+    await constl.bds.tableaux.effacerNom({idStructure: props.id, idTableau, langue});
+  }
+  await constl.bds.tableaux.sauvegarderNoms({
+    idStructure: props.id,
+    idTableau,
+    noms: àAjouter,
+  });
+};
+
 
 // Description de la Bd
 const descriptions = suivre(constl.bds.suivreDescriptions, {

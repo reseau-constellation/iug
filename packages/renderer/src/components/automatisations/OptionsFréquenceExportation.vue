@@ -106,10 +106,11 @@ import type {
   FréquenceFixe,
   FréquenceManuelle,
 } from '@constl/interface/automatisations';
-import {எண்ணிக்கையை_கண்டுப்பிடி, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
+import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref, watchEffect} from 'vue';
 import {useDisplay} from 'vuetify';
 import {isBrowser} from 'wherearewe';
+import { utiliserஎண்ணிக்கை } from '../utils';
 
 const fréquence = defineModel<Fréquence>();
 
@@ -117,7 +118,7 @@ const {mdAndUp} = useDisplay();
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
-const எண்ணிக்கை = எண்ணிக்கையை_கண்டுப்பிடி();
+const எண்ணிக்கை = utiliserஎண்ணிக்கை();
 
 const optionsFréquence = [
   {

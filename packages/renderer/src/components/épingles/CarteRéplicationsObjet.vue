@@ -84,8 +84,8 @@
             </template>
             <item-membre
               v-for="m in membres"
-              :key="m.infoMembre.idCompte"
-              :compte="m.infoMembre.idCompte"
+              :key="m"
+              :compte="m"
               :montrer-anonymes="true"
             />
           </v-list-group>
@@ -130,7 +130,6 @@ const dialogue = ref(false);
 // Réplications
 const réplications = suivre(constl.favoris.suivreRéplications, {
   idObjet: computed(() => props.id),
-  profondeur: 10,
 });
 
 const dispositifs = computed(() => {
@@ -139,19 +138,22 @@ const dispositifs = computed(() => {
 const nDispositifs = computed(() => dispositifs.value?.length || 0);
 const nDispositifsFormatté = எண்ணை_வடிவூட்டு(nDispositifs);
 
+const connexionsDispositifs = suivre(constl.réseau.suivreConnexionsDispositifs);
 const dispositifsEnLigne = computed(() => {
-  return réplications.value?.dispositifs.filter(x => !x.dispositif.vuÀ);
+  return réplications.value?.filter(r => connexionsDispositifs.value?.find(c=>c.idDispositif === r.idDispositif));
 });
 const nDispositifsEnLigne = computed(() => dispositifsEnLigne.value?.length || 0);
 
-const membres = computed(() => {
-  return réplications.value?.membres;
+const infoPairs = suivre(constl.réseau.suivreInfosPairs);
+const membres = computed(()=>[...new Set(infoPairs.value?.map(info=>info.infos?.idCompte).filter((id):id is string=>!!id)||[])])
+const nMembres = computed(() => {
+  return membres.value?.length
 });
-const nMembres = computed(() => membres.value?.length || 0);
 const nMembresFormatté = எண்ணை_வடிவூட்டு(nMembres);
 
+const connexionsComptes = suivre(constl.réseau.suivreConnexionsComptes)
 const membresEnLigne = computed(() => {
-  return réplications.value?.membres.filter(x => !x.vuÀ);
+  return membres.value?.filter(m=>connexionsComptes.value?.find(c=>c.idCompte === m));
 });
 const nMembresEnLigne = computed(() => membresEnLigne.value?.length || 0);
 </script>

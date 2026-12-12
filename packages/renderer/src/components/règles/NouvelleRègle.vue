@@ -97,7 +97,7 @@
               v-model="choixColonneBorneDynamique"
               :label="t('règles.nouvelle.valBorneDynamiqueColonne')"
               :items="
-                colonnesTableau?.filter(c => source.type !== 'tableau' || c.id !== source.idColonne)
+                autreColonnes.filter(c => c !== source.idColonne)
               "
               variant="outlined"
               :no-data-text="t('règles.nouvelle.aucuneAutreColonne')"
@@ -224,7 +224,7 @@ import type {
   RègleVariable,
 } from '@constl/interface/règles';
 import type {InfoColonne} from '@constl/interface/tableaux';
-import type {CatégorieBaseVariables} from '@constl/interface/variables';
+import type {CatégorieBaseVariable} from '@constl/interface/variables';
 import {suivre} from '@constl/vue';
 import {utiliserConstellation} from '../utils';
 import {texteInfoRègle} from './utils';
@@ -232,8 +232,8 @@ import {texteInfoRègle} from './utils';
 const props = defineProps<{
   source:
     | {type: 'variable'; idVariable?: string}
-    | {type: 'tableau'; idTableau?: string; idColonne?: string; idVariable?: string};
-  categorieVariable?: CatégorieBaseVariables;
+    | {type: 'tableau'; idStructure: string; idTableau: string; idColonne: string; idVariable: string|undefined, autreColonnes: string[]};
+  categorieVariable?: CatégorieBaseVariable;
   existantes?: RègleVariable[];
 }>();
 const émettre = defineEmits<{
@@ -422,9 +422,6 @@ const valBorneFixe = ref<number>();
 const valBorneDynamiqueVariable = ref<string[]>();
 const choixColonneBorneDynamique = ref<InfoColonne>();
 const valBorneDynamiqueColonne = computed(() => choixColonneBorneDynamique.value?.id);
-const colonnesTableau = suivre(constl.tableaux.suivreColonnesTableau, {
-  idTableau: computed(() => (props.source.type === 'tableau' ? props.source.idTableau : undefined)),
-});
 
 // Règle catégorique
 const typeCatégorie = ref<'dynamique' | 'fixe'>();

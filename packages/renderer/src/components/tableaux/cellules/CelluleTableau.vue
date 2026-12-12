@@ -73,7 +73,7 @@ import {computed} from 'vue';
 import {devinerCatégorie} from '@constl/utils-ipa';
 
 import type {DonnéesRangéeTableau} from '@constl/interface/tableaux';
-import type {CatégorieBaseVariables} from '@constl/interface/variables';
+import type {CatégorieBaseVariable} from '@constl/interface/variables';
 import CelluleAudio from './CelluleAudio.vue';
 import CelluleBooleenne from './CelluleBooléenne.vue';
 import CelluleChaine from './CelluleChaîne.vue';
@@ -87,7 +87,7 @@ import CelluleNumerique from './CelluleNumérique.vue';
 import CelluleVideo from './CelluleVidéo.vue';
 
 const props = defineProps<{
-  categorie?: CatégorieBaseVariables;
+  categorie?: CatégorieBaseVariable;
   val: DonnéesRangéeTableau[string];
   editable: boolean;
 }>();
@@ -95,7 +95,7 @@ const émettre = defineEmits<{
   (é: 'modifiee', args: {val?: DonnéesRangéeTableau[string] | File}): void;
 }>();
 
-const catégorieFinale = computed<CatégorieBaseVariables | undefined>(() => {
+const catégorieFinale = computed<CatégorieBaseVariable | undefined>(() => {
   if (props.categorie) return props.categorie;
   else return devinerCatégorie(props.val);
 });

@@ -2,7 +2,7 @@
   "compilerOptions": {
     "module": "esnext",
     "target": "esnext",
-    "sourceMap": false,
+    "sourceMap": true,
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "noEmit": true,
@@ -13,7 +13,7 @@
     "allowSyntheticDefaultImports": true,
     "jsx": "preserve",
     "types": ["node"],
-    "rootDir": "./src",
+    "rootDir": "../",
     "paths": {
       "#preload": ["../preload/src/index.ts"],
       "/@/*": ["./src/*"]

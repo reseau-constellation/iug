@@ -93,7 +93,7 @@ const icôneTypeItem = icôneObjet('nuée');
 // Statut sur ce dispositif
 const statutÉpingle = ref<BooléenniserPropriétés<ContenuÉpingleNuée>>();
 watchEffect(async () => {
-  statutÉpingle.value = await constl.favoris.résoudreÉpinglesSurDispositif({
+  statutÉpingle.value = await constl.favoris.résoudreÉpinglesSurDispositif<ContenuÉpingleNuée>({
     épingle: props.epingle.épingle.épingle,
   });
 });

@@ -6,7 +6,7 @@
   </v-list-item>
 </template>
 <script setup lang="ts">
-import {rechercher} from '@constl/vue';
+import {suivre} from '@constl/vue';
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import {utiliserConstellation} from '../utils';
@@ -17,7 +17,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 
 const constl = utiliserConstellation();
 
-const {résultats: bdsDeNuée} = rechercher(constl.nuées.suivreBdsCorrespondantes, {
+const bdsDeNuée = suivre(constl.nuées.suivreBds, {
   idNuée: computed(() => props.idNuee),
 });
 const nBdsDeNuée = computed(() => bdsDeNuée.value?.length);

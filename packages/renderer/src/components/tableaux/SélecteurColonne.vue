@@ -94,6 +94,7 @@ import BtnSuivant from '/@/components/communs/BtnSuivant.vue';
 import ItemColonneTableau from '/@/components/tableaux/ItemColonneTableau.vue';
 import JetonColonneTableau from '/@/components/tableaux/JetonColonneTableau.vue';
 import SelecteurTableau from '/@/components/tableaux/SélecteurTableau.vue';
+import { InfoColonne } from '@constl/interface/tableaux';
 
 const props = defineProps<{idTableau?: string; tableauChangeable?: boolean}>();
 const émettre = defineEmits<{

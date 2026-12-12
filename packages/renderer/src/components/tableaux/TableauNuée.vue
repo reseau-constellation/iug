@@ -11,6 +11,7 @@
         <v-spacer />
         <nouvelle-colonne
           v-if="autorisation"
+          :id-structure="idNuee"
           :id-tableau="idTableau"
           :variables-interdites="variables"
           @nouvelle="col => ajouterColonne(col)"
@@ -68,6 +69,7 @@
         :id-colonne="c.key"
         :id-variable="c.info.variable"
         :id-tableau="idTableau"
+        :id-structure="idNuee"
         :index="!!c.info.index"
         :regles="règles?.filter(r => r.colonne === c.key)"
         :permission-modifier="!!autorisation"
@@ -75,7 +77,7 @@
         :est-ordonnee="isSorted(column)"
         :icone-ordonner="getSortIcon(column) as string"
         @basculer-ordonner="() => toggleSort(column)"
-        @sauvegarder="info => modifierColonne({idColonne: c.key, ...info})"
+        @sauvegarder="modifications => modifierColonne({idColonne: c.key, modifications})"
         @effacer="() => effacerColonne({idColonne: c.key})"
       />
     </template>
@@ -131,6 +133,7 @@ import CarteEffacer from '/@/components/communs/CarteEffacer.vue';
 import JetonMembre from '/@/components/membres/JetonMembre.vue';
 import CarteCodeTableauNuee from '/@/components/tableaux/CarteCodeTableauNuée.vue';
 import {utiliserConstellation} from '/@/components/utils';
+import { ModificationColonne } from './types.ts';
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
@@ -261,38 +264,51 @@ const ajouterColonne = async ({
 
 const modifierColonne = async ({
   idColonne,
-  index,
-  // variable,  // à faire
-  règles,
+  modifications
 }: {
   idColonne: string;
-  index: boolean;
-  // variable: string;
-  règles: {
-    nouvelles: RègleVariable[];
-    àEffacer: string[];
-  };
+  modifications: ModificationColonne;
 }) => {
-  await constl.nuées.tableaux.modifierIndexColonne({
-    idStructure: props.idNuee,
-    idTableau: props.idTableau,
-    idColonne,
-    index,
-  });
-  for (const r of règles.nouvelles)
-    await constl.nuées.tableaux.ajouterRègle({
+  const {
+    index, idColonne: nouvelIdColonne, variable, règles
+  } = modifications;
+  if (index !== undefined)
+    await constl.nuées.tableaux.modifierIndexColonne({
       idStructure: props.idNuee,
       idTableau: props.idTableau,
       idColonne,
-      règle: r,
+      index,
     });
-  // await constl.nuées.changerVariableColonne({idTableau: props.idTableau, idColonne, variable})
-  for (const r of règles.àEffacer)
-    await constl.nuées.tableaux.effacerRègle({
+
+  if (règles) {
+    for (const r of règles.nouvelles)
+      await constl.nuées.tableaux.ajouterRègle({
+        idStructure: props.idNuee,
+        idTableau: props.idTableau,
+        idColonne,
+        règle: r,
+      });
+      for (const r of règles.àEffacer)
+        await constl.nuées.tableaux.effacerRègle({
+          idStructure: props.idNuee,
+          idTableau: props.idTableau,
+          idRègle: r,
+        });
+  }
+  if (variable) {
+    await constl.nuées.tableaux.modifierVariableColonne({
+      idStructure: props.idNuee,
+      idTableau: props.idTableau, idColonne, idVariable: variable})
+  }
+
+  if (nouvelIdColonne) {
+    await constl.nuées.tableaux.modifierIdColonne({
       idStructure: props.idNuee,
       idTableau: props.idTableau,
-      idRègle: r,
-    });
+      idColonne,
+      nouvelId: nouvelIdColonne
+    })
+  }
 };
 
 const effacerColonne = async ({idColonne}: {idColonne: string}) => {

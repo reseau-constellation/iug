@@ -20,10 +20,8 @@
           :key="id"
           :id-dispositif="id"
           :id-sfip="
-            statutDispositifs?.find(d => d.infoDispositif.idDispositif === id)?.infoDispositif
-              .idLibp2p
+            statutDispositifs?.find(d => d.idDispositif === id)?.pair.pair
           "
-          :vu-a="statutDispositifs?.find(d => d.infoDispositif.idDispositif === id)?.vuÀ"
         />
       </v-list>
       <p class="mt-6 font-weight-bold">
@@ -148,7 +146,7 @@ const {$மொ: t} = மொழியாக்கத்தைப்_பயன்�
 const {mdAndUp} = useDisplay();
 
 // Dispositifs
-const dispositifs = suivre(constl.suivreDispositifs);
+const dispositifs = suivre(constl.compte.suivreDispositifsAutorisés);
 
 const statutDispositifs = suivre(constl.réseau.suivreConnexionsDispositifs);
 </script>

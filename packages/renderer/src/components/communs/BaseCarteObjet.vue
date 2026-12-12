@@ -176,7 +176,7 @@
 import {suivre} from '@constl/vue';
 import {computed, ref} from 'vue';
 
-import {utiliserConstellation} from '/@/components/utils';
+import {utiliserConstellation, àIdOrbite} from '/@/components/utils';
 
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {useDisplay} from 'vuetify';

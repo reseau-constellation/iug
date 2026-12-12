@@ -53,8 +53,9 @@
             v-if="permissionModifier"
             :source="{
               type: 'tableau',
+              idStructure,
               idTableau,
-              idColonne,
+              idColonne: choixIdColonne,
               idVariable: choixVariable,
             }"
             :categorie-variable="catégorieBaseVariable"
@@ -168,26 +169,21 @@ import SelecteurVariable from '/@/components/variables/SélecteurVariable.vue';
 
 import type {RègleColonne, RègleVariable, RègleVariableAvecId} from '@constl/interface/règles';
 import {utiliserConstellation} from '../utils';
+import { ModificationColonne } from './types';
 
 const props = defineProps<{
+  idStructure: string;
+  idTableau: string;
+  idColonne: string;
   permissionModifier: boolean;
   idVariable?: string;
-  idColonne: string;
-  idTableau: string;
   regles?: RègleColonne[];
   index: boolean;
 }>();
 const émettre = defineEmits<{
   (
     é: 'sauvegarder',
-    args: {
-      index: boolean;
-      variable?: string;
-      règles: {
-        nouvelles: RègleVariable[];
-        àEffacer: string[];
-      };
-    },
+    args: ModificationColonne,
   ): void;
   (é: 'effacer'): void;
 }>();
@@ -203,7 +199,13 @@ const dialogue = ref(false);
 const dialogueEffacer = ref(false);
 
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.idTableau)});
+const monAutorisation = suivre(constl.compte.suivrePermission, {idObjet: computed(() => props.idStructure)});
+
+// Type structure
+const typeStructure = computed<"nuée"|"bd">(()=>{
+  if (props.idStructure.startsWith("/constl/nuées")) return "nuée"
+  else return "bd"
+})
 
 // Index
 const choixIndex = ref(props.index);
@@ -214,15 +216,6 @@ watchEffect(() => (choixIndex.value = props.index));
 const choixIdColonne = ref(props.idColonne);
 const idColonneModifiée = computed(() => choixIdColonne.value !== props.idColonne);
 watchEffect(() => (choixIdColonne.value = props.idColonne));
-
-watchEffect(async () => {
-  if (idColonneModifiée.value)
-    await constl.tableaux.changerIdColonne({
-      idTableau: props.idTableau,
-      idColonne: props.idColonne,
-      nouvelleIdColonne: choixIdColonne.value,
-    });
-});
 
 // Variable
 const choixVariable = ref(props.idVariable);
@@ -248,7 +241,8 @@ const règlesÀAfficher = computed<RègleColonne[]>(() => {
     règle: r,
     source: {
       type: 'tableau',
-      id: props.idTableau,
+      idStructure: props.idStructure,
+      idTableau: props.idTableau,
     },
     colonne: props.idColonne,
   }));
@@ -275,17 +269,19 @@ const règlesModifiées = computed(() => {
 
 // Sauvegarder
 const modifié = computed(() => {
-  return indexModifié.value || variableModifiée.value || règlesModifiées.value;
+  return idColonneModifiée.value || indexModifié.value || variableModifiée.value || règlesModifiées.value;
 });
 const sauvegarder = () => {
-  émettre('sauvegarder', {
-    index: choixIndex.value,
-    variable: choixVariable.value,
-    règles: {
-      nouvelles: nouvellesRègles.value.map(r => r.règle),
-      àEffacer: règlesÀEffacer.value,
-    },
-  });
+  const changements: ModificationColonne = {};
+  if (idColonneModifiée) changements.idColonne = choixIdColonne.value
+  if (indexModifié.value) changements.index = choixIndex.value;
+  if (variableModifiée) changements.variable = choixVariable.value;
+  if (règlesModifiées) changements.règles = {
+    nouvelles: nouvellesRègles.value.map(r => r.règle),
+    àEffacer: règlesÀEffacer.value,
+  }
+
+  émettre('sauvegarder', changements);
   fermer();
 };
 const fermer = () => {

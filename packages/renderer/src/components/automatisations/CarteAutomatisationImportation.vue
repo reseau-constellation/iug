@@ -12,7 +12,7 @@
     >
       <v-card-item>
         <v-card-title>
-          <nom-tableau :id-tableau="specification.idTableau" />
+          <nom-tableau-bd :id-bd="specification.idBd" :id-tableau="specification.idTableau" />
         </v-card-title>
       </v-card-item>
       <v-card-text>
@@ -38,6 +38,7 @@ import DivisionCarte from '../communs/DivisionCarte.vue';
 import JetonFichierImportation from './JetonFichierImportation.vue';
 import JetonStatutAutomatisation from './JetonStatutAutomatisation.vue';
 import {utiliserConstellation} from '/@/components/utils';
+import NomTableauBd from '../tableaux/NomTableauBd.vue';
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 const {mdAndUp} = useDisplay();

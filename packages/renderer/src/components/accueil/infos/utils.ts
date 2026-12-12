@@ -86,7 +86,7 @@ export const lancerInfosTélécharger = () => {
 
   const constl = utiliserConstellation();
 
-  const dispositifs = suivre(constl.suivreNomsDispositifs);
+  const dispositifs = suivre(constl.services.dispositifs.suivreInfosDispositifs);
   const connectéÀAuMoinsUnOrdi = computed(() => {
     return (
       dispositifs.value &&

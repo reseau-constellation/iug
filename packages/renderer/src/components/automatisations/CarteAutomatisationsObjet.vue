@@ -88,7 +88,7 @@ import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 
 import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
-import {utiliserConstellation} from '/@/components/utils';
+import {utiliserConstellation, àIdOrbite} from '/@/components/utils';
 
 import type {SpécificationExporter, SpécificationImporter} from '@constl/interface/automatisations';
 import ItemAutomatisationExportation from './ItemAutomatisationExportation.vue';
@@ -110,7 +110,7 @@ const constl = utiliserConstellation();
 const dialogue = ref(false);
 
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.idObjet)});
+const monAutorisation = suivre(constl.compte.suivrePermission, {idObjet: computed(() => àIdOrbite(props.idObjet))});
 
 // Automatisations
 const automatisations = suivre(constl.automatisations.suivreAutomatisations);

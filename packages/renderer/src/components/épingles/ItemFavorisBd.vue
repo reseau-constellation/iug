@@ -23,7 +23,7 @@
           class="me-1"
           icone="mdi-content-save-outline"
           :dispositifs="props.epingle.épingle.épingle?.base"
-          :statut="statutÉpingle?.épingle?.base"
+          :statut="statutÉpingle?.base"
           indice="épingler.indicesJetons.bd"
         >
           {{ t('épingler.jetons.bd') }}
@@ -32,7 +32,7 @@
           class="mx-1"
           icone="mdi-table-multiple"
           :dispositifs="props.epingle.épingle.épingle.données?.tableaux"
-          :statut="statutÉpingle?.épingle?.données?.tableaux"
+          :statut="statutÉpingle?.données?.tableaux"
           indice="épingler.indicesJetons.données"
         >
           {{ t('épingler.jetons.données') }}
@@ -41,7 +41,7 @@
           class="mx-1"
           icone="mdi-image-multiple-outline"
           :dispositifs="props.epingle.épingle.épingle.données?.fichiers"
-          :statut="statutÉpingle?.épingle?.données?.fichiers"
+          :statut="statutÉpingle?.données?.fichiers"
           indice="épingler.indicesJetons.documents"
         >
           {{ t('épingler.jetons.documents') }}
@@ -82,10 +82,10 @@ const nomTraduit = அகராதியிலிருந்து_மொழி
 const icôneTypeItem = icôneObjet('bd');
 
 // Statut sur ce dispositif
-const statutÉpingle = ref<BooléenniserPropriétés<ÉpingleBd>>();
+const statutÉpingle = ref<BooléenniserPropriétés<ContenuÉpingleBd>>();
 watchEffect(async () => {
   statutÉpingle.value = await constl.favoris.résoudreÉpinglesSurDispositif({
-    épingle: props.epingle.épingle,
+    épingle: props.epingle.épingle.épingle,
   });
 });
 </script>

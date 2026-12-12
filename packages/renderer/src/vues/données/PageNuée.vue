@@ -447,7 +447,8 @@
           >
             <entete-tableau
               :id="ong.id"
-              :clef="ong.id"
+              :noms="noms"
+              @changer-noms="({anciennes, nouvelles})=>ajusterNomsTableau({idTableau: ong.id, anciennes, nouvelles})"
               @effacer="() => effacerTableau(ong.id)"
             />
           </v-tab>
@@ -639,6 +640,7 @@ import ItemReplicationsObjet from '/@/components/épingles/ItemRéplicationsObje
 import EpinglerNuee from '/@/components/épingles/ÉpinglerNuée.vue';
 import {MAX_TAILLE_IMAGE} from '/@/consts';
 import {utiliserHistoriqueDocuments} from '/@/état/historiqueDocuments';
+import { TraducsTexte } from '@constl/interface';
 
 const props = defineProps<{id: string}>();
 
@@ -677,6 +679,20 @@ const ajusterNoms = async (nms: {[langue: string]: string}) => {
     noms: àAjouter,
   });
 };
+
+// Noms tableau
+const ajusterNomsTableau = async ({idTableau, anciennes, nouvelles}: {idTableau: string, anciennes: TraducsTexte, nouvelles: TraducsTexte}) => {
+  const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes, nouvelles});
+  for (const langue of àEffacer) {
+    await constl.nuées.tableaux.effacerNom({idStructure: props.id, idTableau, langue});
+  }
+  await constl.nuées.tableaux.sauvegarderNoms({
+    idStructure: props.id,
+    idTableau,
+    noms: àAjouter,
+  });
+};
+
 
 // Description de la nuée
 const descriptions = suivre(constl.nuées.suivreDescriptions, {

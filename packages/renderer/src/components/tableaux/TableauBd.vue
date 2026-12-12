@@ -48,6 +48,7 @@
 
         <nouvelle-colonne
           v-if="autorisation"
+          :id-structure="idBd"
           :id-tableau="idTableau"
           :variables-interdites="variables"
           @nouvelle="col => ajouterColonne(col)"
@@ -162,6 +163,7 @@
         :id-colonne="c.key"
         :id-variable="c.info.variable"
         :id-tableau="idTableau"
+        :id-structure="idBd"
         :index="!!c.info.index"
         :regles="règles?.filter(r => r.colonne === c.key)"
         :permission-modifier="!!autorisation"
@@ -169,7 +171,7 @@
         :est-ordonnee="isSorted(column)"
         :icone-ordonner="getSortIcon(column) as string"
         @basculer-ordonner="() => toggleSort(column)"
-        @sauvegarder="info => modifierColonne({idColonne: c.key, ...info})"
+        @sauvegarder="modifications => modifierColonne({idColonne: c.key, modifications})"
         @effacer="() => effacerColonne({idColonne: c.key})"
       />
     </template>
@@ -348,6 +350,7 @@ import {watchEffect} from 'vue';
 import CelluleTableau from './cellules/CelluleTableau.vue';
 import {triable} from './utils';
 import CarteEffacer from '/@/components/communs/CarteEffacer.vue';
+import { ModificationColonne } from './types.ts';
 
 const {$மொ: t} = மொழியாக்கத்தைப்_பயன்படுத்து();
 
@@ -435,38 +438,48 @@ const ajouterColonne = async ({
 
 const modifierColonne = async ({
   idColonne,
-  index,
-  // variable,  // à faire
-  règles,
+  modifications,
 }: {
   idColonne: string;
-  index: boolean;
-  // variable: string;
-  règles: {
-    nouvelles: RègleVariable[];
-    àEffacer: string[];
-  };
+  modifications: ModificationColonne;
 }) => {
-  await constl.bds.tableaux.modifierIndexColonne({
-    idStructure: props.idBd,
-    idTableau: props.idTableau,
-    idColonne,
-    index,
-  });
-  for (const r of règles.nouvelles)
-    await constl.bds.tableaux.ajouterRègle({
+  const {
+    index, idColonne: nouvelIdColonne, variable, règles
+  } = modifications;
+  if (index !== undefined)
+    await constl.bds.tableaux.modifierIndexColonne({
       idStructure: props.idBd,
       idTableau: props.idTableau,
       idColonne,
-      règle: r,
+      index,
     });
-  // await constl.bds.tableaux.changerVariableColonne({idTableau: props.idTableau, idColonne, variable})
-  for (const r of règles.àEffacer)
-    await constl.bds.tableaux.effacerRègle({
+
+  if (règles) {
+    for (const r of règles.nouvelles)
+      await constl.bds.tableaux.ajouterRègle({
+        idStructure: props.idBd,
+        idTableau: props.idTableau,
+        idColonne,
+        règle: r,
+      });
+      for (const r of règles.àEffacer)
+        await constl.bds.tableaux.effacerRègle({
+          idStructure: props.idBd,
+          idTableau: props.idTableau,
+          idRègle: r,
+        });
+  }
+  if (variable)
+    await constl.bds.tableaux.modifierVariableColonne({idTableau: props.idTableau, idStructure: props.idBd, idColonne, idVariable: variable})
+
+  if (nouvelIdColonne) {
+    await constl.bds.tableaux.modifierIdColonne({
       idStructure: props.idBd,
       idTableau: props.idTableau,
-      idRègle: r,
-    });
+      idColonne,
+      nouvelId: nouvelIdColonne
+    })
+  }
 };
 
 const effacerColonne = async ({idColonne}: {idColonne: string}) => {
@@ -478,7 +491,7 @@ const effacerColonne = async ({idColonne}: {idColonne: string}) => {
 };
 
 // Données
-const données = suivre(constl.bds.tableaux.suivreDonnées, {
+const données = suivre(constl.bds.tableaux.suivreDonnées<DonnéesRangéeTableau>, {
   idStructure: computed(() => props.idBd),
   idTableau: computed(() => props.idTableau),
 });
@@ -600,7 +613,7 @@ const celluleModifiée = ({
   }
 };
 
-const sfipifierFichiers = async <T,>({
+const sfipifierFichiers = async <T>({
   vals,
 }: {
   vals: {[idCol: string]: T | File};
@@ -642,7 +655,7 @@ const ajouterLigne = async () => {
   await constl.bds.tableaux.ajouterÉléments({
     idStructure: props.idBd,
     idTableau: props.idTableau,
-    éléments: await sfipifierFichiers({vals: nouvelleLigne.value}),
+    éléments: [await sfipifierFichiers({vals: nouvelleLigne.value})],
   });
   nouvelleLigne.value = {};
 };
@@ -656,7 +669,7 @@ const dialogueEffacer = ref(false);
 const dialogueEffacerSélectionnées = ref(false);
 
 watch([dialogueEffacer, dialogueEffacerSélectionnées], () => {
-  // Il faut faire ça ici, car sinon on désactive le dialogue en cliquant sur l'option "Ne plus me demander"
+  // Il faut faire ça ici, car si non on désactive le dialogue en cliquant sur l'option "Ne plus me demander"
   plusConfirmer.value = choixPlusConfirmer.value;
 });
 

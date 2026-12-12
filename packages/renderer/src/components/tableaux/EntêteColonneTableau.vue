@@ -27,6 +27,7 @@
     :id-colonne="idColonne"
     :id-variable="idVariable"
     :id-tableau="idTableau"
+    :id-structure="idStructure"
     :index="index"
     :regles="regles"
     :permission-modifier="permissionModifier"
@@ -51,6 +52,7 @@ import {மொழிகளைப்_பயன்படுத்து} from '@la
 import {computed, onMounted, ref} from 'vue';
 import {utiliserConstellation} from '../utils';
 import CarteColonneTableau from './CarteColonneTableau.vue';
+import { ModificationColonne } from './types.ts';
 
 const props = defineProps<{
   index: boolean;
@@ -59,6 +61,7 @@ const props = defineProps<{
   regles: RègleColonne[] | undefined;
   idVariable?: string;
   idTableau: string;
+  idStructure: string;
   ordonnable: boolean;
   estOrdonnee: boolean;
   iconeOrdonner: string;
@@ -67,14 +70,7 @@ const émettre = defineEmits<{
   (é: 'basculer-ordonner'): void;
   (
     é: 'sauvegarder',
-    args: {
-      index: boolean;
-      variable?: string;
-      règles: {
-        nouvelles: RègleVariable[];
-        àEffacer: string[];
-      };
-    },
+    args: ModificationColonne,
   ): void;
   (é: 'effacer'): void;
 }>();

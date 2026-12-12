@@ -70,7 +70,7 @@ watchEffect(() => {
 watchEffect(() => {
   if (statut.value) {
     const statutFinal: StatutDonnées = {statut: statut.value};
-    if (idNouvelle.value) statutFinal.idNouvelle = idNouvelle.value;
+    if (statutFinal.statut === "obsolète") statutFinal.idNouvelle = idNouvelle.value;
     émettre('choisir', statutFinal);
   }
 });

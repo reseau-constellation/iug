@@ -5,7 +5,7 @@
     </template>
     <v-list-item-title>
       <v-icon>mdi-table</v-icon>
-      <nom-tableau :id-tableau="specification.idTableau" />
+      <nom-tableau-bd :id-bd="specification.idBd" :id-tableau="specification.idTableau" />
     </v-list-item-title>
 
     <jeton-fichier-importation :spécification="specification" />
@@ -22,7 +22,7 @@ import type {SpécificationImporter} from '@constl/interface/automatisations';
 import {suivre} from '@constl/vue';
 import JetonFichierImportation from './JetonFichierImportation.vue';
 import JetonStatutAutomatisation from './JetonStatutAutomatisation.vue';
-import NomTableau from '/@/components/tableaux/NomTableau.vue';
+import NomTableauBd from '/@/components/tableaux/NomTableauBd.vue';
 import {utiliserConstellation} from '/@/components/utils';
 
 const props = defineProps<{

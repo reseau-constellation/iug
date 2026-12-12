@@ -7,6 +7,7 @@ export type CodeR2 = CodeR2Connexion | CodeR2AjoutDispositif;
 
 export type CodeR2Connexion = {
   type: 'connexion';
+  idPair: string;
   adresses: string[];
 };
 
@@ -17,6 +18,9 @@ export const schémaCodeR2Connexion: JSONSchemaType<CodeR2Connexion> = {
       type: 'string',
       const: 'connexion',
     },
+    idPair: {
+      type: 'string',
+    },
     adresses: {
       type: 'array',
       items: {
@@ -24,7 +28,7 @@ export const schémaCodeR2Connexion: JSONSchemaType<CodeR2Connexion> = {
       },
     },
   },
-  required: ['type', 'adresses'],
+  required: ['type', 'idPair', 'adresses'],
 };
 
 export type CodeR2AjoutDispositif = {

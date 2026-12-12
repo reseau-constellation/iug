@@ -12,7 +12,7 @@
     >
       <v-card-item>
         <v-card-title class="d-flex align-center">
-          <nom-tableau :id-tableau="idTableau" />
+          {{ nom || t('tableaux.sansNom') }}
           <DialogueNoms
             :etiquette-nom="t('objet.étiquetteNom')"
             :indice-nom="t('objet.indiceNom')"
@@ -22,7 +22,9 @@
             :titre="t('objet.titreDialogueNoms')"
             :sous-titre="t('objet.sousTitreDialogueNoms')"
             :autorisation-modification="!!monAutorisation"
-            @ajuster-noms="nms => changerNoms(nms)"
+            @ajuster-noms="nouvelles => émettre('changer-noms', {
+              anciennes: noms || {}, nouvelles
+            })"
           >
             <template #activateur="{props: propsActivateur}">
               <v-btn
@@ -46,14 +48,6 @@
       </v-card-item>
       <v-card-text>
         <division-carte :titre="t('tableaux.carte.optionsAvancées')" />
-        <v-list-item
-          variant="flat"
-          :append-icon="clefCopiée ? 'mdi-check' : 'mdi-content-copy'"
-          @click="() => copierClef()"
-        >
-          {{ t('tableaux.carte.clef') }}
-          {{ clefTableau }}
-        </v-list-item>
         <carte-effacer
           v-if="monAutorisation"
           @effacer="() => émettre('effacer')"
@@ -75,19 +69,20 @@
 </template>
 <script setup lang="ts">
 import {suivre} from '@constl/vue';
-import {மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
+import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed, ref} from 'vue';
 import {useDisplay} from 'vuetify';
 import DivisionCarte from '../communs/DivisionCarte.vue';
-import {utiliserConstellation} from '../utils';
+import {utiliserConstellation, àIdOrbite} from '../utils';
 import CarteEffacer from '/@/components/communs/CarteEffacer.vue';
 import LienObjet from '/@/components/communs/LienObjet.vue';
 import DialogueNoms from '/@/components/communs/listeNoms/DialogueNoms.vue';
-import NomTableau from '/@/components/tableaux/NomTableau.vue';
-import {ajusterTexteTraductible, copier} from '/@/utils';
 
-const props = defineProps<{idTableau: string; clefTableau: string}>();
+import { TraducsTexte } from '@constl/interface';
+
+const props = defineProps<{idTableau: string, noms: TraducsTexte|undefined}>();
 const émettre = defineEmits<{
+  (é: 'changer-noms', args: {anciennes: TraducsTexte, nouvelles: TraducsTexte}): void;
   (é: 'effacer'): void;
 }>();
 
@@ -99,26 +94,10 @@ const constl = utiliserConstellation();
 // Navigation
 const dialogue = ref(false);
 
-// Noms
-const noms = suivre(constl.tableaux.suivreNomsTableau, {
-  idTableau: computed(() => props.idTableau),
-}); // À faire - voir comment utiliser constl.nuées.suivreNomsTableauNuée
-
-const changerNoms = async (nms: {[langue: string]: string}) => {
-  const {àEffacer, àAjouter} = ajusterTexteTraductible({anciennes: noms.value, nouvelles: nms});
-  for (const langue of àEffacer) {
-    await constl.tableaux.effacerNomTableau({idTableau: props.idTableau, langue});
-  }
-  await constl.tableaux.sauvegarderNomsTableau({idTableau: props.idTableau, noms: àAjouter});
-};
-
 // Autorisation
-const monAutorisation = suivre(constl.suivrePermission, {idObjet: computed(() => props.idTableau)});
+const monAutorisation = suivre(constl.compte.suivrePermission, {idObjet: computed(() => àIdOrbite(props.idTableau))});
 
-// Clef tableau
-const clefCopiée = ref(false);
-const copierClef = async () => {
-  await copier(props.clefTableau);
-  clefCopiée.value = true;
-};
+// Nom
+const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
+const nom = அகராதியிலிருந்து_மொழிபெயர்ப்பு(computed(()=>props.noms));
 </script>

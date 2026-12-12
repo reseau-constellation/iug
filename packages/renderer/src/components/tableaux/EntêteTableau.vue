@@ -1,11 +1,12 @@
 <template>
   <TexteTronque
-    :texte="nomTraduit || clef"
+    :texte="nomTraduit || id"
     :longueur-max="15"
   />
   <carte-tableau
     :id-tableau="id"
-    :clef-tableau="clef"
+    :noms="noms"
+    @changer-noms="(args)=>émettre('changer-noms', args)"
     @effacer="() => émettre('effacer')"
   >
     <template #activateur="{props: propsActivateur}">
@@ -20,24 +21,21 @@
   </carte-tableau>
 </template>
 <script setup lang="ts">
-import {suivre} from '@constl/vue';
 import {மொழிகளைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
-import {utiliserConstellation} from '../utils';
 import CarteTableau from './CarteTableau.vue';
 
 import {computed} from 'vue';
 import TexteTronque from '/@/components/communs/TexteTronqué.vue';
+import { TraducsTexte } from '@constl/interface';
 
-const props = defineProps<{id: string; clef: string}>();
+const props = defineProps<{id: string, noms: TraducsTexte|undefined}>();
 const émettre = defineEmits<{
   (é: 'effacer'): void;
+  (é: 'changer-noms', args: {anciennes: TraducsTexte, nouvelles: TraducsTexte}): void;
 }>();
 
 const {அகராதியிலிருந்து_மொழிபெயர்ப்பு} = மொழிகளைப்_பயன்படுத்து();
 
-const constl = utiliserConstellation();
-
 // Noms
-const noms = suivre(constl.tableaux.suivreNomsTableau, {idTableau: computed(() => props.id)}); // À faire - voir comment utiliser constl.nuées.suivreNomsTableauNuée
-const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
+const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(computed(()=>props.noms));
 </script>

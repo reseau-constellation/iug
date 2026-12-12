@@ -22,18 +22,17 @@
 </template>
 
 <script setup lang="ts">
-import type {réseau} from '@constl/ipa';
 import {suivre} from '@constl/vue';
 
 import {மொழிகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து} from '@lassi-js/kilimukku-vue';
 import {computed} from 'vue';
 import {utiliserConstellation} from '/@/components/utils';
 
-import {useNow} from '@vueuse/core';
 import ImageProfil from '/@/components/communs/ImageProfil.vue';
 import JetonConfiance from '/@/components/membres/JetonConfiance.vue';
+import { ConnexionDispositif } from '@constl/interface/réseau';
 
-const props = defineProps<{compte: string; dispositifs: réseau.statutDispositif[]}>();
+const props = defineProps<{compte: string; dispositifs: ConnexionDispositif[]}>();
 
 const constl = utiliserConstellation();
 
@@ -46,9 +45,7 @@ const noms = suivre(constl.profil.suivreNoms, {idCompte: computed(() => props.co
 const nomTraduit = அகராதியிலிருந்து_மொழிபெயர்ப்பு(noms);
 
 // Nombre de dispositifs
-const maintenant = useNow();
 const nDispositifsEnLigne = computed(() => {
-  return props.dispositifs.filter(d => !d.vuÀ || maintenant.value.getTime() - d.vuÀ <= 1000 * 10)
-    .length;
+  return props.dispositifs.length;
 });
 </script>

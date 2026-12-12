@@ -49,6 +49,7 @@ import SelecteurBd from './SélecteurBd.vue';
 import BtnAnnuler from '/@/components/communs/BtnAnnuler.vue';
 import BtnSauvegarder from '/@/components/communs/BtnSauvegarder.vue';
 import ChoisirStatut from '/@/components/communs/ChoisirStatut.vue';
+import { StatutDonnées } from '@constl/interface/objets';
 
 const props = defineProps<{idBd: string}>();
 
@@ -62,7 +63,7 @@ const dialogue = ref(false);
 
 // Statut
 const statut = suivre(constl.bds.suivreStatut, {idBd: computed(() => props.idBd)});
-const statutChoisi = ref(statut.value);
+const statutChoisi = ref<StatutDonnées>(statut.value);
 watchEffect(() => {
   statutChoisi.value = statut.value;
 });

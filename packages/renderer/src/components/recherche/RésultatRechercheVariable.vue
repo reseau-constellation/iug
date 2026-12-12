@@ -101,7 +101,7 @@ const descriptions = suivre(constl.variables.suivreDescriptions, {
 const descriptionTraduite = அகராதியிலிருந்து_மொழிபெயர்ப்பு(descriptions);
 
 // Auteurs
-const auteurs = suivre(constl.réseau.suivreAuteurs, {
+const auteurs = suivre(constl.variables.suivreAuteurs, {
   idVariable: computed(() => props.résultat.id),
 });
 </script>

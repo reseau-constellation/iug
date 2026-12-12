@@ -6,7 +6,7 @@ import type {
   ErreurRègleBornesVariableNonPrésente,
   ErreurRègleCatégoriqueColonneInexistante,
 } from '@constl/interface/règles';
-import {utiliserConstellation} from '/@/components/utils';
+import {utiliserConstellation, àIdOrbite} from '/@/components/utils';
 
 export const utiliserMonAutorisationRègleSourceErreur = ({
   erreur,
@@ -24,10 +24,10 @@ export const utiliserMonAutorisationRègleSourceErreur = ({
 
   const constl = utiliserConstellation();
 
-  const monAutorisationTableau = suivre(constl.suivrePermission, {idObjet: réfIdTableau});
+  const monAutorisationTableau = suivre(constl.compte.suivrePermission, {idObjet: computed(()=>àIdOrbite(réfIdTableau.value))});
 
   const idVariableSource = computed(() => réfErreur.value.règle.source.id);
-  const monAutorisationVariable = suivre(constl.suivrePermission, {idObjet: idVariableSource});
+  const monAutorisationVariable = suivre(constl.compte.suivrePermission, {idObjet: computed(()=>àIdOrbite(idVariableSource.value))});
 
   const autorisationRègle = computed(() => {
     const {source} = réfErreur.value.règle;

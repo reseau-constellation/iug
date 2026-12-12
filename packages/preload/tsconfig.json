@@ -4,7 +4,7 @@
     "rewriteRelativeImportExtensions": true,
     "module": "nodenext",
     "target": "esnext",
-    "sourceMap": false,
+    "sourceMap": true,
     "moduleResolution": "nodenext",
     "skipLibCheck": true,
     "strict": true,

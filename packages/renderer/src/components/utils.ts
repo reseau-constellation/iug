@@ -6,7 +6,7 @@ import type {கிளிக்கை} from '@lassi-js/kilikkai';
 import type {கிளிமூக்கு as கிளிமூக்கு_வகை} from '@lassi-js/kilimukku';
 import type {Nuchabäl} from 'nuchabal';
 import {type Ref} from 'vue';
-
+import {adresseOrbiteValide} from "@constl/utils-ipa"
 import type {எண்ணிக்கை} from 'ennikkai';
 import {inject, onUnmounted, ref, watch, watchEffect} from 'vue';
 
@@ -188,3 +188,13 @@ export const icôneStatut = (statut: 'active' | 'obsolète' | 'jouet' | 'interne
       break;
   }
 };
+
+const PRÉFIXE_ORBITE = "/orbitdb"
+export const àIdOrbite = (identifiant: string): string|undefined => {
+  const i = identifiant.indexOf(PRÉFIXE_ORBITE)
+  if (i>=0){
+    const idOrbite = identifiant.slice(i)
+    return adresseOrbiteValide(idOrbite) ? idOrbite: undefined
+  } 
+  return undefined
+}

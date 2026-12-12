@@ -95,7 +95,6 @@ const épingler = async () => {
 
   if (dispositifsBase.value && dispositifsBase.value !== 'AUCUN') {
     const épingle: ContenuÉpingleMotClef = {
-      type: 'motClef',
       base: dispositifsBase.value,
     };
     await constl.motsClefs.épingler({
